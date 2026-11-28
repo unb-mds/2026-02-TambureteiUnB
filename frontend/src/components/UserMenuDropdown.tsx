@@ -106,7 +106,7 @@ export default function UserMenuDropdown({
         aria-expanded={isOpen}
         aria-haspopup="menu"
         aria-label={`Menu de conta de ${user.nome || "usuário"}`}
-        className="flex items-center gap-2 rounded-2xl border border-transparent p-1.5 transition-all hover:border-[#EDE9FD] hover:bg-purple-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB]"
+        className="flex items-center gap-2 rounded-2xl border border-transparent p-1.5 transition-all hover:border-border-subtle hover:bg-purple-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         {/* Avatar Circular com gradiente suave */}
         <span
@@ -118,7 +118,7 @@ export default function UserMenuDropdown({
 
         {/* Nome curto e cargo no desktop */}
         <span className="hidden text-left lg:block">
-          <span className="block text-xs font-semibold leading-tight text-[#202124]">
+          <span className="block text-xs font-semibold leading-tight text-foreground">
             {shortName}
           </span>
           <span className="block text-[11px] font-medium leading-tight text-[#6B7280]">
@@ -134,7 +134,7 @@ export default function UserMenuDropdown({
           fill="none"
           aria-hidden="true"
           className={`text-[#6B7280] transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-[#5B4BDB]" : ""
+            isOpen ? "rotate-180 text-primary" : ""
           }`}
         >
           <path

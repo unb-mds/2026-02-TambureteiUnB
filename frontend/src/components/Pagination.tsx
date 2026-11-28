@@ -72,7 +72,7 @@ export default function Pagination({
     <nav
       role="navigation"
       aria-label="Paginação"
-      className={`mt-10 pt-6 border-t border-[#EDE9FD] flex flex-col sm:flex-row items-center justify-between gap-4 select-none ${className}`}
+      className={`mt-10 pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-4 select-none ${className}`}
     >
       {/* Contador de itens */}
       <div className="text-xs sm:text-sm text-gray-600">
@@ -98,7 +98,7 @@ export default function Pagination({
           onClick={() => handlePageClick(currentPage - 1)}
           disabled={currentPage <= 1}
           aria-label="Página anterior"
-          className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white bg-white text-gray-700 border-[#E8E6F8] hover:border-[#5B4BDB] hover:text-[#5B4BDB] hover:bg-[#EDE9FD]/40 active:scale-95"
+          className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white bg-white text-gray-700 border-border-subtle hover:border-primary hover:text-primary hover:bg-primary-soft/40 active:scale-95"
         >
           <svg
             className="w-4 h-4"
@@ -138,8 +138,8 @@ export default function Pagination({
                 aria-label={`Ir para a página ${p}`}
                 className={`min-w-[34px] sm:min-w-[38px] h-8 sm:h-9 px-2 flex items-center justify-center rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 active:scale-95 ${
                   isCurrent
-                    ? "bg-[#5B4BDB] text-white border border-[#5B4BDB] shadow-xs"
-                    : "bg-white text-gray-700 border border-[#E8E6F8] hover:border-[#5B4BDB] hover:text-[#5B4BDB] hover:bg-[#EDE9FD]/40"
+                    ? "bg-primary text-white border border-primary shadow-xs"
+                    : "bg-white text-gray-700 border border-border-subtle hover:border-primary hover:text-primary hover:bg-primary-soft/40"
                 }`}
               >
                 {p}
@@ -154,7 +154,7 @@ export default function Pagination({
           onClick={() => handlePageClick(currentPage + 1)}
           disabled={currentPage >= totalPages}
           aria-label="Próxima página"
-          className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white bg-white text-gray-700 border-[#E8E6F8] hover:border-[#5B4BDB] hover:text-[#5B4BDB] hover:bg-[#EDE9FD]/40 active:scale-95"
+          className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white bg-white text-gray-700 border-border-subtle hover:border-primary hover:text-primary hover:bg-primary-soft/40 active:scale-95"
         >
           <span className="hidden sm:inline">Próximo</span>
           <svg

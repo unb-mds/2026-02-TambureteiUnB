@@ -43,20 +43,20 @@ export default function OpenDataExportBar({
     <div
       role="region"
       aria-label={`Exportacao em Dados Abertos: ${title}`}
-      className={`rounded-2xl border border-[#E8E6F8] bg-white ${
+      className={`rounded-2xl border border-border-subtle bg-white ${
         compact ? "p-3.5 sm:p-4" : "p-4 sm:p-5"
       } shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
     >
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-md bg-[#EDE9FD] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#5B4BDB]">
+          <span className="inline-flex items-center rounded-md bg-primary-soft px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
             Dados Abertos UnB
           </span>
           <span className="text-xs font-semibold text-gray-500">
             {recordCount} {recordLabel}
           </span>
         </div>
-        <h3 className="mt-1 text-sm font-bold text-[#202124]">{title}</h3>
+        <h3 className="mt-1 text-sm font-bold text-foreground">{title}</h3>
         {!compact && (
           <p className="mt-0.5 text-xs text-gray-500 leading-relaxed">
             {description}
@@ -86,7 +86,7 @@ export default function OpenDataExportBar({
           disabled={isExportDisabled}
           onClick={() => handleExportClick("csv")}
           aria-label={`Baixar ${title} em formato CSV (${recordCount} ${recordLabel})`}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#5B4BDB] bg-white px-3.5 py-2 text-xs font-bold text-[#5B4BDB] transition-all hover:bg-[#5B4BDB]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B4BDB] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-primary bg-white px-3.5 py-2 text-xs font-bold text-primary transition-all hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           <svg
             className="h-4 w-4"
@@ -110,7 +110,7 @@ export default function OpenDataExportBar({
           disabled={isExportDisabled}
           onClick={() => handleExportClick("json")}
           aria-label={`Baixar ${title} em formato JSON (${recordCount} ${recordLabel})`}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#5B4BDB] px-3.5 py-2 text-xs font-bold text-white transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B4BDB] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-white transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           <svg
             className="h-4 w-4"

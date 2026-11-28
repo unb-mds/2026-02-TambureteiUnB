@@ -91,8 +91,8 @@ export default function ModerationCard({
     <article aria-labelledby={`titulo-${material.id}`} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-[#5B4BDB]">{material.disciplina.nome}</p>
-          <h2 id={`titulo-${material.id}`} className="mt-1 break-words text-xl font-semibold text-[#202124]">
+          <p className="text-sm font-medium text-primary">{material.disciplina.nome}</p>
+          <h2 id={`titulo-${material.id}`} className="mt-1 break-words text-xl font-semibold text-foreground">
             {material.titulo}
           </h2>
           <p className="mt-2 text-sm text-gray-600">
@@ -114,8 +114,8 @@ export default function ModerationCard({
       </div>
 
       {isExternalLink && (
-        <div className="mt-4 rounded-xl border border-[#DDD9F1] bg-[#FAF9FD] p-3 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#5B4BDB]">
+        <div className="mt-4 rounded-xl border border-border-subtle bg-surface-muted p-3 text-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             URL Externa Submetida
           </p>
           {safeExternalUrl ? (
@@ -123,7 +123,7 @@ export default function ModerationCard({
               href={safeExternalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block break-all font-medium text-[#5B4BDB] underline hover:brightness-110"
+              className="mt-1 inline-block break-all font-medium text-primary underline hover:brightness-110"
             >
               {safeExternalUrl}
             </a>
@@ -143,7 +143,7 @@ export default function ModerationCard({
               <button
                 type="button"
                 onClick={() => void onPreview(material, imagemUrl)}
-                className="text-xs font-semibold text-[#5B4BDB] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-primary hover:underline cursor-pointer"
               >
                 Abrir em tela cheia
               </button>
@@ -156,7 +156,7 @@ export default function ModerationCard({
               type="button"
               onClick={() => onPreview && void onPreview(material, imagemUrl)}
               aria-label={`Abrir pré-visualização em tela cheia de ${material.titulo}`}
-              className="group block w-full cursor-zoom-in rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+              className="group block w-full cursor-zoom-in rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -172,8 +172,8 @@ export default function ModerationCard({
       )}
 
       {material.motivo_moderacao && (
-        <div className="mt-4 rounded-xl border border-[#EDE9FD] bg-[#FAF9FD] p-3 text-sm text-gray-700">
-          <p className="font-semibold text-[#5B4BDB]">[OBSERVAÇÃO DE MODERAÇÃO]</p>
+        <div className="mt-4 rounded-xl border border-border-subtle bg-surface-muted p-3 text-sm text-gray-700">
+          <p className="font-semibold text-primary">[OBSERVAÇÃO DE MODERAÇÃO]</p>
           <p className="mt-1 text-xs leading-relaxed">{material.motivo_moderacao}</p>
         </div>
       )}
@@ -201,7 +201,7 @@ export default function ModerationCard({
             }}
             aria-invalid={Boolean(erro)}
             aria-describedby={erro ? `erro-${material.id}` : undefined}
-            className="mt-2 w-full rounded-xl border border-gray-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+            className="mt-2 w-full rounded-xl border border-gray-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             placeholder="Descreva o motivo da recusa (até 1000 caracteres)..."
           />
           {!isExternalLink && (
@@ -215,7 +215,7 @@ export default function ModerationCard({
                 checked={excluirArquivo}
                 disabled={disabled}
                 onChange={(e) => setExcluirArquivo(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-[#5B4BDB]"
+                className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-primary"
               />
               <span>
                 <strong className="block text-gray-900">Excluir o arquivo do servidor junto</strong>
@@ -257,7 +257,7 @@ export default function ModerationCard({
             href={safeExternalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-[#202124] transition-colors hover:bg-gray-50"
+            className="inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-gray-50"
           >
             Abrir link externo
           </a>

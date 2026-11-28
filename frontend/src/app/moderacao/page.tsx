@@ -505,10 +505,10 @@ export default function ModeracaoPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7FA] text-[#202124]">
+    <div className="flex min-h-screen flex-col bg-surface-soft text-foreground">
       <Navbar />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
-        <p className="text-sm font-semibold text-[#5B4BDB]">Área da equipe</p>
+        <p className="text-sm font-semibold text-primary">Área da equipe</p>
         <h1 className="mt-2 text-3xl font-bold">Painel de Moderação Híbrida e Curadoria</h1>
         <p className="mt-3 text-gray-600">
           Revise os materiais e gráficos de pizza que aguardam inspeção humana e avalie conteúdos sinalizados na Central de Denúncias.
@@ -524,7 +524,7 @@ export default function ModeracaoPage() {
             <h2 className="text-lg font-bold">Autenticação necessária</h2>
             <p className="mt-1 text-sm">
               Você não está logado. Redirecionando para a página de login em instantes... ou clique em{" "}
-              <Link className="font-semibold text-[#5B4BDB] underline" href="/login?redirect=/moderacao">
+              <Link className="font-semibold text-primary underline" href="/login?redirect=/moderacao">
                 fazer login agora
               </Link>.
             </p>
@@ -544,7 +544,7 @@ export default function ModeracaoPage() {
             {erro}
           </p>
         )}
-        <p role="status" aria-live="polite" className="mt-4 text-sm font-semibold text-[#5B4BDB]">
+        <p role="status" aria-live="polite" className="mt-4 text-sm font-semibold text-primary">
           {aviso}
         </p>
 
@@ -558,7 +558,7 @@ export default function ModeracaoPage() {
                 onClick={() => setAba("denuncias")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
                   aba === "denuncias"
-                    ? "bg-[#5B4BDB] text-white shadow-xs"
+                    ? "bg-primary text-white shadow-xs"
                     : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50"
                 }`}
               >
@@ -566,7 +566,7 @@ export default function ModeracaoPage() {
                 {filaDenuncias && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
-                      aba === "denuncias" ? "bg-white/20 text-white" : "bg-[#EDE9FD] text-[#5B4BDB]"
+                      aba === "denuncias" ? "bg-white/20 text-white" : "bg-primary-soft text-primary"
                     }`}
                   >
                     {filaDenuncias.total}
@@ -581,7 +581,7 @@ export default function ModeracaoPage() {
                 onClick={() => setAba("pizzas")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
                   aba === "pizzas"
-                    ? "bg-[#5B4BDB] text-white shadow-xs"
+                    ? "bg-primary text-white shadow-xs"
                     : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50"
                 }`}
               >
@@ -589,7 +589,7 @@ export default function ModeracaoPage() {
                 {filaPizzas && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
-                      aba === "pizzas" ? "bg-white/20 text-white" : "bg-[#EDE9FD] text-[#5B4BDB]"
+                      aba === "pizzas" ? "bg-white/20 text-white" : "bg-primary-soft text-primary"
                     }`}
                   >
                     {filaPizzas.total_itens}
@@ -604,7 +604,7 @@ export default function ModeracaoPage() {
                 onClick={() => setAba("materiais")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
                   aba === "materiais"
-                    ? "bg-[#5B4BDB] text-white shadow-xs"
+                    ? "bg-primary text-white shadow-xs"
                     : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50"
                 }`}
               >
@@ -612,7 +612,7 @@ export default function ModeracaoPage() {
                 {fila && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
-                      aba === "materiais" ? "bg-white/20 text-white" : "bg-[#EDE9FD] text-[#5B4BDB]"
+                      aba === "materiais" ? "bg-white/20 text-white" : "bg-primary-soft text-primary"
                     }`}
                   >
                     {fila.total}
@@ -627,7 +627,7 @@ export default function ModeracaoPage() {
                 onClick={() => setAba("comentarios")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
                   aba === "comentarios"
-                    ? "bg-[#5B4BDB] text-white shadow-xs"
+                    ? "bg-primary text-white shadow-xs"
                     : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50"
                 }`}
               >
@@ -635,14 +635,14 @@ export default function ModeracaoPage() {
                 {filaComentarios && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
-                      aba === "comentarios" ? "bg-white/20 text-white" : "bg-[#EDE9FD] text-[#5B4BDB]"
+                      aba === "comentarios" ? "bg-white/20 text-white" : "bg-primary-soft text-primary"
                     }`}
                   >
                     {filaComentarios.total}
                   </span>
                 )}
               </button>
-              <button type="button" role="tab" aria-selected={aba === "bugs"} onClick={() => setAba("bugs")} className={`cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-semibold ${aba === "bugs" ? "bg-[#5B4BDB] text-white" : "border-gray-200 bg-white text-gray-700"}`}>Problemas do site</button>
+              <button type="button" role="tab" aria-selected={aba === "bugs"} onClick={() => setAba("bugs")} className={`cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-semibold ${aba === "bugs" ? "bg-primary text-white" : "border-gray-200 bg-white text-gray-700"}`}>Problemas do site</button>
             </div>
 
             {aba !== "bugs" && <Button variant="outline" disabled={busy} onClick={() => void carregar()}>
@@ -753,8 +753,8 @@ export default function ModeracaoPage() {
         {acesso === "allowed" && aba === "denuncias" && filaDenuncias && (
           <>
         
-                    <div className="mt-5 rounded-2xl border border-[#D8D1FA] bg-[#EDE9FD]/60 p-4 text-sm text-[#202124]">
-              <p className="font-semibold text-[#5B4BDB]">
+                    <div className="mt-5 rounded-2xl border border-border-subtle bg-primary-soft/60 p-4 text-sm text-foreground">
+              <p className="font-semibold text-primary">
                 Proteção a Docentes e Conduta Ética
               </p>
               <p className="mt-1 text-xs sm:text-sm text-gray-700">
@@ -776,7 +776,7 @@ export default function ModeracaoPage() {
                       setFiltroTipo(e.target.value as FiltroTipoDenuncia);
                       setPaginaDenuncias(1);
                     }}
-                    className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-[#202124]"
+                    className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-foreground"
                   >
                     <option value="TODOS">Todos os conteúdos</option>
                     <option value="COMENTARIO">Comentários e relatos</option>
@@ -794,7 +794,7 @@ export default function ModeracaoPage() {
                       setFiltroCategoria(e.target.value as FiltroCategoriaDenuncia);
                       setPaginaDenuncias(1);
                     }}
-                    className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-[#202124]"
+                    className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-foreground"
                   >
                     <option value="TODAS">Todas as categorias</option>
                     {Object.entries(ROTULOS_CATEGORIA_DENUNCIA).map(([chave, rotulo]) => (
@@ -815,7 +815,7 @@ export default function ModeracaoPage() {
                       setFiltroSituacao(e.target.value as FiltroSituacaoDenuncia);
                       setPaginaDenuncias(1);
                     }}
-                    className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-[#202124]"
+                    className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-foreground"
                   >
                     <option value="TODOS">Todas as situações</option>
                     <option value="OCULTADOS">Ocultados por denúncias (3+)</option>

@@ -416,18 +416,18 @@ function DisciplineDetailContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+      <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
         <Navbar />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-pulse">
           <div className="h-4 bg-gray-200 rounded w-1/4 mb-4" />
           <div className="h-10 bg-gray-200 rounded w-1/2 mb-4" />
-          <div className="h-32 bg-white border border-[#EDE9FD] rounded-2xl p-6 mb-8" />
+          <div className="h-32 bg-white border border-border-subtle rounded-2xl p-6 mb-8" />
           <div className="mb-8 grid grid-flow-col auto-cols-[260px] gap-4 overflow-x-auto">
             {[1, 2, 3, 4].map((i) => (
               <ClassCardSkeleton key={i} />
             ))}
           </div>
-          <div className="h-64 bg-white border border-[#EDE9FD] rounded-2xl mb-8" />
+          <div className="h-64 bg-white border border-border-subtle rounded-2xl mb-8" />
         </main>
         <Footer />
       </div>
@@ -436,19 +436,19 @@ function DisciplineDetailContent() {
 
   if (!discipline) {
     return (
-      <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+      <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
         <Navbar />
         <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-16 text-center">
           <div
             role="alert"
-            className="bg-white rounded-3xl border border-[#EDE9FD] p-12 shadow-xs"
+            className="bg-white rounded-3xl border border-border-subtle p-12 shadow-xs"
           >
             <div className="flex justify-center mb-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EDE9FD]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft">
                 <StoolIllustration size={44} />
               </div>
             </div>
-            <h1 className="text-2xl font-bold text-[#202124]">
+            <h1 className="text-2xl font-bold text-foreground">
               {disciplineError
                 ? "Não foi possível carregar a disciplina"
                 : "Disciplina não encontrada"}
@@ -461,7 +461,7 @@ function DisciplineDetailContent() {
               <button
                 type="button"
                 onClick={handleRetryDiscipline}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#5B4BDB] px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 shadow-xs active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 shadow-xs active:scale-95 cursor-pointer"
               >
                 <svg
                   className="h-4 w-4"
@@ -481,13 +481,13 @@ function DisciplineDetailContent() {
               </button>
               <Link
                 href="/disciplinas"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#5B4BDB] bg-white px-6 py-3 text-sm font-semibold text-[#5B4BDB] transition-all hover:bg-[#5B4BDB]/5"
+                className="inline-flex items-center gap-2 rounded-xl border border-primary bg-white px-6 py-3 text-sm font-semibold text-primary transition-all hover:bg-primary/5"
               >
                 ← Voltar para Disciplinas
               </Link>
               <Link
                 href="/cursos"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#E1DFEA] bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:bg-gray-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:bg-gray-50"
               >
                 Ver Cursos
               </Link>
@@ -634,7 +634,7 @@ function DisciplineDetailContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+    <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
       <Navbar />
 
       <main className="flex-1 pb-16">
@@ -644,40 +644,40 @@ function DisciplineDetailContent() {
             className="mb-6 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-500"
             aria-label="Navegação estrutural"
           >
-            <Link href="/" className="hover:text-[#5B4BDB] transition-colors">
+            <Link href="/" className="hover:text-primary transition-colors">
               Início
             </Link>
-            <span className="text-[#C4C1D8]">›</span>
+            <span className="text-text-muted">›</span>
             <Link
               href="/disciplinas"
-              className="hover:text-[#5B4BDB] transition-colors"
+              className="hover:text-primary transition-colors"
             >
               Disciplinas
             </Link>
-            <span className="text-[#C4C1D8]">›</span>
+            <span className="text-text-muted">›</span>
             {discipline.courses && discipline.courses.length > 0 ? (
               <>
                 <Link
                   href={`/cursos/${discipline.courses[0].slug}`}
-                  className="hover:text-[#5B4BDB] transition-colors"
+                  className="hover:text-primary transition-colors"
                 >
                   {discipline.courses[0].name}
                 </Link>
-                <span className="text-[#C4C1D8]">›</span>
+                <span className="text-text-muted">›</span>
               </>
             ) : null}
-            <span className="font-semibold text-[#202124]">
+            <span className="font-semibold text-foreground">
               {discipline.name}
             </span>
           </nav>
 
           
-          <section className="mb-6 rounded-3xl bg-white px-6 sm:px-8 py-8 border border-[#E8E6F8] shadow-xs">
+          <section className="mb-6 rounded-3xl bg-white px-6 sm:px-8 py-8 border border-border-subtle shadow-xs">
             <div className="flex flex-col lg:flex-row items-start justify-between gap-6">
               <div className="flex-1 min-w-0">
                 
                 <div className="mb-4 flex flex-wrap gap-2">
-                  <span className="rounded-lg bg-[#EDE9FD] px-3 py-1.5 text-xs font-bold text-[#5B4BDB]">
+                  <span className="rounded-lg bg-primary-soft px-3 py-1.5 text-xs font-bold text-primary">
                     {discipline.code}
                   </span>
                   <span className="rounded-lg bg-[#F1F0F8] px-3 py-1.5 text-xs font-semibold text-[#514A64]">
@@ -693,7 +693,7 @@ function DisciplineDetailContent() {
                   )}
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl font-extrabold text-[#202124] tracking-tight leading-tight break-words">
+                <h1 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight leading-tight break-words">
                   {discipline.name}
                 </h1>
                 <p className="mt-3 max-w-3xl text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -706,7 +706,7 @@ function DisciplineDetailContent() {
               <div className="flex flex-wrap sm:flex-nowrap lg:flex-wrap xl:flex-nowrap items-center gap-3 w-full lg:w-auto shrink-0 pt-2 lg:pt-1">
                 <div
                   title="Quantidade de registros acadêmicos enviados para esta disciplina"
-                  className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap bg-[#EDE9FD] text-[#5B4BDB] border border-[#D8D1FA] select-none"
+                  className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap bg-primary-soft text-primary border border-border-subtle select-none"
                 >
                   <svg
                     width="18"
@@ -737,7 +737,7 @@ function DisciplineDetailContent() {
                   data-reload-count={materialsReloadTrigger}
                   className={`flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-3 text-xs sm:text-sm font-bold text-white whitespace-nowrap transition-all shadow-xs ${
                     authenticated
-                      ? "bg-[#5B4BDB] hover:brightness-110 active:scale-95 cursor-pointer"
+                      ? "bg-primary hover:brightness-110 active:scale-95 cursor-pointer"
                       : "bg-gray-300 cursor-not-allowed opacity-60"
                   }`}
                 >
@@ -764,12 +764,12 @@ function DisciplineDetailContent() {
           />
 
           
-          <section className="mb-6 rounded-3xl bg-white p-6 sm:p-8 border border-[#E8E6F8] shadow-xs">
+          <section className="mb-6 rounded-3xl bg-white p-6 sm:p-8 border border-border-subtle shadow-xs">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
              
-              <div className="md:border-r border-[#E8E6F8] md:pr-8 lg:pr-12">
+              <div className="md:border-r border-border-subtle md:pr-8 lg:pr-12">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDE9FD] text-[#5B4BDB]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
                     <svg
                       width="20"
                       height="20"
@@ -789,7 +789,7 @@ function DisciplineDetailContent() {
                       />
                     </svg>
                   </div>
-                  <h2 className="text-lg sm:text-xl font-bold text-[#202124]">
+                  <h2 className="text-lg sm:text-xl font-bold text-foreground">
                     Ementa Oficial
                   </h2>
                 </div>
@@ -852,7 +852,7 @@ function DisciplineDetailContent() {
                       />
                     </svg>
                   </div>
-                  <h2 className="text-lg sm:text-xl font-bold text-[#202124]">
+                  <h2 className="text-lg sm:text-xl font-bold text-foreground">
                     Objetivos do Programa
                   </h2>
                 </div>
@@ -881,11 +881,11 @@ function DisciplineDetailContent() {
           {/* Seção Turmas Ofertadas */}
           <section
             aria-labelledby="turmas-ofertadas-heading"
-            className="mb-6 rounded-3xl bg-white p-6 sm:p-8 border border-[#E8E6F8] shadow-xs"
+            className="mb-6 rounded-3xl bg-white p-6 sm:p-8 border border-border-subtle shadow-xs"
           >
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDE9FD] text-[#5B4BDB]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
                   <svg
                     width="20"
                     height="20"
@@ -906,7 +906,7 @@ function DisciplineDetailContent() {
                 <div>
                   <h2
                     id="turmas-ofertadas-heading"
-                    className="text-lg sm:text-xl font-bold text-[#202124]"
+                    className="text-lg sm:text-xl font-bold text-foreground"
                   >
                     Turmas Ofertadas
                   </h2>
@@ -921,7 +921,7 @@ function DisciplineDetailContent() {
                 <span
                   className={`self-start sm:self-auto rounded-full px-3 py-1 text-xs font-semibold ${
                     classes.length > 0
-                      ? "bg-[#EDE9FD] text-[#5B4BDB]"
+                      ? "bg-primary-soft text-primary"
                       : "bg-gray-100 text-gray-500"
                   }`}
                 >
@@ -968,7 +968,7 @@ function DisciplineDetailContent() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-base font-bold text-[#202124]">
+                <h3 className="text-base font-bold text-foreground">
                   Não foi possível carregar as turmas
                 </h3>
                 <p className="mt-2 max-w-md text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -977,7 +977,7 @@ function DisciplineDetailContent() {
                 <button
                   type="button"
                   onClick={handleRetryClasses}
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#5B4BDB] px-5 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110 shadow-xs active:scale-95 cursor-pointer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110 shadow-xs active:scale-95 cursor-pointer"
                 >
                   <svg
                     className="h-4 w-4"
@@ -1003,7 +1003,7 @@ function DisciplineDetailContent() {
                   <div
                     role="tablist"
                     aria-label="Origem das turmas"
-                    className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-2xl border border-[#ECEAF5] bg-[#FAFAFC] p-1.5"
+                    className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-2xl border border-border-subtle bg-surface-muted p-1.5"
                   >
                     <button
                       type="button"
@@ -1015,8 +1015,8 @@ function DisciplineDetailContent() {
                       }}
                       className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                         activeClassTab === "current"
-                          ? "bg-[#5B4BDB] text-white shadow-xs"
-                          : "text-gray-600 hover:text-[#5B4BDB]"
+                          ? "bg-primary text-white shadow-xs"
+                          : "text-gray-600 hover:text-primary"
                       }`}
                     >
                       <span>Período atual</span>
@@ -1024,7 +1024,7 @@ function DisciplineDetailContent() {
                         className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                           activeClassTab === "current"
                             ? "bg-white/20 text-white"
-                            : "bg-[#EDE9FD] text-[#5B4BDB]"
+                            : "bg-primary-soft text-primary"
                         }`}
                       >
                         {currentClasses.length}
@@ -1041,8 +1041,8 @@ function DisciplineDetailContent() {
                       }}
                       className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                         activeClassTab === "historical"
-                          ? "bg-[#5B4BDB] text-white shadow-xs"
-                          : "text-gray-600 hover:text-[#5B4BDB]"
+                          ? "bg-primary text-white shadow-xs"
+                          : "text-gray-600 hover:text-primary"
                       }`}
                     >
                       <span>Turmas anteriores</span>
@@ -1050,7 +1050,7 @@ function DisciplineDetailContent() {
                         className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                           activeClassTab === "historical"
                             ? "bg-white/20 text-white"
-                            : "bg-[#EDE9FD] text-[#5B4BDB]"
+                            : "bg-primary-soft text-primary"
                         }`}
                       >
                         {historicalClasses.length}
@@ -1124,7 +1124,7 @@ function DisciplineDetailContent() {
             
             <div className="mb-7 flex flex-col md:flex-row md:items-start justify-between gap-5">
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#202124]">
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">
                   Painel de Desempenho e Estatísticas Históricas
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-gray-500">
@@ -1174,7 +1174,7 @@ function DisciplineDetailContent() {
             {periodSummary.suppressedByLgpd && (
               <div
                 role="status"
-                className="mb-5 flex items-start gap-2.5 rounded-2xl border border-[#D8D1FA] bg-[#EDE9FD] px-4 py-3 text-xs sm:text-sm text-[#5B4BDB]"
+                className="mb-5 flex items-start gap-2.5 rounded-2xl border border-border-subtle bg-primary-soft px-4 py-3 text-xs sm:text-sm text-primary"
               >
                 <span>
                   <strong>Dados individuais suprimidos pela LGPD:</strong>{" "}
@@ -1515,7 +1515,7 @@ function DisciplineDetailContent() {
               />
             </div>
 
-            <div className="mt-6 flex items-start gap-3 rounded-2xl bg-[#F7F7FA] border border-gray-100 px-4 py-3">
+            <div className="mt-6 flex items-start gap-3 rounded-2xl bg-surface-soft border border-gray-100 px-4 py-3">
               <svg
                 className="mt-0.5 flex-shrink-0 text-gray-500"
                 width="17"
@@ -1582,12 +1582,12 @@ export default function DisciplineDetailPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+        <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
           <Navbar />
           <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-pulse">
             <div className="h-4 bg-gray-200 rounded w-1/4 mb-4" />
             <div className="h-10 bg-gray-200 rounded w-1/2 mb-4" />
-            <div className="h-32 bg-white border border-[#EDE9FD] rounded-2xl p-6 mb-8" />
+            <div className="h-32 bg-white border border-border-subtle rounded-2xl p-6 mb-8" />
             <div className="mb-8 grid grid-flow-col auto-cols-[260px] gap-4 overflow-x-auto">
               {[1, 2, 3, 4].map((i) => (
                 <ClassCardSkeleton key={i} />

@@ -403,7 +403,7 @@ export default function MinhaGraduacaoSection({
                   <span className="text-[var(--text-muted)] text-[11px]">Concluída</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#5B4BDB] border border-[#7C6CF0]/40" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-primary border border-[#7C6CF0]/40" />
                   <span className="text-[var(--text-muted)] text-[11px]">Em andamento</span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -485,8 +485,8 @@ export default function MinhaGraduacaoSection({
                           titleColor = "text-emerald-950 dark:text-emerald-100";
                         } else if (isAndamento) {
                           cardStyle =
-                            "border-[#5B4BDB]/45 bg-[#5B4BDB]/10 dark:bg-[#5B4BDB]/15 text-[#A89BFF] hover:border-[#5B4BDB]";
-                          codeColor = "text-[#7C6CF0] dark:text-[#9B8CF6]";
+                            "border-primary/45 bg-primary/10 dark:bg-primary/15 text-[#A89BFF] hover:border-primary";
+                          codeColor = "text-secondary dark:text-[#9B8CF6]";
                           titleColor = "text-[#2A1E8F] dark:text-[#EAE6FF]";
                         }
 

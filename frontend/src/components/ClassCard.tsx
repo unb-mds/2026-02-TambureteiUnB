@@ -64,7 +64,7 @@ export default function ClassCard({
     (() => {
       const taxas = resumirTaxasTurmaDetalhadas(item.estatistica);
       return (
-        <div className={`${historical ? "" : "mt-3.5 "}rounded-xl bg-[#F7F7FA] px-3 py-2 text-[11px]`}>
+        <div className={`${historical ? "" : "mt-3.5 "}rounded-xl bg-surface-soft px-3 py-2 text-[11px]`}>
           <div className="grid grid-cols-2 gap-x-2 gap-y-1 font-semibold">
             <span className="text-emerald-700">
               Aprovação: {formatExactPercent(taxas.aprovacao)}%
@@ -89,7 +89,7 @@ export default function ClassCard({
       );
     })()
   ) : amostras > 0 ? (
-    <div className={`${historical ? "" : "mt-3.5 "}rounded-xl border border-dashed border-[#D8D1FA] bg-[#F8F7FF] px-3 py-2 text-[11px] font-medium text-[#5B4BDB]`}>
+    <div className={`${historical ? "" : "mt-3.5 "}rounded-xl border border-dashed border-border-subtle bg-[#F8F7FF] px-3 py-2 text-[11px] font-medium text-primary`}>
       <p>
         Coleta comunidade: {amostras}/{minimoLgpd} históricos
       </p>
@@ -98,7 +98,7 @@ export default function ClassCard({
         aria-hidden="true"
       >
         <div
-          className="h-full rounded-full bg-[#5B4BDB] transition-all"
+          className="h-full rounded-full bg-primary transition-all"
           style={{ width: `${progressoColetaPct}%` }}
         />
       </div>
@@ -108,19 +108,19 @@ export default function ClassCard({
   return (
     <article
       aria-label={`${codigoFormatado} - ${item.professor}`}
-      className={`flex flex-col justify-between rounded-2xl border border-[#E8E6F8] bg-white ${
+      className={`flex flex-col justify-between rounded-2xl border border-border-subtle bg-white ${
         historical ? "p-4" : "p-5"
-      } shadow-xs transition-all hover:border-[#5B4BDB]/40 hover:shadow-md ${className}`}
+      } shadow-xs transition-all hover:border-primary/40 hover:shadow-md ${className}`}
     >
       <div>
         {/* Cabeçalho do Card: Identificador da Turma, Semestre e Turno/Origem */}
         <header className={`${historical ? "mb-3" : "mb-3.5"} flex items-center justify-between gap-2`}>
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-[#D8D1FA]/70 bg-[#EDE9FD] px-2.5 py-1 text-xs font-bold text-[#5B4BDB]">
+            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-border-subtle/70 bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
               {codigoFormatado}
             </span>
             {item.semestre && (
-              <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-200/70 bg-[#F7F7FA] px-2 py-0.5 text-[11px] font-medium text-gray-500">
+              <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-gray-200/70 bg-surface-soft px-2 py-0.5 text-[11px] font-medium text-gray-500">
                 {item.semestre}
               </span>
             )}
@@ -143,7 +143,7 @@ export default function ClassCard({
         {/* Nome(s) do(s) Docente(s) */}
         <div className={`${showSchedule || showLocal ? "mb-3" : "mb-1"} flex items-start gap-2`}>
           <svg
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#7C6CF0]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -156,7 +156,7 @@ export default function ClassCard({
               d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
             />
           </svg>
-          <h3 className="text-base font-bold text-[#202124] leading-snug">
+          <h3 className="text-base font-bold text-foreground leading-snug">
             {item.professor}
           </h3>
         </div>

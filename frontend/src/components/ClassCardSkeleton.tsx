@@ -12,18 +12,18 @@ export default function ClassCardSkeleton({
       role="status"
       aria-busy="true"
       aria-label="Carregando dados da turma"
-      className={`flex flex-col justify-between rounded-2xl border border-[#E8E6F8] bg-white p-5 shadow-xs animate-pulse ${className}`}
+      className={`flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-5 shadow-xs animate-pulse ${className}`}
     >
       <div>
         {/* Skeleton do Cabeçalho: Código da Turma e Turno */}
         <div className="mb-3.5 flex items-center justify-between gap-2">
-          <div className="h-6 w-20 rounded-lg bg-[#EDE9FD]/80" />
+          <div className="h-6 w-20 rounded-lg bg-primary-soft/80" />
           <div className="h-5 w-16 rounded-md bg-gray-200/80" />
         </div>
 
         {/* Skeleton do Docente */}
         <div className="mb-3 flex items-center gap-2">
-          <div className="h-4 w-4 shrink-0 rounded-full bg-[#EDE9FD]" />
+          <div className="h-4 w-4 shrink-0 rounded-full bg-primary-soft" />
           <div className="h-5 w-3/4 rounded-md bg-gray-200" />
         </div>
 

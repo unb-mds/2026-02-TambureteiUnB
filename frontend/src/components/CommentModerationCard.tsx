@@ -29,7 +29,7 @@ export default function CommentModerationCard({ comentario, disabled, onDecision
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-[#5B4BDB]">{comentario.disciplina.nome}</p>
+          <p className="text-sm font-medium text-primary">{comentario.disciplina.nome}</p>
           <h2 id={`comentario-titulo-${comentario.id}`} className="mt-1 text-lg font-semibold">
             Relato de {comentario.autor_alias}
           </h2>
@@ -47,13 +47,13 @@ export default function CommentModerationCard({ comentario, disabled, onDecision
         </span>
       </div>
 
-      <blockquote className="mt-4 rounded-xl border border-gray-200 bg-[#F7F7FA] p-4 text-sm text-gray-800 whitespace-pre-wrap break-words">
+      <blockquote className="mt-4 rounded-xl border border-gray-200 bg-surface-soft p-4 text-sm text-gray-800 whitespace-pre-wrap break-words">
         {comentario.conteudo}
       </blockquote>
 
       {comentario.motivo_moderacao && (
-        <div className="mt-4 rounded-xl border border-[#EDE9FD] bg-[#FAF9FD] p-3 text-sm text-gray-700">
-          <p className="font-semibold text-[#5B4BDB]">[OBSERVAÇÃO DE MODERAÇÃO]</p>
+        <div className="mt-4 rounded-xl border border-border-subtle bg-surface-muted p-3 text-sm text-gray-700">
+          <p className="font-semibold text-primary">[OBSERVAÇÃO DE MODERAÇÃO]</p>
           <p className="mt-1 text-xs leading-relaxed">{comentario.motivo_moderacao}</p>
         </div>
       )}
@@ -73,7 +73,7 @@ export default function CommentModerationCard({ comentario, disabled, onDecision
         }}
         aria-invalid={Boolean(erro)}
         aria-describedby={erro ? `erro-comentario-${comentario.id}` : undefined}
-        className="mt-2 w-full rounded-xl border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+        className="mt-2 w-full rounded-xl border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-primary"
         placeholder="Obrigatória ao ocultar; até 1000 caracteres."
       />
       {erro && (

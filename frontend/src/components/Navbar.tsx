@@ -88,13 +88,13 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full border-b border-[#EDE9FD] bg-white/95 backdrop-blur-md transition-all shadow-[0_1px_8px_rgba(91,75,219,0.06)] ${className}`}
+      className={`sticky top-0 z-40 w-full border-b border-border-subtle bg-white/95 backdrop-blur-md transition-all shadow-[0_1px_8px_rgba(91,75,219,0.06)] ${className}`}
     >
       <div className="mx-auto flex h-16 max-w-[1920px] items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo Tamburetei Original do Figma */}
         <Link
           href="/"
-          className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] rounded-xl p-1 transition-transform active:scale-95"
+          className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl p-1 transition-transform active:scale-95"
           aria-label="Tamburetei UnB - Ir para página inicial"
         >
           {/* Símbolo do banquinho com doodles originais do Figma */}
@@ -102,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
 
           <div className="flex flex-col leading-tight">
             <span
-              className="font-bold text-xl tracking-tight text-[#5B4BDB]"
+              className="font-bold text-xl tracking-tight text-primary"
               style={{ fontFamily: "Poppins, sans-serif", letterSpacing: "-0.02em" }}
             >
               Tamburetei
@@ -121,8 +121,8 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
             href="/"
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
               isActive("/")
-                ? "bg-[#5B4BDB]/10 text-[#5B4BDB]"
-                : "text-gray-600 hover:text-[#5B4BDB] hover:bg-gray-50"
+                ? "bg-primary/10 text-primary"
+                : "text-gray-600 hover:text-primary hover:bg-gray-50"
             }`}
           >
             Início
@@ -131,8 +131,8 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
             href="/cursos"
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
               isActive("/cursos")
-                ? "bg-[#5B4BDB]/10 text-[#5B4BDB]"
-                : "text-gray-600 hover:text-[#5B4BDB] hover:bg-gray-50"
+                ? "bg-primary/10 text-primary"
+                : "text-gray-600 hover:text-primary hover:bg-gray-50"
             }`}
           >
             Cursos
@@ -141,26 +141,26 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
             href="/disciplinas"
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
               isActive("/disciplinas")
-                ? "bg-[#5B4BDB]/10 text-[#5B4BDB]"
-                : "text-gray-600 hover:text-[#5B4BDB] hover:bg-gray-50"
+                ? "bg-primary/10 text-primary"
+                : "text-gray-600 hover:text-primary hover:bg-gray-50"
             }`}
           >
             Disciplinas
           </Link>
-          <Link href="/minha-grade" className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${isActive("/minha-grade") ? "bg-[#5B4BDB]/10 text-[#5B4BDB]" : "text-gray-600 hover:text-[#5B4BDB] hover:bg-gray-50"}`}>Minha grade</Link>
+          <Link href="/minha-grade" className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${isActive("/minha-grade") ? "bg-primary/10 text-primary" : "text-gray-600 hover:text-primary hover:bg-gray-50"}`}>Minha grade</Link>
         </nav>
 
         {/* Canto Superior Direito: Perfil se logado, ou Botões se deslogado */}
         <div className="hidden md:flex items-center gap-3">
           <ThemeSelector />
-          {isLoggedIn && user && podeModerar(user.role) && <Link href="/moderacao" className="text-sm font-semibold text-[#5B4BDB]">Moderação</Link>}
+          {isLoggedIn && user && podeModerar(user.role) && <Link href="/moderacao" className="text-sm font-semibold text-primary">Moderação</Link>}
           {isLoggedIn && user && <NotificationBell />}
           {isLoggedIn && user ? (
             <UserMenuDropdown user={user} onLogout={handleLogout} />
           ) : (
             <>
               <Link href="/login">
-                <Button variant="ghost" size="sm" className="font-semibold text-gray-700 hover:text-[#5B4BDB]">
+                <Button variant="ghost" size="sm" className="font-semibold text-gray-700 hover:text-primary">
                   Entrar
                 </Button>
               </Link>
@@ -180,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="inline-flex items-center justify-center p-2 rounded-xl text-gray-700 hover:text-[#5B4BDB] hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+            className="inline-flex items-center justify-center p-2 rounded-xl text-gray-700 hover:text-primary hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
             aria-expanded={mobileMenuOpen}
             aria-label="Abrir menu principal"
           >
@@ -198,9 +198,9 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
       </div>
 
       {/* Menu Dropdown Mobile */}
-      {isLoggedIn && user && podeModerar(user.role) && <Link href="/moderacao" className="px-5 py-2 text-sm font-semibold text-[#5B4BDB] md:hidden">Moderação</Link>}
+      {isLoggedIn && user && podeModerar(user.role) && <Link href="/moderacao" className="px-5 py-2 text-sm font-semibold text-primary md:hidden">Moderação</Link>}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E8E6F8] bg-white px-4 pt-3 pb-5 shadow-lg animate-in slide-in-from-top-2 duration-150">
+        <div className="md:hidden border-t border-border-subtle bg-white px-4 pt-3 pb-5 shadow-lg animate-in slide-in-from-top-2 duration-150">
           <div className="flex flex-col gap-1.5">
             {[
               { href: "/", label: "Início" },
@@ -214,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-3 py-2.5 rounded-xl text-base font-medium ${
                   isActive(item.href)
-                    ? "bg-[#5B4BDB]/10 text-[#5B4BDB]"
+                    ? "bg-primary/10 text-primary"
                     : "text-gray-700 hover:bg-gray-50"
                 }`}
               >
@@ -226,7 +226,7 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
           <div className="mt-4 pt-4 border-t border-gray-100 flex flex-col gap-2">
             {isLoggedIn ? (
               <div className="flex flex-col gap-3">
-                <div className="flex items-center gap-3 rounded-2xl bg-[#F7F7FA] p-3 border border-[#E8E6F8]">
+                <div className="flex items-center gap-3 rounded-2xl bg-surface-soft p-3 border border-border-subtle">
                   <span
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-xs"
                     style={{ background: "#5B4BDB", fontFamily: "Poppins, sans-serif" }}
@@ -234,7 +234,7 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
                     {getInitials(user?.nome, user?.email)}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-[#202124] truncate">
+                    <p className="text-xs font-bold text-foreground truncate">
                       {user?.nome || "Discente da UnB"}
                     </p>
                     <p className="text-[11px] text-gray-500 truncate">
@@ -245,7 +245,7 @@ export const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
                 <Link
                   href="/perfil"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-[#5B4BDB] hover:bg-[#5B4BDB]/5"
+                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5"
                 >
                   Meu perfil
                 </Link>

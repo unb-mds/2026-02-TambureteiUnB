@@ -68,9 +68,9 @@ function ProfileLoading() {
       aria-label="Carregando perfil"
       className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8"
     >
-      <div className="h-8 w-56 animate-pulse rounded-lg bg-gray-200" />
-      <div className="mt-6 h-48 animate-pulse rounded-3xl bg-white" />
-      <div className="mt-6 h-80 animate-pulse rounded-3xl bg-white" />
+      <div className="h-8 w-56 animate-pulse rounded-lg bg-surface-muted" />
+      <div className="mt-6 h-64 animate-pulse rounded-3xl bg-surface border border-border-subtle" />
+      <div className="mt-6 h-80 animate-pulse rounded-3xl bg-surface border border-border-subtle" />
     </main>
   );
 }
@@ -79,7 +79,7 @@ export default function ProfilePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen flex-col bg-[#F7F7FA] font-sans">
+        <div className="flex min-h-screen flex-col bg-background font-sans">
           <Navbar />
           <ProfileLoading />
           <Footer />
@@ -159,7 +159,6 @@ function ProfilePageContent() {
           ? err.message
           : "Não foi possível importar o Histórico Escolar."
       );
-      // Preserva explicitamente o histórico válido previamente importado
       const previousValidHistorico = loadImportedHistorico({ userId: currentUserId });
       if (previousValidHistorico) {
         saveImportedHistorico(previousValidHistorico, { userId: currentUserId });
@@ -182,7 +181,7 @@ function ProfilePageContent() {
 
   if (authenticated !== true) {
     return (
-      <div className="flex min-h-screen flex-col bg-[#F7F7FA] font-sans">
+      <div className="flex min-h-screen flex-col bg-background font-sans">
         <Navbar />
         <ProfileLoading />
         <Footer />
@@ -206,232 +205,173 @@ function ProfilePageContent() {
   const displayPeriod = dadosReais?.periodo_atual
     ? `${dadosReais.periodo_atual}º período`
     : profileDemo.currentSemester;
-  const displayEmail = isRealProfile
-    ? storedUser?.email || "Conta autenticada"
-    : profileDemo.email;
+  const displayCampus = profileDemo.campus;
+  const displayIra = dadosReais?.ira !== undefined && dadosReais.ira !== null
+    ? dadosReais.ira.toFixed(4).replace(".", ",")
+    : "—";
+  const displayIngresso = dadosReais?.periodo_inicial || profileDemo.admissionPeriod;
+  const ch = importedHistorico?.carga_horaria;
+  const pctIntegralizacao = ch?.exigido?.total && ch?.integralizado?.total
+    ? Math.min(100, Math.round((ch.integralizado.total / ch.exigido.total) * 100))
+    : isRealProfile
+    ? 0
+    : 75;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F7FA] font-sans">
+    <div className="flex min-h-screen flex-col bg-background text-foreground font-sans transition-colors duration-200">
       <Navbar />
+
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-[#5B4BDB]">
-              Espaço do estudante
-            </p>
-            <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#202124]">
-              Meu perfil
-            </h1>
-          </div>
-          <span className="w-fit rounded-full border border-[#D8D4F5] bg-white px-3 py-1.5 text-xs font-semibold text-[#5142C5]">
-            {isRealProfile ? "Histórico SIGAA importado" : "Painel demonstrativo"}
-          </span>
-        </header>
+        {/* Hidden input for PDF Upload */}
+        <input
+          ref={fileInputRef}
+          id="historico-pdf-input"
+          type="file"
+          accept="application/pdf,.pdf"
+          onChange={handleFileChange}
+          className="sr-only"
+          disabled={uploading}
+        />
 
+        {/* ========================================================
+            MODELO B: Header Hero + Barra de Métricas Flutuantes
+           ======================================================== */}
         <section
-          aria-labelledby="import-historico-title"
-          className="rounded-3xl border border-[#D8D4F5] bg-white p-5 shadow-xs sm:p-6"
+          aria-labelledby="academic-identity-title"
+          className="rounded-3xl border border-border-subtle bg-surface shadow-xs overflow-hidden"
         >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5B4BDB]">
-                Integração via PDF Oficial (SIGAA)
-              </p>
-              <h2
-                id="import-historico-title"
-                className="mt-1 text-lg font-bold text-[#202124]"
-              >
-                Importar meu Histórico Escolar da UnB
-              </h2>
-              <p className="mt-1.5 text-sm leading-6 text-gray-600">
-                Preencha automaticamente seu painel com seu IRA, carga horária e
-                disciplinas e ajude a comunidade a construir estatísticas reais
-                de aprovação por turma. Dados pessoais (nome, matrícula e CPF)
-                são descartados no servidor após a leitura em memória.
-              </p>
+          {/* Banner Decorativo Editorial */}
+          <div className="h-28 bg-gradient-to-r from-primary/15 via-primary/5 to-surface-muted border-b border-border-subtle relative">
+            <div className="absolute top-4 right-6">
+              <span className="w-fit rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-semibold text-primary-text shadow-xs">
+                {isRealProfile ? "Histórico SIGAA importado" : "Painel demonstrativo"}
+              </span>
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <input
-                ref={fileInputRef}
-                id="historico-pdf-input"
-                type="file"
-                accept="application/pdf,.pdf"
-                onChange={handleFileChange}
-                className="sr-only"
-                disabled={uploading}
-              />
-              <label
-                htmlFor="historico-pdf-input"
-                className={`inline-flex cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors ${
-                  uploading
-                    ? "bg-[#5B4BDB]/60 cursor-wait"
-                    : "bg-[#5B4BDB] hover:bg-[#4F3EC9]"
-                }`}
-              >
-                {uploading ? "Processando PDF..." : "Selecionar Histórico (PDF)"}
-              </label>
+          <div className="px-6 pb-6 pt-0 sm:px-8 sm:pb-8 relative">
+            {/* Linha de Identificação e Ações */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 -mt-12 mb-6">
+              <div className="flex items-end gap-5">
+                <div
+                  role="img"
+                  aria-label={`Avatar de ${displayName}`}
+                  className="h-24 w-24 rounded-full bg-surface border-4 border-surface shadow-md flex items-center justify-center text-2xl font-extrabold text-primary bg-primary/10 shrink-0"
+                >
+                  {displayInitials}
+                </div>
+                <div className="mb-1">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h1
+                      id="academic-identity-title"
+                      className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground"
+                    >
+                      {displayName}
+                    </h1>
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                      {displayStatus}
+                    </span>
+                  </div>
+                  <p className="text-xs text-text-muted mt-1 font-medium">
+                    {displayCourse} • {displayCampus}
+                  </p>
+                </div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (!isRealProfile) {
-                    setUploadError("Para enviar o gráfico de pizza de uma turma, você precisa primeiro importar seu Histórico Escolar (PDF) para comprovar a matrícula na turma.");
-                    return;
-                  }
-                  setIsTurmaModalOpen(true);
-                }}
-                className="rounded-xl bg-[var(--primary-soft)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm font-semibold text-[var(--primary-text)] transition-colors hover:opacity-90"
-              >
-                Enviar Gráfico de Pizza da Turma
-              </button>
+              {/* Botões de Ação */}
+              <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+                <label
+                  htmlFor="historico-pdf-input"
+                  className={`inline-flex cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors ${
+                    uploading
+                      ? "bg-primary/60 cursor-wait"
+                      : "bg-primary hover:bg-primary-dark"
+                  }`}
+                >
+                  {uploading ? "Processando PDF..." : "Importar Histórico (PDF)"}
+                </label>
 
-              {isRealProfile && (
                 <button
                   type="button"
-                  onClick={handleClearHistorico}
-                  className="rounded-xl border border-[#D8D4F5] px-3 py-2.5 text-sm font-semibold text-[#5B4BDB] transition-colors hover:bg-[#F7F7FA]"
+                  onClick={() => {
+                    if (!isRealProfile) {
+                      setUploadError("Para enviar o gráfico de pizza de uma turma, você precisa primeiro importar seu Histórico Escolar (PDF) para comprovar a matrícula na turma.");
+                      return;
+                    }
+                    setIsTurmaModalOpen(true);
+                  }}
+                  className="rounded-xl bg-surface-muted hover:bg-surface border border-border-subtle px-3.5 py-2.5 text-xs font-semibold text-primary transition-colors shadow-xs"
                 >
-                  Limpar dados locais
+                  Enviar Pizza da Turma
                 </button>
-              )}
+
+                {isRealProfile && (
+                  <button
+                    type="button"
+                    onClick={handleClearHistorico}
+                    className="rounded-xl border border-border-subtle px-3 py-2.5 text-xs font-semibold text-text-muted hover:text-foreground hover:bg-surface-muted transition-colors"
+                  >
+                    Limpar dados
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Alertas de upload */}
+            {uploadError && (
+              <p
+                role="alert"
+                className="mb-6 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-xs font-medium text-status-danger-text"
+              >
+                {uploadError}
+              </p>
+            )}
+            {uploadSuccess && (
+              <p
+                role="status"
+                className="mb-6 rounded-xl border border-status-success-border bg-status-success-bg px-4 py-3 text-xs font-medium text-status-success-text"
+              >
+                {uploadSuccess}
+              </p>
+            )}
+
+            {/* Barra de Métricas Principais em Linha */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-surface-muted border border-border-subtle">
+              <div>
+                <span className="text-[11px] text-text-muted uppercase tracking-wider block font-medium">IRA Geral</span>
+                <span className="text-lg font-bold text-foreground mt-0.5 block">{displayIra}</span>
+              </div>
+              <div>
+                <span className="text-[11px] text-text-muted uppercase tracking-wider block font-medium">Semestre / Período</span>
+                <span className="text-lg font-bold text-foreground mt-0.5 block">{displayPeriod}</span>
+              </div>
+              <div>
+                <span className="text-[11px] text-text-muted uppercase tracking-wider block font-medium">Integralização</span>
+                <span className="text-lg font-bold text-foreground mt-0.5 block">{pctIntegralizacao}% Concluído</span>
+              </div>
+              <div>
+                <span className="text-[11px] text-text-muted uppercase tracking-wider block font-medium">Ingresso</span>
+                <span className="text-lg font-bold text-foreground mt-0.5 block">{displayIngresso}</span>
+              </div>
+            </div>
+
+            {/* Accordion / Orientações do Histórico SIGAA */}
+            <div className="mt-4">
+              <HistoricoTipoAviso />
             </div>
           </div>
-
-          {/* Aviso sobre o formato correto do historico (Issue #283) */}
-          <div className="mt-4">
-            <HistoricoTipoAviso />
-          </div>
-
-          {uploadError && (
-            <p
-              role="alert"
-              className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
-            >
-              {uploadError}
-            </p>
-          )}
-          {uploadSuccess && (
-            <p
-              role="status"
-              className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
-            >
-              {uploadSuccess}
-            </p>
-          )}
         </section>
 
         {!isRealProfile && (
           <div
             role="note"
-            className="rounded-2xl border border-[#D8D4F5] bg-white px-4 py-3 text-sm leading-6 text-gray-600"
+            className="rounded-2xl border border-border-subtle bg-surface px-4 py-3 text-xs leading-5 text-text-muted"
           >
-            Os dados apresentados abaixo são fictícios até que você importe seu
-            Histórico Escolar em PDF acima.
+            Os dados acadêmicos apresentados acima e abaixo são fictícios até que você importe seu Histórico Escolar oficial do SIGAA.
           </div>
         )}
 
-        <section
-          aria-labelledby="academic-identity-title"
-          className="rounded-3xl border border-[#E8E6F8] bg-white p-5 shadow-xs sm:p-7"
-        >
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div
-              role="img"
-              aria-label={`Avatar de ${displayName}`}
-              className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#EDE9FD] text-2xl font-extrabold text-[#5B4BDB]"
-            >
-              {displayInitials}
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5B4BDB]">
-                Identificação acadêmica
-              </p>
-              <h2
-                id="academic-identity-title"
-                className="mt-1 text-2xl font-bold text-[#202124]"
-              >
-                {displayName}
-              </h2>
-              <p className="mt-1 text-sm text-gray-500">
-                {displayCourse} · {displayPeriod}
-              </p>
-            </div>
-            <span className="w-fit rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 sm:ml-auto">
-              {displayStatus}
-            </span>
-          </div>
-
-          <dl className="mt-6 grid gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2 lg:grid-cols-3">
-            <div>
-              <dt className="text-xs font-semibold text-gray-500">
-                {isRealProfile ? "Currículo" : "Matrícula (demonstração)"}
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#202124]">
-                {isRealProfile
-                  ? dadosReais?.curriculo || "—"
-                  : profileDemo.registrationNumber}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold text-gray-500">Curso</dt>
-              <dd className="mt-1 text-sm font-semibold text-[#202124]">
-                {displayCourse}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold text-gray-500">
-                {isRealProfile ? "Código de verificação" : "Nível"}
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#202124]">
-                {isRealProfile
-                  ? dadosReais?.codigo_verificacao || "Verificado"
-                  : profileDemo.educationLevel}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold text-gray-500">Status</dt>
-              <dd className="mt-1 text-sm font-semibold text-[#202124]">
-                {displayStatus}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold text-gray-500">
-                {isRealProfile ? "Prazo para conclusão" : "Turno"}
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#202124]">
-                {isRealProfile
-                  ? dadosReais?.prazo_conclusao || "—"
-                  : profileDemo.shift}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold text-gray-500">E-mail</dt>
-              <dd className="mt-1 break-all text-sm font-semibold text-[#202124]">
-                {displayEmail}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold text-gray-500">
-                Período de ingresso
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#202124]">
-                {dadosReais?.periodo_inicial || profileDemo.admissionPeriod}
-              </dd>
-            </div>
-            {isRealProfile && (
-              <div>
-                <dt className="text-xs font-semibold text-gray-500">
-                  Emissão do histórico
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[#202124]">
-                  {dadosReais?.data_emissao || "—"}
-                </dd>
-              </div>
-            )}
-          </dl>
-        </section>
-
+        {/* Dashboard com Abas e Conteúdo Completo */}
         <AcademicProfileDashboard
           consented={hasAcademicConsent}
           onConsent={() => setHasAcademicConsent(true)}
@@ -440,6 +380,7 @@ function ProfilePageContent() {
           initialSection={initialSection}
         />
 
+        {/* Seção de Contribuições do Usuário */}
         <MinhasContribuicoesSection
           key={initialContributionsFilter}
           initialFilter={initialContributionsFilter}
@@ -456,6 +397,7 @@ function ProfilePageContent() {
           }}
         />
       </main>
+
       <Footer />
     </div>
   );

@@ -173,7 +173,7 @@ export default function NotificationBell({
             ? `Notificações (${unreadCount} não ${unreadCount === 1 ? "lida" : "lidas"})`
             : "Notificações"
         }
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-gray-600 transition-colors hover:border-[#EDE9FD] hover:bg-[#5B4BDB]/8 hover:text-[#5B4BDB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] cursor-pointer"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-gray-600 transition-colors hover:border-border-subtle hover:bg-primary/8 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
       >
         <svg
           width="20"
@@ -228,7 +228,7 @@ export default function NotificationBell({
                 type="button"
                 disabled={markingAll}
                 onClick={() => void handleMarkAllRead()}
-                className="rounded-lg px-2.5 py-1 text-xs font-semibold text-[#5B4BDB] hover:bg-[#5B4BDB]/10 disabled:opacity-50 cursor-pointer"
+                className="rounded-lg px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary/10 disabled:opacity-50 cursor-pointer"
               >
                 {markingAll ? "Marcando..." : "Marcar todas como lidas"}
               </button>
@@ -272,7 +272,7 @@ export default function NotificationBell({
                           {!item.lida && (
                             <span
                               aria-label="Não lida"
-                              className="h-2 w-2 rounded-full bg-[#5B4BDB]"
+                              className="h-2 w-2 rounded-full bg-primary"
                             />
                           )}
                         </div>

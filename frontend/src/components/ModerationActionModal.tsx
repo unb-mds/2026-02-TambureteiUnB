@@ -75,12 +75,12 @@ export default function ModerationActionModal({
               className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
                 isExclusao
                   ? "bg-red-50 text-red-800 border border-red-200"
-                  : "bg-[#EDE9FD] text-[#5B4BDB]"
+                  : "bg-primary-soft text-primary"
               }`}
             >
               {isExclusao ? "Exclusão de conteúdo" : "Descarte de denúncia"}
             </span>
-            <h2 id="modal-acao-moderacao-titulo" className="mt-2 text-xl font-bold text-[#202124]">
+            <h2 id="modal-acao-moderacao-titulo" className="mt-2 text-xl font-bold text-foreground">
               {tituloModal}
             </h2>
           </div>
@@ -99,19 +99,19 @@ export default function ModerationActionModal({
 
         <p className="mt-3 text-sm text-gray-600 leading-relaxed">{descricaoModal}</p>
 
-        <div className="mt-4 rounded-xl border border-gray-200 bg-[#F7F7FA] p-4 text-sm">
+        <div className="mt-4 rounded-xl border border-gray-200 bg-surface-soft p-4 text-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
-            <span className="font-semibold text-[#5B4BDB]">{denuncia.alvo.disciplina.nome}</span>
+            <span className="font-semibold text-primary">{denuncia.alvo.disciplina.nome}</span>
             <span>Autor: {denuncia.alvo.autor_alias}</span>
           </div>
-          <p className="mt-2 line-clamp-3 break-words text-[#202124]">{denuncia.alvo.conteudo}</p>
+          <p className="mt-2 line-clamp-3 break-words text-foreground">{denuncia.alvo.conteudo}</p>
           <p className="mt-2 border-t border-gray-200 pt-2 text-xs text-gray-600">
             <strong>Motivo reportado ({ROTULOS_CATEGORIA_DENUNCIA[denuncia.categoria]}):</strong> {denuncia.motivo}
           </p>
         </div>
 
         <div className="mt-4">
-          <label htmlFor="justificativa-decisao-denuncia" className="block text-sm font-medium text-[#202124]">
+          <label htmlFor="justificativa-decisao-denuncia" className="block text-sm font-medium text-foreground">
             Observação ou justificativa da decisão (opcional)
           </label>
           <textarea
@@ -129,7 +129,7 @@ export default function ModerationActionModal({
                 ? "Ex.: Relato contém ataque pessoal contra docente, violando as diretrizes da comunidade."
                 : "Ex.: Relato aborda apenas metodologia e bibliografia da disciplina, de acordo com as diretrizes."
             }
-            className="mt-1.5 w-full rounded-xl border border-gray-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+            className="mt-1.5 w-full rounded-xl border border-gray-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
           {erro && (
             <p role="alert" className="mt-1.5 text-xs font-medium text-red-700">

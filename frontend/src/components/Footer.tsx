@@ -14,13 +14,13 @@ export default function Footer() {
   );
 
   return (
-    <footer className="border-t border-[#EDE9FD] bg-white mt-auto">
+    <footer className="border-t border-border-subtle bg-white mt-auto">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row lg:px-8">
         <div className="flex items-center gap-3">
           <StoolIllustration size={32} />
           <div>
             <span
-              className="font-bold text-[#5B4BDB] text-base leading-tight block"
+              className="font-bold text-primary text-base leading-tight block"
               style={{ fontFamily: "Poppins, sans-serif" }}
             >
               Tamburetei
@@ -36,13 +36,13 @@ export default function Footer() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-gray-600">
-          <Link href="/" className="transition-colors hover:text-[#5B4BDB]">
+          <Link href="/" className="transition-colors hover:text-primary">
             Início
           </Link>
-          <Link href="/cursos" className="transition-colors hover:text-[#5B4BDB]">
+          <Link href="/cursos" className="transition-colors hover:text-primary">
             Cursos
           </Link>
-          <Link href="/disciplinas" className="transition-colors hover:text-[#5B4BDB]">
+          <Link href="/disciplinas" className="transition-colors hover:text-primary">
             Disciplinas
           </Link>
           <a
@@ -50,7 +50,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Repositório do Tamburetei UnB no GitHub"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[#5B4BDB]"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-primary"
           >
             <svg
               className="h-3.5 w-3.5 fill-current"
@@ -68,10 +68,10 @@ export default function Footer() {
           <BugReportButton />
           {!isLoggedIn && (
             <>
-              <Link href="/login" className="transition-colors hover:text-[#5B4BDB]">
+              <Link href="/login" className="transition-colors hover:text-primary">
                 Entrar
               </Link>
-              <Link href="/cadastro" className="transition-colors hover:text-[#5B4BDB]">
+              <Link href="/cadastro" className="transition-colors hover:text-primary">
                 Cadastrar
               </Link>
             </>
