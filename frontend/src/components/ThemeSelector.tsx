@@ -9,7 +9,7 @@ export default function ThemeSelector() {
     <div
       role="group"
       aria-label="Tema da página"
-      className="inline-flex items-center gap-0.5 rounded-full border border-[#E8E6F8] p-0.5"
+      className="inline-flex items-center gap-0.5 rounded-full border border-border-subtle p-0.5"
     >
       <button
         type="button"
@@ -17,10 +17,10 @@ export default function ThemeSelector() {
         title="Claro"
         aria-pressed={preference === "light"}
         onClick={() => setPreference("light")}
-        className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] ${
+        className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
           preference === "light"
-            ? "bg-[#5B4BDB]/10 text-[#5B4BDB]"
-            : "text-gray-500 hover:bg-gray-100 hover:text-[#5B4BDB]"
+            ? "bg-primary/10 text-primary"
+            : "text-gray-500 hover:bg-gray-100 hover:text-primary"
         }`}
       >
         <svg
@@ -42,10 +42,10 @@ export default function ThemeSelector() {
         title="Escuro"
         aria-pressed={preference === "dark"}
         onClick={() => setPreference("dark")}
-        className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] ${
+        className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
           preference === "dark"
-            ? "bg-[#5B4BDB]/10 text-[#5B4BDB]"
-            : "text-gray-500 hover:bg-gray-100 hover:text-[#5B4BDB]"
+            ? "bg-primary/10 text-primary"
+            : "text-gray-500 hover:bg-gray-100 hover:text-primary"
         }`}
       >
         <svg

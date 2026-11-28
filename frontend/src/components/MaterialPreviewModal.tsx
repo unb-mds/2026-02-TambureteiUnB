@@ -114,10 +114,10 @@ function MaterialPreviewDialog<T extends PreviewMaterialItem>({
       <div className="flex max-h-[90vh] w-full max-w-4xl flex-col rounded-2xl bg-white shadow-2xl">
         <header className="flex items-start justify-between border-b border-gray-200 p-5 sm:p-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#5B4BDB]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               {disciplinaNome}
             </p>
-            <h2 id="preview-modal-title" className="mt-1 text-xl font-bold text-[#202124]">
+            <h2 id="preview-modal-title" className="mt-1 text-xl font-bold text-foreground">
               {material.titulo}
             </h2>
             <p className="mt-1 text-xs text-gray-500">
@@ -191,7 +191,7 @@ function MaterialPreviewDialog<T extends PreviewMaterialItem>({
                 setErroMotivo("");
               }}
               placeholder="Descreva o motivo da recusa (até 1000 caracteres)..."
-              className="mt-1 w-full rounded-xl border border-gray-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+              className="mt-1 w-full rounded-xl border border-gray-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
             <label
               htmlFor="preview-excluir-arquivo"
@@ -203,7 +203,7 @@ function MaterialPreviewDialog<T extends PreviewMaterialItem>({
                 checked={excluirArquivo}
                 disabled={enviando}
                 onChange={(e) => setExcluirArquivo(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-[#5B4BDB]"
+                className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-primary"
               />
               <span>
                 <strong>Excluir o arquivo do servidor junto</strong> (se ficar desmarcado, o estudante poderá editar e reenviar pelo perfil).

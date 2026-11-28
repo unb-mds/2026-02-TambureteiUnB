@@ -36,7 +36,7 @@ export default function BugReportButton() {
   }
   const campo = "mt-2 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3 text-[var(--foreground)]";
   return <>
-    <button type="button" onClick={abrir} className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-[#5B4BDB]">
+    <button type="button" onClick={abrir} className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-primary">
       <svg aria-hidden="true" className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
         <path d="m8 2 1.5 3M16 2l-1.5 3M7 9H3M21 9h-4M7 14H2M22 14h-5M8 19l-3 3M16 19l3 3M12 11v9" />
         <path d="M8 7a4 4 0 0 1 8 0v2H8V7Z" />

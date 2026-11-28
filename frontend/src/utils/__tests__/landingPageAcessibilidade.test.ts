@@ -98,7 +98,7 @@ test("Botoes de filtro por campus e elementos interativos possuem anel de foco v
   assert.match(content, /aria-label=["']Filtrar cursos por campus da UnB["']/);
   assert.match(content, /aria-pressed=\{active\}/, "Botoes de campus devem indicar selecao via aria-pressed");
   assert.match(content, /focus-visible:ring-2/, "Controles interativos devem possuir classe focus-visible:ring-2");
-  assert.match(content, /focus-visible:ring-\[#5B4BDB\]/, "Anel de foco deve utilizar a cor institucional de destaque");
+  assert.match(content, /focus-visible:ring-(?:primary|\[#5B4BDB\])/, "Anel de foco deve utilizar a cor institucional de destaque");
 });
 
 test("Landing Page integra InstitutionalMetrics e OpenDataExportBar com alto contraste", () => {

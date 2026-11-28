@@ -14,8 +14,8 @@ export default function ClassEmptyState({
 }: ClassEmptyStateProps) {
   if (hasActiveFilters) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#DDD9F1] bg-[#FAFAFC] px-6 py-12 text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EDE9FD] text-[#5B4BDB]">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border-subtle bg-surface-muted px-6 py-12 text-center">
+        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
           <svg
             className="h-6 w-6"
             fill="none"
@@ -31,12 +31,12 @@ export default function ClassEmptyState({
             />
           </svg>
         </div>
-        <h3 className="text-base font-bold text-[#202124]">
+        <h3 className="text-base font-bold text-foreground">
           Nenhuma turma encontrada para o filtro selecionado
         </h3>
         <p className="mt-2 max-w-md text-xs sm:text-sm text-gray-500 leading-relaxed">
           Não há turmas ofertadas no turno{" "}
-          <strong className="font-semibold text-[#202124]">
+          <strong className="font-semibold text-foreground">
             {selectedShift}
           </strong>{" "}
           para esta disciplina no semestre atual.
@@ -45,7 +45,7 @@ export default function ClassEmptyState({
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#5B4BDB] px-5 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110 shadow-xs active:scale-95 cursor-pointer"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110 shadow-xs active:scale-95 cursor-pointer"
           >
             Limpar filtros e ver todas as turmas
           </button>
@@ -55,8 +55,8 @@ export default function ClassEmptyState({
   }
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#DDD9F1] bg-[#FAFAFC] px-6 py-12 text-center">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EDE9FD] text-[#5B4BDB]">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border-subtle bg-surface-muted px-6 py-12 text-center">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
         <svg
           className="h-7 w-7"
           fill="none"
@@ -72,15 +72,15 @@ export default function ClassEmptyState({
           />
         </svg>
       </div>
-      <h3 className="text-base font-bold text-[#202124]">
+      <h3 className="text-base font-bold text-foreground">
         Nenhuma turma ofertada no momento
       </h3>
       <p className="mt-2 max-w-md text-xs sm:text-sm text-gray-500 leading-relaxed">
         Não há turmas ofertadas cadastradas para o semestre atual. Novas turmas
         poderão ser disponibilizadas no período de matrícula.
       </p>
-      <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#EDE9FD]/70 px-3.5 py-1 text-xs font-medium text-[#5B4BDB]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#5B4BDB]" />
+      <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-primary-soft/70 px-3.5 py-1 text-xs font-medium text-primary">
+        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
         Acompanhe as atualizações no período de matrícula
       </div>
     </div>

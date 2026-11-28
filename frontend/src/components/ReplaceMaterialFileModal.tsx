@@ -119,15 +119,15 @@ function ReplaceMaterialFileDialog({
         <div className="flex items-start justify-between gap-3">
           <div>
             {material.disciplinaNome && (
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#5B4BDB]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                 {material.disciplinaNome}
               </p>
             )}
-            <h2 id="replace-file-modal-title" className="mt-1 text-lg font-bold text-[#202124]">
+            <h2 id="replace-file-modal-title" className="mt-1 text-lg font-bold text-foreground">
               Substituir arquivo do material
             </h2>
             <p className="mt-1 text-xs text-gray-600">
-              Material: <strong className="text-[#202124]">{material.titulo}</strong>
+              Material: <strong className="text-foreground">{material.titulo}</strong>
               {material.formato ? ` (${material.formato.toUpperCase()})` : ""}
             </p>
           </div>
@@ -142,7 +142,7 @@ function ReplaceMaterialFileDialog({
           </button>
         </div>
 
-        <div className="mt-4 rounded-xl border border-[#DDD9F1] bg-[#FAF9FD] p-3.5 text-xs text-gray-700 leading-relaxed">
+        <div className="mt-4 rounded-xl border border-border-subtle bg-surface-muted p-3.5 text-xs text-gray-700 leading-relaxed">
           <p>
             O arquivo original enviado pelo usuário será removido definitivamente do servidor e substituído pelo arquivo editado abaixo, mantendo o título, a disciplina e as curtidas do material.
           </p>
@@ -151,7 +151,7 @@ function ReplaceMaterialFileDialog({
               type="button"
               disabled={enviando}
               onClick={() => void onDownloadCurrent()}
-              className="mt-2 inline-flex items-center font-semibold text-[#5B4BDB] underline hover:brightness-110 disabled:opacity-50 cursor-pointer"
+              className="mt-2 inline-flex items-center font-semibold text-primary underline hover:brightness-110 disabled:opacity-50 cursor-pointer"
             >
               Baixar arquivo atual para editar no computador
             </button>
@@ -171,7 +171,7 @@ function ReplaceMaterialFileDialog({
             accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
             disabled={enviando}
             onChange={handleFileChange}
-            className="mt-2 block w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-700 file:mr-3 file:rounded-lg file:border-0 file:bg-[#EDE9FD] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#5B4BDB] hover:file:bg-[#E0D9FB]"
+            className="mt-2 block w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-700 file:mr-3 file:rounded-lg file:border-0 file:bg-primary-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary hover:file:bg-[#E0D9FB]"
           />
           {selectedFile && (
             <p className="mt-1.5 text-xs text-emerald-700 font-medium">
@@ -195,7 +195,7 @@ function ReplaceMaterialFileDialog({
             value={justificativa}
             onChange={(e) => setJustificativa(e.target.value)}
             placeholder="Ex: Removido nome e matrícula do aluno no cabeçalho da prova."
-            className="mt-1.5 w-full rounded-xl border border-gray-300 p-2.5 text-sm text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+            className="mt-1.5 w-full rounded-xl border border-gray-300 p-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
 

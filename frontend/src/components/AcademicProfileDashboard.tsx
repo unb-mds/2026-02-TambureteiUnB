@@ -271,9 +271,9 @@ function Metric({
   detail?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#E8E6F8] bg-white p-4">
+    <div className="rounded-2xl border border-border-subtle bg-surface p-4">
       <dt className="text-xs font-semibold text-gray-500">{label}</dt>
-      <dd className="mt-2 text-2xl font-extrabold tracking-tight text-[#202124]">
+      <dd className="mt-2 text-2xl font-extrabold tracking-tight text-foreground">
         {value}
       </dd>
       {detail && <p className="mt-1 text-xs text-gray-500">{detail}</p>}
@@ -293,10 +293,10 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-5">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5B4BDB]">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
         {eyebrow}
       </p>
-      <h2 className="mt-1 text-xl font-bold text-[#202124] sm:text-2xl">
+      <h2 className="mt-1 text-xl font-bold text-foreground sm:text-2xl">
         {title}
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">
@@ -384,145 +384,105 @@ function OverviewSection({
   }, [importedData]);
 
   if (importedData) {
-    const { dados_academicos: dados, carga_horaria: ch, cursando } = importedData;
-    const pct =
-      ch.exigido.total > 0
-        ? Math.round((ch.integralizado.total / ch.exigido.total) * 100)
-        : 0;
-    const totalChSemestre = cursando.reduce((acc, item) => acc + item.ch, 0);
+    const { dados_academicos: dados, cursando } = importedData;
     const ultimoSemestre = cursando[0]?.semestre || dados.periodo_inicial || "Atual";
 
     return (
-      <div>
-        <SectionHeading
-          eyebrow="Resumo acadêmico"
-          title="Sua trajetória em um só lugar"
-          description="Disciplinas em andamento, horários das turmas no sistema e resumo curricular do seu Histórico Oficial."
-        />
-        <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <Metric
-            label="Período atual"
-            value={dados.periodo_atual ? `${dados.periodo_atual}º período` : "Ativo"}
-            detail={dados.periodo_inicial ? `Ingresso em ${dados.periodo_inicial}` : undefined}
-          />
-          <Metric
-            label="Integralização"
-            value={`${pct}%`}
-            detail={`${ch.integralizado.total} de ${ch.exigido.total} h`}
-          />
-          <Metric
-            label="Disciplinas no semestre"
-            value={String(cursando.length)}
-            detail={`${totalChSemestre} h em andamento`}
-          />
-          <Metric
-            label="IRA / MP"
-            value={dados.ira !== null ? dados.ira.toFixed(4).replace(".", ",") : "—"}
-            detail={
-              dados.mp !== null
-                ? `MP: ${dados.mp.toFixed(4).replace(".", ",")}`
-                : "Média Ponderada"
-            }
-          />
-        </dl>
-
-        <div className="mt-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="font-bold text-[#202124]">
-                Horários · Semestre {ultimoSemestre}
-              </h3>
-              <p className="mt-0.5 text-xs text-gray-500">
-                Sincronizados com as turmas ofertadas cadastradas no sistema.
-              </p>
-            </div>
-            <span className="rounded-full bg-[#EDE9FD] px-2.5 py-1 text-xs font-semibold text-[#5B4BDB]">
-              Grade semanal
-            </span>
+      <div className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border-subtle">
+          <div>
+            <h3 className="text-xl font-bold tracking-tight text-foreground">
+              Grade Semanal de Horários
+            </h3>
+            <p className="mt-0.5 text-xs text-text-muted">
+              Sincronizada diretamente com as turmas ofertadas no SIGAA · Semestre {ultimoSemestre}
+            </p>
           </div>
+          <span className="w-fit rounded-full bg-primary/10 border border-primary/20 px-3 py-1 text-xs font-semibold text-primary">
+            {cursando.length} {cursando.length === 1 ? "disciplina ativa" : "disciplinas ativas"}
+          </span>
+        </div>
 
-          <div className="overflow-x-auto pb-2">
-            <div className="grid w-max grid-cols-[repeat(5,224px)] gap-3">
-              {buildWeeklySchedule(cursando, liveSchedules).map(({ day, classes }) => (
-                <section
-                  key={day}
-                  aria-labelledby={`schedule-${day.toLowerCase()}`}
-                  className="rounded-2xl border border-[#E8E6F8] bg-white p-4"
-                >
-                  <h4
-                    id={`schedule-${day.toLowerCase()}`}
-                    className="border-b border-[#E8E6F8] pb-2 font-bold text-[#202124]"
-                  >
-                    {day}
-                  </h4>
+        <div className="overflow-x-auto pb-2">
+          <div className="grid w-full min-w-[700px] grid-cols-5 gap-3">
+            {buildWeeklySchedule(cursando, liveSchedules).map(({ day, classes }) => (
+              <section
+                key={day}
+                aria-labelledby={`schedule-${day.toLowerCase()}`}
+                className="rounded-2xl border border-border-subtle bg-surface-muted p-4 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between border-b border-border-subtle pb-2.5 mb-3">
+                    <h4
+                      id={`schedule-${day.toLowerCase()}`}
+                      className="text-xs font-bold text-foreground"
+                    >
+                      {day}
+                    </h4>
+                    <span className={`w-2 h-2 rounded-full ${classes.length > 0 ? "bg-primary" : "bg-border-subtle"}`} />
+                  </div>
+
                   {classes.length === 0 ? (
-                    <p className="mt-3 text-xs text-gray-400">Sem aulas</p>
+                    <div className="py-8 text-center text-xs text-text-muted/60 font-medium">
+                      Sem aulas previstas
+                    </div>
                   ) : (
-                    <ul className="mt-3">
-                      {classes.map((classItem, idx) => (
-                        <li
-                          key={`${classItem.time}-${classItem.name}`}
-                          className={
-                            idx > 0
-                              ? "mt-3 border-t border-[#E8E6F8] pt-3"
-                              : ""
-                          }
-                        >
-                          <div className="rounded-xl border border-[#E8E6F8] bg-[#F7F7FA] p-3">
-                            <div className="flex flex-wrap items-center justify-between gap-1.5">
-                              <p className="text-xs font-bold text-[#5B4BDB]">
+                    <ul className="space-y-2.5">
+                      {classes.map((classItem) => (
+                        <li key={`${classItem.time}-${classItem.name}`}>
+                          <div className="rounded-xl border border-border-subtle bg-surface p-3 shadow-2xs space-y-1.5">
+                            <div className="flex flex-wrap items-center justify-between gap-1">
+                              <p className="text-xs font-bold text-primary font-mono">
                                 {classItem.time}
                               </p>
                               {classItem.turma && (
-                                <span className="rounded-full bg-[#F0EEFF] px-2 py-0.5 text-[10px] font-semibold text-[#5142C5]">
-                                  Turma {classItem.turma}
+                                <span className="rounded-md bg-surface-muted border border-border-subtle px-1.5 py-0.5 text-[10px] font-semibold text-text-muted">
+                                  T{classItem.turma}
                                 </span>
                               )}
                             </div>
                             {classItem.slug ? (
                               <Link
                                 href={`/disciplinas/${classItem.slug}`}
-                                className="mt-1.5 block break-words text-sm font-semibold text-[#202124] hover:text-[#5B4BDB] hover:underline"
+                                className="block break-words text-xs font-bold text-foreground hover:text-primary hover:underline line-clamp-2"
                               >
                                 {classItem.name}
                               </Link>
                             ) : (
-                              <p className="mt-1.5 break-words text-sm font-semibold text-[#202124]">
+                              <p className="break-words text-xs font-bold text-foreground line-clamp-2">
                                 {classItem.name}
                               </p>
                             )}
-                            <p className="mt-1 text-xs font-medium text-gray-600">
-                              {classItem.codigo} · {classItem.ch} h
+                            <p className="text-[10px] font-medium text-text-muted">
+                              {classItem.codigo} · {classItem.ch}h
                             </p>
                             {(() => {
                               const formattedProfessors = formatProfessorNames(
                                 classItem.professores,
                                 classItem.name
                               );
-                              return formattedProfessors ? (
-                                <p className="mt-0.5 text-xs text-gray-500">
-                                  {formattedProfessors}
+                              return (
+                                <p className="text-[10px] text-text-muted/80 truncate">
+                                  {classItem.place}
+                                  {formattedProfessors ? ` • ${formattedProfessors}` : ""}
                                 </p>
-                              ) : null;
+                              );
                             })()}
-                            <p className="mt-0.5 text-xs text-gray-500">
-                              {classItem.place}
-                            </p>
                           </div>
                         </li>
                       ))}
                     </ul>
                   )}
-                </section>
-              ))}
-            </div>
+                </div>
+              </section>
+            ))}
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E8E6F8] bg-white px-4 py-3 text-xs text-gray-500 sm:px-5">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border-subtle bg-surface px-4 py-3 text-xs text-text-muted sm:px-5">
           <span>
             Contribuições à comunidade:{" "}
-            <strong className="text-[#5B4BDB]">
+            <strong className="text-primary">
               {importedData.contribuicao.novas_contribuicoes} novas amostras
             </strong>{" "}
             ({importedData.contribuicao.duplicadas_ignoradas} já contabilizadas)
@@ -534,58 +494,65 @@ function OverviewSection({
   }
 
   return (
-    <div>
-      <SectionHeading
-        eyebrow="Resumo acadêmico"
-        title="Sua trajetória em um só lugar"
-        description="Um resumo do semestre, das disciplinas em andamento e dos horários demonstrativos."
-      />
-      <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Metric label="Período atual" value="7º semestre" detail="Ingresso em 2023/1" />
-        <Metric label="Integralização" value="55%" detail="132 de 240 créditos" />
-        <Metric label="Disciplinas no semestre" value="3" detail="12 créditos em andamento" />
-        <Metric label="IRA demonstrativo" value="4,2000" detail="Índice ilustrativo" />
-      </dl>
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border-subtle">
+        <div>
+          <h3 className="text-xl font-bold tracking-tight text-foreground">
+            Horários demonstrativos
+          </h3>
+          <p className="mt-0.5 text-xs text-text-muted">
+            Sua trajetória em um só lugar com visualização semanal integrada.
+          </p>
+        </div>
+        <span className="w-fit rounded-full bg-primary/10 border border-primary/20 px-3 py-1 text-xs font-semibold text-primary">
+          Protótipo ilustrativo
+        </span>
+      </div>
 
-      <div className="mt-6">
-        <h3 className="mb-3 font-bold text-[#202124]">Horários demonstrativos</h3>
-        <div className="overflow-x-auto pb-2">
-          <div className="grid w-max grid-cols-[repeat(5,224px)] gap-3">
-            {scheduleByDay.map(({ day, classes }) => (
-              <section
-                key={day}
-                aria-labelledby={`schedule-${day.toLowerCase()}`}
-                className="rounded-2xl border border-[#E8E6F8] bg-white p-4"
-              >
-                <h4
-                  id={`schedule-${day.toLowerCase()}`}
-                  className="border-b border-[#E8E6F8] pb-2 font-bold text-[#202124]"
-                >
-                  {day}
-                </h4>
-                <ul className="mt-3">
-                  {classes.map((classItem, idx) => (
-                    <li
-                      key={`${classItem.time}-${classItem.name}`}
-                      className={
-                        idx > 0 ? "mt-3 border-t border-[#E8E6F8] pt-3" : ""
-                      }
-                    >
-                      <div className="rounded-xl border border-[#E8E6F8] bg-[#F7F7FA] p-3">
-                        <p className="text-xs font-bold text-[#5B4BDB]">
-                          {classItem.time}
-                        </p>
-                        <p className="mt-1 text-sm font-semibold text-[#202124]">
-                          {classItem.name}
-                        </p>
-                        <p className="mt-1 text-xs text-gray-500">{classItem.place}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+      <div className="overflow-x-auto pb-2">
+        <div className="grid w-full min-w-[700px] grid-cols-5 gap-3">
+          {scheduleByDay.map(({ day, classes }) => (
+            <section
+              key={day}
+              aria-labelledby={`schedule-${day.toLowerCase()}`}
+              className="rounded-2xl border border-border-subtle bg-surface-muted p-4 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-border-subtle pb-2.5 mb-3">
+                  <h4
+                    id={`schedule-${day.toLowerCase()}`}
+                    className="text-xs font-bold text-foreground"
+                  >
+                    {day}
+                  </h4>
+                  <span className={`w-2 h-2 rounded-full ${classes.length > 0 ? "bg-primary" : "bg-border-subtle"}`} />
+                </div>
+                {classes.length === 0 ? (
+                  <div className="py-8 text-center text-xs text-text-muted/60 font-medium">
+                    Sem aulas
+                  </div>
+                ) : (
+                  <ul className="space-y-2.5">
+                    {classes.map((classItem) => (
+                      <li key={`${classItem.time}-${classItem.name}`}>
+                        <div className="rounded-xl border border-border-subtle bg-surface p-3 shadow-2xs space-y-1">
+                          <p className="text-xs font-bold text-primary font-mono">
+                            {classItem.time}
+                          </p>
+                          <p className="text-xs font-bold text-foreground line-clamp-1">
+                            {classItem.name}
+                          </p>
+                          <p className="text-[10px] text-text-muted">
+                            {classItem.place}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          ))}
         </div>
       </div>
     </div>
@@ -637,7 +604,7 @@ export function HistorySection({
       <div className="mb-4 flex flex-col gap-2 sm:max-w-xs">
         <label
           htmlFor="history-semester"
-          className="text-sm font-semibold text-[#202124]"
+          className="text-sm font-semibold text-foreground"
         >
           Semestre
         </label>
@@ -645,7 +612,7 @@ export function HistorySection({
           id="history-semester"
           value={effectiveSemester}
           onChange={(event) => setSelectedSemester(event.target.value)}
-          className="rounded-xl border border-[#D8D4F5] bg-white px-3 py-2.5 text-sm font-semibold text-[#202124] outline-none focus:border-[#5B4BDB] focus:ring-2 focus:ring-[#5B4BDB]/20"
+          className="rounded-xl border border-border-subtle bg-surface px-3 py-2.5 text-sm font-semibold text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           {semesters.map((semester) => (
             <option key={semester} value={semester}>
@@ -654,19 +621,19 @@ export function HistorySection({
           ))}
         </select>
       </div>
-      <p className="mb-3 text-sm text-gray-600" aria-live="polite">
+      <p className="mb-3 text-sm text-text-muted" aria-live="polite">
         {semesterHistory.length}{" "}
         {semesterHistory.length === 1 ? "disciplina" : "disciplinas"} em{" "}
-        <span className="font-semibold text-[#202124]">{effectiveSemester}</span>
+        <span className="font-semibold text-foreground">{effectiveSemester}</span>
       </p>
-      <div className="overflow-x-auto rounded-2xl border border-[#E8E6F8] bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-border-subtle bg-surface">
         <table className="min-w-[700px] w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             {realRows
               ? `Histórico acadêmico oficial do semestre ${effectiveSemester}`
               : `Histórico acadêmico demonstrativo do semestre ${effectiveSemester}`}
           </caption>
-          <thead className="bg-[#F7F7FA] text-xs uppercase tracking-wide text-gray-500">
+          <thead className="bg-surface-soft text-xs uppercase tracking-wide text-text-muted">
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold">Disciplina</th>
               <th scope="col" className="px-4 py-3 font-semibold">Menção</th>
@@ -674,15 +641,15 @@ export function HistorySection({
               <th scope="col" className="px-4 py-3 font-semibold">Situação</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-border-subtle">
             {semesterHistory.map((row, index) => (
               <tr key={`${row.semester}-${row.code}-${row.status}-${index}`}>
                 <td className="px-4 py-3">
-                  <span className="block font-semibold text-[#202124]">{row.name}</span>
-                  <span className="mt-0.5 block text-xs text-gray-500">{row.code}</span>
+                  <span className="block font-semibold text-foreground">{row.name}</span>
+                  <span className="mt-0.5 block text-xs text-text-muted">{row.code}</span>
                 </td>
-                <td className="px-4 py-3 font-semibold text-[#202124]">{row.mention}</td>
-                <td className="px-4 py-3 text-gray-700">{row.attendance}</td>
+                <td className="px-4 py-3 font-semibold text-foreground">{row.mention}</td>
+                <td className="px-4 py-3 text-text-muted">{row.attendance}</td>
                 <td className="px-4 py-3">
                   <span
                     className={
@@ -763,8 +730,8 @@ function PerformanceSection({
             detail={`${totalAprovadas} de ${elegiveis.length} componentes`}
           />
         </dl>
-        <section className="mt-4 rounded-2xl border border-[#E8E6F8] bg-white p-4 sm:p-5">
-          <h3 className="font-bold text-[#202124]">Aprovações por semestre</h3>
+        <section className="mt-4 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5">
+          <h3 className="font-bold text-foreground">Aprovações por semestre</h3>
           <p className="mt-1 text-xs text-gray-500">
             Percentual de componentes aprovados em cada semestre cursado.
           </p>
@@ -778,11 +745,11 @@ function PerformanceSection({
                   className="h-2.5 overflow-hidden rounded-full bg-[#E8E6F8]"
                 >
                   <div
-                    className="h-full rounded-full bg-[#5B4BDB]"
+                    className="h-full rounded-full bg-primary"
                     style={{ width: `${approvals}%` }}
                   />
                 </div>
-                <span className="text-right text-xs font-bold text-[#5142C5]">
+                <span className="text-right text-xs font-bold text-primary-text">
                   {approvals}%
                 </span>
               </li>
@@ -805,8 +772,8 @@ function PerformanceSection({
         <Metric label="MP demonstrativa" value="8,50" detail="Média parcial fictícia" />
         <Metric label="Aprovações" value="89%" detail="No último semestre demonstrativo" />
       </dl>
-      <section className="mt-4 rounded-2xl border border-[#E8E6F8] bg-white p-4 sm:p-5">
-        <h3 className="font-bold text-[#202124]">Aprovações por semestre</h3>
+      <section className="mt-4 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5">
+        <h3 className="font-bold text-foreground">Aprovações por semestre</h3>
         <p className="mt-1 text-xs text-gray-500">
           Percentual de disciplinas aprovadas em cada semestre fictício.
         </p>
@@ -820,11 +787,11 @@ function PerformanceSection({
                 className="h-2.5 overflow-hidden rounded-full bg-[#E8E6F8]"
               >
                 <div
-                  className="h-full rounded-full bg-[#5B4BDB]"
+                  className="h-full rounded-full bg-primary"
                   style={{ width: `${approvals}%` }}
                 />
               </div>
-              <span className="text-right text-xs font-bold text-[#5142C5]">
+              <span className="text-right text-xs font-bold text-primary-text">
                 {approvals}%
               </span>
             </li>
@@ -904,56 +871,73 @@ export default function AcademicProfileDashboard({
   return (
     <section
       aria-label="Painel acadêmico"
-      className="rounded-3xl border border-[#E8E6F8] bg-white p-4 shadow-xs sm:p-6 lg:p-7"
+      className="rounded-3xl border border-border-subtle bg-surface p-5 shadow-xs sm:p-7 lg:p-8"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5B4BDB]">
-            Acompanhamento acadêmico
-          </p>
-          <h2 className="mt-1 text-xl font-bold text-[#202124] sm:text-2xl">
-            Minha vida universitária
-          </h2>
-        </div>
-        {!importedData && consented && (
-          <button
-            type="button"
-            onClick={onRevokeConsent}
-            className="w-fit rounded-xl border border-[#D8D4F5] px-3 py-2 text-sm font-semibold text-[#5B4BDB] transition-colors hover:bg-[#F7F7FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] focus-visible:ring-offset-2"
-          >
-            Ocultar demonstração
-          </button>
-        )}
-      </div>
+      {/* Topo com Título e Segmented Control (Modelo 2) */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-border-subtle">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
+              Acompanhamento acadêmico
+            </p>
+            <h2 className="mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              Minha vida universitária
+            </h2>
+          </div>
 
-      <div
-        role="tablist"
-        aria-label="Seções do perfil acadêmico"
-        className="mt-5 grid grid-cols-2 gap-1.5 sm:grid-cols-5"
-      >
-        {profileSections.map((section, index) => (
-          <button
-            key={section.id}
-            ref={(element) => {
-              tabRefs.current[index] = element;
-            }}
-            id={`profile-tab-${section.id}`}
-            type="button"
-            role="tab"
-            aria-selected={activeSection === section.id}
-            aria-controls="profile-tabpanel"
-            tabIndex={activeSection === section.id ? 0 : -1}
-            onClick={() => setActiveSection(section.id)}
-            onKeyDown={(event) => handleTabKeyDown(event, index)}
-            className={`w-full rounded-xl px-3 py-2.5 text-center text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] focus-visible:ring-offset-2 ${
-              activeSection === section.id
-                ? "bg-[#5B4BDB] text-white shadow-xs"
-                : "text-gray-600 hover:bg-[#F0EEFF] hover:text-[#5142C5]"
-            }`}
+          {!importedData && consented && (
+            <button
+              type="button"
+              onClick={onRevokeConsent}
+              className="lg:hidden w-fit rounded-xl border border-border-subtle px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-surface-soft"
+            >
+              Ocultar demonstração
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3 self-start lg:self-auto flex-wrap sm:flex-nowrap">
+          {/* Segmented Control Pill Tabs */}
+          <div
+            role="tablist"
+            aria-label="Seções do perfil acadêmico"
+            className="inline-flex p-1.5 rounded-2xl bg-surface-muted border border-border-subtle overflow-x-auto"
           >
-            {section.label}
-          </button>
-        ))}
+            {profileSections.map((section, index) => (
+              <button
+                key={section.id}
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
+                id={`profile-tab-${section.id}`}
+                type="button"
+                role="tab"
+                aria-selected={activeSection === section.id}
+                aria-controls="profile-tabpanel"
+                tabIndex={activeSection === section.id ? 0 : -1}
+                onClick={() => setActiveSection(section.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  activeSection === section.id
+                    ? "bg-primary text-white shadow-xs"
+                    : "text-text-muted hover:text-foreground hover:bg-surface/50"
+                }`}
+              >
+                {section.label}
+              </button>
+            ))}
+          </div>
+
+          {!importedData && consented && (
+            <button
+              type="button"
+              onClick={onRevokeConsent}
+              className="hidden lg:inline-block w-fit rounded-xl border border-border-subtle px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-surface-soft"
+            >
+              Ocultar demonstração
+            </button>
+          )}
+        </div>
       </div>
 
       <div
@@ -961,14 +945,14 @@ export default function AcademicProfileDashboard({
         role="tabpanel"
         aria-labelledby={`profile-tab-${activeSection}`}
         tabIndex={0}
-        className="mt-4 min-h-72 border-t border-gray-100 pt-5 focus:outline-none"
+        className="mt-6 min-h-72 focus:outline-none"
       >
         {!canShowContent ? (
-          <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-[#B8B1ED] bg-[#F8F7FF] p-5 sm:p-7">
-            <h3 className="font-bold text-[#29234D]">
+          <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-border-subtle bg-surface-muted p-5 sm:p-7">
+            <h3 className="font-bold text-foreground">
               Visualize o painel demonstrativo
             </h3>
-            <p className="mt-2 text-sm leading-6 text-gray-600">
+            <p className="mt-2 text-sm leading-6 text-text-muted">
               As seções contêm exemplos fictícios de trajetória, histórico,
               desempenho e rotina acadêmica. Não consultamos o SIGAA, não usamos
               dados reais e esta autorização vale somente durante esta visita.
@@ -976,7 +960,7 @@ export default function AcademicProfileDashboard({
             <button
               type="button"
               onClick={onConsent}
-              className="mt-4 rounded-xl bg-[#5B4BDB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4F3EC9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] focus-visible:ring-offset-2"
+              className="mt-4 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Concordar e abrir demonstração
             </button>
@@ -985,7 +969,7 @@ export default function AcademicProfileDashboard({
           renderSection(activeSection, importedData)
         )}
       </div>
-      <p className="mt-5 border-t border-gray-100 pt-3 text-xs leading-5 text-gray-500">
+      <p className="mt-5 border-t border-border-subtle pt-3 text-xs leading-5 text-text-muted">
         {importedData
           ? "Dados reais extraídos do seu Histórico Escolar do SIGAA/UnB e salvos localmente neste navegador."
           : "Protótipo: todos os dados acadêmicos são fictícios. Nenhuma integração com o SIGAA está ativa."}

@@ -31,15 +31,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variantes de estilo com a paleta oficial:
     // #5B4BDB (Primária), #7C6CF0 (Hover/Secundária), #F7F7FA (Fundo)
     const baseStyles =
-      "inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#5B4BDB] focus:ring-offset-2 select-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
+      "inline-flex items-center justify-center font-medium rounded-xl transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 select-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
 
     const variantStyles: Record<ButtonVariant, string> = {
       primary:
-        "bg-[#5B4BDB] text-white shadow-sm hover:bg-[#4F3EC9] active:bg-[#4335B0]",
+        "bg-primary text-white shadow-xs hover:bg-primary-dark active:bg-primary-dark",
       outline:
-        "border-2 border-[#5B4BDB] text-[#5B4BDB] bg-transparent hover:bg-[#5B4BDB]/10 active:bg-[#5B4BDB]/15",
+        "border border-primary text-primary bg-transparent hover:bg-primary/10 active:bg-primary/15",
       ghost:
-        "text-[#5B4BDB] bg-transparent hover:bg-[#5B4BDB]/10 active:bg-[#5B4BDB]/15",
+        "text-primary bg-transparent hover:bg-primary/10 active:bg-primary/15",
     };
 
     const sizeStyles: Record<ButtonSize, string> = {

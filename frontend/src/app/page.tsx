@@ -75,11 +75,11 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+    <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
       {/* Link de Salto de Navegacao para Teclado (WCAG 2.4.1) */}
       <a
         href="#catalogo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#5B4BDB] focus:text-white focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#5B4BDB]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#5B4BDB]"
       >Pular para o conteúdo principal</a>
 
       {/* Barra de Navegação */}
@@ -93,15 +93,15 @@ export default function HomePage() {
         <DataCollectionBanner />
 
         {/* Hero Section */}
-        <section className="home-hero relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-white to-[#EDE9FD]/50 border border-[#E8E6F8] p-8 sm:p-12 shadow-xs">
+        <section className="home-hero relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-white to-[#EDE9FD]/50 border border-border-subtle p-8 sm:p-12 shadow-xs">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#5B4BDB]/10 px-3 py-1 text-xs font-bold text-[#5B4BDB] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary mb-4">
               <span>Universidade de Brasília • MDS 2026/2</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#202124] tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-foreground tracking-tight leading-tight">
               O hub colaborativo das disciplinas da{" "}
-              <span className="text-[#5B4BDB]">UnB</span>
+              <span className="text-primary">UnB</span>
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-gray-700 leading-relaxed font-normal">
@@ -110,19 +110,19 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#catalogo" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] focus-visible:ring-offset-2 rounded-xl">
+              <a href="#catalogo" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-xl">
                 <Button variant="primary" size="lg" className="shadow-md">
                   Explorar Cursos
                 </Button>
               </a>
-              <Link href="/disciplinas" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] focus-visible:ring-offset-2 rounded-xl">
-                <Button variant="outline" size="lg" className="border-[#5B4BDB] text-[#5B4BDB] hover:bg-[#5B4BDB]/5">
+              <Link href="/disciplinas" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-xl">
+                <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary/5">
                   Explorar Disciplinas
                 </Button>
               </Link>
               {!isLoggedIn && (
-                <Link href="/login" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] focus-visible:ring-offset-2 rounded-xl">
-                  <Button variant="ghost" size="lg" className="text-gray-700 hover:text-[#5B4BDB]">
+                <Link href="/login" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-xl">
+                  <Button variant="ghost" size="lg" className="text-gray-700 hover:text-primary">
                     Entrar na Comunidade
                   </Button>
                 </Link>
@@ -131,7 +131,7 @@ export default function HomePage() {
           </div>
 
           <div
-            className="absolute -right-12 -bottom-12 w-96 h-96 bg-[#5B4BDB]/5 rounded-full blur-3xl pointer-events-none"
+            className="absolute -right-12 -bottom-12 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"
             aria-hidden="true"
           />
         </section>
@@ -143,16 +143,16 @@ export default function HomePage() {
         <section
           id="catalogo"
           aria-labelledby="catalogo-heading"
-          className="bg-white rounded-3xl border border-[#E8E6F8] p-6 sm:p-8 shadow-xs flex flex-col gap-6"
+          className="bg-white rounded-3xl border border-border-subtle p-6 sm:p-8 shadow-xs flex flex-col gap-6"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#F7F7FA] pb-6">
             <div>
-              <span className="text-xs font-bold text-[#5B4BDB] uppercase tracking-wider">
+              <span className="text-xs font-bold text-primary uppercase tracking-wider">
                 Catálogo Geral
               </span>
               <h2
                 id="catalogo-heading"
-                className="text-2xl sm:text-3xl font-bold text-[#202124] tracking-tight mt-1"
+                className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight mt-1"
               >
                 Cursos de Graduação
               </h2>
@@ -182,14 +182,14 @@ export default function HomePage() {
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Buscar curso (ex: Software)..."
-                className="w-full pl-10 pr-9 py-2.5 bg-[#F7F7FA] border border-[#E8E6F8] rounded-xl text-sm text-[#202124] placeholder-gray-600 focus:outline-none focus:border-[#5B4BDB] focus:ring-2 focus:ring-[#5B4BDB]/20 focus-visible:ring-2 focus-visible:ring-[#5B4BDB] transition-all"
+                className="w-full pl-10 pr-9 py-2.5 bg-surface-soft border border-border-subtle rounded-xl text-sm text-foreground placeholder-gray-600 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:ring-2 focus-visible:ring-primary transition-all"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => handleSearchChange("")}
                   aria-label="Limpar termo de busca"
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-600 hover:text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] rounded-lg"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-600 hover:text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -214,10 +214,10 @@ export default function HomePage() {
                     type="button"
                     onClick={() => handleCampusChange(campus)}
                     aria-pressed={active}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] focus-visible:ring-offset-2 ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                       active
-                        ? "bg-[#5B4BDB] text-white shadow-xs"
-                        : "bg-[#F7F7FA] text-gray-700 hover:bg-[#EDE9FD] hover:text-[#5B4BDB]"
+                        ? "bg-primary text-white shadow-xs"
+                        : "bg-surface-soft text-gray-700 hover:bg-primary-soft hover:text-primary"
                     }`}
                   >
                     {campus}
@@ -233,10 +233,10 @@ export default function HomePage() {
               aria-atomic="true"
               className="text-xs text-gray-700 shrink-0"
             >
-              Exibindo <span className="font-bold text-[#202124]">{filteredCourses.length}</span> cursos{" "}
+              Exibindo <span className="font-bold text-foreground">{filteredCourses.length}</span> cursos{" "}
               {selectedCampus !== "Todos" && (
                 <>
-                  no campus <strong className="text-[#5B4BDB]">{selectedCampus}</strong>
+                  no campus <strong className="text-primary">{selectedCampus}</strong>
                 </>
               )}
             </p>
@@ -249,7 +249,7 @@ export default function HomePage() {
                   handleCampusChange("Todos");
                   handleYearChange("all");
                 }}
-                className="text-xs text-[#5B4BDB] hover:text-[#4F3EC9] font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BDB] rounded-md px-1"
+                className="text-xs text-primary hover:text-primary-dark font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md px-1"
               >
                 Redefinir filtros
               </button>
@@ -288,7 +288,7 @@ export default function HomePage() {
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-2xl border border-[#E8E6F8] p-6 shadow-xs animate-pulse flex flex-col justify-between h-56"
+                  className="bg-white rounded-2xl border border-border-subtle p-6 shadow-xs animate-pulse flex flex-col justify-between h-56"
                 >
                   <div>
                     <div className="h-4 bg-gray-200 rounded-md w-1/3 mb-4" />
@@ -324,8 +324,8 @@ export default function HomePage() {
             </>
           ) : (
             /* Estado Vazio */
-            <div className="bg-white rounded-3xl border border-[#E8E6F8] p-12 text-center max-w-md mx-auto">
-              <div className="h-12 w-12 rounded-2xl bg-[#5B4BDB]/10 text-[#5B4BDB] flex items-center justify-center mx-auto mb-4">
+            <div className="bg-white rounded-3xl border border-border-subtle p-12 text-center max-w-md mx-auto">
+              <div className="h-12 w-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path
                     strokeLinecap="round"
@@ -335,7 +335,7 @@ export default function HomePage() {
                   />
                 </svg>
               </div>
-              <h3 className="text-base font-bold text-[#202124]">
+              <h3 className="text-base font-bold text-foreground">
                 Nenhum curso encontrado
               </h3>
               <p className="text-xs text-gray-700 mt-1 mb-6">

@@ -157,24 +157,24 @@ function DisciplinasContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+    <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
       <Navbar />
 
       <main className="flex-1 pb-16">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-white border-b border-[#EDE9FD]">
+        <section className="relative overflow-hidden bg-white border-b border-border-subtle">
           <div className="relative mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 max-w-7xl">
             <div className="flex items-center gap-5">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EDE9FD]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft">
                 <StoolIllustration size={44} />
               </div>
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#5B4BDB] uppercase tracking-wider mb-1">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-wider mb-1">
                   <span>Universidade de Brasília</span>
                   <span>•</span>
                   <span>Catálogo Geral</span>
                 </div>
-                <h1 className="text-2xl sm:text-4xl font-extrabold text-[#202124] tracking-tight">
+                <h1 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight">
                   Pesquisar Disciplinas da UnB
                 </h1>
                 <p className="mt-1.5 text-sm sm:text-base text-gray-500 max-w-3xl">
@@ -187,11 +187,11 @@ function DisciplinasContent() {
 
         {/* Área de Filtros e Busca */}
         <div className="mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 max-w-7xl">
-          <section className="mb-8 rounded-3xl bg-white p-5 sm:p-6 border border-[#E8E6F8] shadow-xs">
+          <section className="mb-8 rounded-3xl bg-white p-5 sm:p-6 border border-border-subtle shadow-xs">
             {/* Barra de Pesquisa */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 rounded-2xl bg-white border-2 border-[#DDD8FA] p-2 pl-4 focus-within:border-[#5B4BDB] transition-all">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 rounded-2xl bg-white border-2 border-[#DDD8FA] p-2 pl-4 focus-within:border-primary transition-all">
               <div className="flex items-center gap-3 flex-1">
-                <svg width="22" height="22" viewBox="0 0 23 23" fill="none" aria-hidden="true" className="text-[#7C6CF0]">
+                <svg width="22" height="22" viewBox="0 0 23 23" fill="none" aria-hidden="true" className="text-secondary">
                   <circle cx="10" cy="10" r="6.5" stroke="currentColor" strokeWidth="1.8" />
                   <path d="M15 15l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
@@ -204,7 +204,7 @@ function DisciplinasContent() {
                   }}
                   placeholder="Digite o nome da disciplina ou código ex: MAT0025, CIC0004, FGA0138..."
                   aria-label="Pesquisar disciplinas da UnB"
-                  className="flex-1 bg-transparent py-2 text-sm text-[#202124] outline-none placeholder-gray-400"
+                  className="flex-1 bg-transparent py-2 text-sm text-foreground outline-none placeholder-gray-400"
                 />
                 {query && (
                   <button
@@ -222,7 +222,7 @@ function DisciplinasContent() {
               <button
                 type="button"
                 onClick={executeSearch}
-                className="rounded-xl bg-[#5B4BDB] px-6 sm:px-8 py-3 text-sm font-bold text-white transition-all hover:brightness-110 shadow-xs active:scale-95"
+                className="rounded-xl bg-primary px-6 sm:px-8 py-3 text-sm font-bold text-white transition-all hover:brightness-110 shadow-xs active:scale-95"
               >
                 Buscar
               </button>
@@ -243,8 +243,8 @@ function DisciplinasContent() {
                         aria-pressed={selected}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                           selected
-                            ? "bg-[#5B4BDB] text-white shadow-xs"
-                            : "bg-[#F7F7FA] text-gray-600 border border-[#E1DFEA] hover:border-[#5B4BDB]/40 hover:text-[#5B4BDB]"
+                            ? "bg-primary text-white shadow-xs"
+                            : "bg-surface-soft text-gray-600 border border-border-subtle hover:border-primary/40 hover:text-primary"
                         }`}
                       >
                         {item}
@@ -262,7 +262,7 @@ function DisciplinasContent() {
                   <select
                     value={department}
                     onChange={(event) => handleDepartmentChange(event.target.value)}
-                    className="w-full appearance-none rounded-xl bg-[#F7F7FA] border border-[#E1DFEA] px-4 py-2.5 pr-10 text-xs font-medium text-[#202124] outline-none focus:border-[#5B4BDB]"
+                    className="w-full appearance-none rounded-xl bg-surface-soft border border-border-subtle px-4 py-2.5 pr-10 text-xs font-medium text-foreground outline-none focus:border-primary"
                   >
                     <option value="Todos os Departamentos">
                       Todos os Departamentos
@@ -294,7 +294,7 @@ function DisciplinasContent() {
             </div>
 
             {/* Filtro por Grande Área */}
-            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#ECEAF5] pt-5">
+            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-5">
               <span className="mr-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
                 Grande área:
               </span>
@@ -308,7 +308,7 @@ function DisciplinasContent() {
                     aria-pressed={selected}
                     className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all ${
                       selected
-                        ? "bg-[#EDE9FD] text-[#5B4BDB]"
+                        ? "bg-primary-soft text-primary"
                         : "text-gray-500 hover:text-gray-900"
                     }`}
                   >
@@ -319,7 +319,7 @@ function DisciplinasContent() {
             </div>
 
             {/* Alternador: Apenas disciplinas com turmas ofertadas */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#ECEAF5] pt-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
               <label className="relative inline-flex items-center cursor-pointer select-none">
                 <input
                   type="checkbox"
@@ -331,7 +331,7 @@ function DisciplinasContent() {
                   className="sr-only peer"
                 />
                 <div
-                  className={`relative w-10 h-5.5 rounded-full transition-colors peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#5B4BDB]/30 ${
+                  className={`relative w-10 h-5.5 rounded-full transition-colors peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 ${
                     onlyWithClasses
                       ? "bg-[var(--primary)]"
                       : "border border-[var(--border-subtle)] bg-[var(--surface-muted)]"
@@ -360,10 +360,10 @@ function DisciplinasContent() {
           {/* Barra de Ordenação e Contador */}
           <div className="mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <p className="text-xs sm:text-sm text-gray-600">
-              Exibindo <strong className="text-[#202124]">{filteredResults.length} disciplinas</strong>{" "}
+              Exibindo <strong className="text-foreground">{filteredResults.length} disciplinas</strong>{" "}
               {query.trim() && (
                 <>
-                  para <strong className="text-[#5B4BDB]">&quot;{query.trim()}&quot;</strong>
+                  para <strong className="text-primary">&quot;{query.trim()}&quot;</strong>
                 </>
               )}{" "}
               {onlyWithClasses ? "com turmas ofertadas" : "no catálogo geral"}
@@ -377,7 +377,7 @@ function DisciplinasContent() {
                   onChange={(event) =>
                     handleSortChange(event.target.value as DisciplineSortOption)
                   }
-                  className="w-full appearance-none rounded-xl bg-white border border-[#E1DFEA] px-3.5 py-2 pr-8 text-xs font-semibold text-[#202124] outline-none focus:border-[#5B4BDB]"
+                  className="w-full appearance-none rounded-xl bg-white border border-border-subtle px-3.5 py-2 pr-8 text-xs font-semibold text-foreground outline-none focus:border-primary"
                 >
                   {DISCIPLINE_SORT_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -439,7 +439,7 @@ function DisciplinasContent() {
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-2xl border border-[#E8E6F8] p-6 shadow-xs animate-pulse flex flex-col justify-between h-56"
+                  className="bg-white rounded-2xl border border-border-subtle p-6 shadow-xs animate-pulse flex flex-col justify-between h-56"
                 >
                   <div>
                     <div className="h-4 bg-gray-200 rounded-md w-1/4 mb-4" />
@@ -480,11 +480,11 @@ function DisciplinasContent() {
               />
             </>
           ) : (
-            <section className="flex flex-col items-center rounded-3xl bg-white border border-[#E8E6F8] px-8 py-16 text-center max-w-md mx-auto">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EDE9FD]">
+            <section className="flex flex-col items-center rounded-3xl bg-white border border-border-subtle px-8 py-16 text-center max-w-md mx-auto">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft">
                 <StoolIllustration size={42} />
               </div>
-              <h2 className="text-lg font-bold text-[#202124]">Nenhuma disciplina encontrada</h2>
+              <h2 className="text-lg font-bold text-foreground">Nenhuma disciplina encontrada</h2>
               <p className="mt-2 text-xs text-gray-500 leading-relaxed">
                 {onlyWithClasses
                   ? "Nenhuma disciplina com turmas ofertadas atendeu aos critérios. Você pode desmarcar o filtro para consultar o catálogo histórico completo."
@@ -495,7 +495,7 @@ function DisciplinasContent() {
                   <button
                     type="button"
                     onClick={() => setOnlyWithClasses(false)}
-                    className="rounded-xl border border-[#5B4BDB] text-[#5B4BDB] bg-white px-4 py-2 text-xs font-semibold hover:bg-[#EDE9FD]/40 transition-colors"
+                    className="rounded-xl border border-primary text-primary bg-white px-4 py-2 text-xs font-semibold hover:bg-primary-soft/40 transition-colors"
                   >
                     Exibir disciplinas sem turmas
                   </button>
@@ -503,7 +503,7 @@ function DisciplinasContent() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="rounded-xl bg-[#5B4BDB] px-4 py-2 text-xs font-semibold text-white hover:brightness-110 transition-colors"
+                  className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white hover:brightness-110 transition-colors"
                 >
                   Redefinir filtros
                 </button>
@@ -522,8 +522,8 @@ export default function DisciplinasPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F7F7FA] flex items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#5B4BDB] border-t-transparent" />
+        <div className="min-h-screen bg-surface-soft flex items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
         </div>
       }
     >
