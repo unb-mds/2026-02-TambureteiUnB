@@ -37,6 +37,7 @@ import ClassFilters, {
 import MaterialModal from "@/components/MaterialModal";
 import OpenDataExportBar from "@/components/OpenDataExportBar";
 import ClassPerformancePieForm from "@/components/ClassPerformancePieForm";
+import DataProvenanceBadge from "@/components/DataProvenanceBadge";
 import { isAuthenticated, subscribeAuthChange } from "@/services/authService";
 import {
   getDisciplineBySlug,
@@ -1127,10 +1128,17 @@ function DisciplineDetailContent() {
                 <h2 className="text-xl sm:text-2xl font-bold text-[#202124]">
                   Painel de Desempenho e Estatísticas Históricas
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm text-gray-500">
+                <p className="mt-1 text-xs sm:text-sm text-gray-500 mb-3">
                   Dados consolidados via DPO/INEP e registros da comunidade
                   discente da UnB
                 </p>
+                <DataProvenanceBadge
+                  origem={activePeriod === "all" ? "MISTO" : "SIGAA_COMUNIDADE"}
+                  anoBaseOuSemestre={activePeriod === "all" ? "Todos os períodos" : activePeriod}
+                  totalAmostras={periodSummary.matriculados}
+                  suprimidoPorLgpd={periodSummary.suppressedByLgpd}
+                  minimoLgpd={5}
+                />
               </div>
 
               <label className="flex w-full sm:w-72 flex-col gap-1.5">
