@@ -37,7 +37,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-semibold text-[#202124] tracking-wide"
+            className="text-xs font-semibold text-foreground tracking-wide"
           >
             {label}
           </label>
@@ -45,7 +45,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
         <div className="relative flex items-center">
           {leftIcon && (
-            <div className="absolute left-3.5 flex items-center pointer-events-none text-gray-400">
+            <div className="absolute left-3.5 flex items-center pointer-events-none text-text-muted">
               {leftIcon}
             </div>
           )}
@@ -59,23 +59,23 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               hasError ? errorId : helperText ? helperId : undefined
             }
             className={`
-              w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder-gray-400 transition-all duration-200
+              w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-foreground placeholder:text-text-muted transition-all duration-200
               ${leftIcon ? "pl-10" : ""}
               ${rightIcon ? "pr-10" : ""}
               ${
                 hasError
-                  ? "border-red-500 text-red-900 focus:border-red-500 focus:ring-4 focus:ring-red-500/15"
-                  : "border-[#E8E6F8] hover:border-[#7C6CF0]/50 focus:border-[#5B4BDB] focus:ring-4 focus:ring-[#5B4BDB]/15"
+                  ? "border-red-500 text-red-600 focus:border-red-500 focus-visible:ring-2 focus-visible:ring-red-500/20"
+                  : "border-border-subtle hover:border-primary/40 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
               }
               focus:outline-none
-              disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-200
+              disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted/60 disabled:border-border-subtle
               ${className}
             `}
             {...props}
           />
 
           {rightIcon && (
-            <div className="absolute right-3.5 flex items-center text-gray-400">
+            <div className="absolute right-3.5 flex items-center text-text-muted">
               {rightIcon}
             </div>
           )}
@@ -85,10 +85,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <p
             id={errorId}
             role="alert"
-            className="text-xs text-red-600 flex items-center gap-1 font-medium mt-0.5"
+            className="text-xs text-red-500 flex items-center gap-1 font-medium mt-0.5"
           >
             <svg
-              className="w-3.5 h-3.5 shrink-0 text-red-500"
+              className="w-3.5 h-3.5 shrink-0"
               fill="currentColor"
               viewBox="0 0 20 20"
               aria-hidden="true"
@@ -104,7 +104,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {!hasError && helperText && (
-          <p id={helperId} className="text-xs text-gray-500 mt-0.5">
+          <p id={helperId} className="text-xs text-text-muted mt-0.5">
             {helperText}
           </p>
         )}

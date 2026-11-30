@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
+import Button from "@/components/Button";
 import { MaterialType, SelectedFileItem, UploadProgressInfo, UploadStatus } from "@/types/material";
 import {
   validateFileFormat,
@@ -481,20 +482,22 @@ export default function MaterialModal({
                 {successMessage}
               </p>
               <div className="flex gap-3">
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="sm"
                   onClick={handleResetForm}
-                  className="rounded-xl border border-[#EDE9FD] px-4 py-2.5 text-xs font-semibold text-[#5B4BDB] hover:bg-[#EDE9FD]/40 cursor-pointer"
                 >
                   Enviar outros materiais
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="primary"
+                  size="sm"
                   onClick={handleClose}
-                  className="rounded-xl bg-[#5B4BDB] px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 cursor-pointer"
                 >
                   Concluir e fechar
-                </button>
+                </Button>
               </div>
             </div>
           ) : activeTab === "files" ? (
@@ -719,30 +722,31 @@ export default function MaterialModal({
               </div>
 
               {/* Botões de Ação */}
-              <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
-                <button
+              <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-border-subtle">
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="md"
                   onClick={handleClose}
                   disabled={uploadStatus === "uploading"}
-                  className="rounded-xl border border-gray-300 px-4 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50 cursor-pointer"
                 >
                   Cancelar
-                </button>
-                <button
+                </Button>
+                <Button
                   type="submit"
+                  variant="primary"
+                  size="md"
+                  isLoading={uploadStatus === "uploading"}
                   disabled={
                     uploadStatus === "uploading" ||
                     selectedFiles.length === 0 ||
                     selectedFiles.some((f) => !!f.error)
                   }
-                  className="rounded-xl bg-[#5B4BDB] px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs"
                 >
-                  {uploadStatus === "uploading"
-                    ? `Enviando (${progressInfo.percent}%)...`
-                    : selectedFiles.length > 1
+                  {selectedFiles.length > 1
                     ? `Enviar ${selectedFiles.length} materiais`
                     : "Enviar Material"}
-                </button>
+                </Button>
               </div>
             </form>
           ) : (
@@ -821,22 +825,25 @@ export default function MaterialModal({
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
-                <button
+              <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-border-subtle">
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="md"
                   onClick={handleClose}
                   disabled={uploadStatus === "uploading"}
-                  className="rounded-xl border border-gray-300 px-4 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer disabled:opacity-50"
                 >
                   Cancelar
-                </button>
-                <button
+                </Button>
+                <Button
                   type="submit"
+                  variant="primary"
+                  size="md"
+                  isLoading={uploadStatus === "uploading"}
                   disabled={uploadStatus === "uploading"}
-                  className="rounded-xl bg-[#5B4BDB] px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 cursor-pointer shadow-xs disabled:opacity-60"
                 >
-                  {uploadStatus === "uploading" ? "Enviando link..." : "Adicionar Link"}
-                </button>
+                  Adicionar Link
+                </Button>
               </div>
             </form>
           )}
