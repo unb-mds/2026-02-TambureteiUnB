@@ -578,16 +578,17 @@ export const TurmaEstatisticaModal: React.FC<TurmaEstatisticaModalProps> = ({
             )}
 
             <div className="mt-2 flex items-center justify-end gap-3 pt-3 border-t border-[var(--border-subtle)]">
-              <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={submitting}>
+              <Button type="button" variant="secondary" size="md" onClick={onClose} disabled={submitting}>
                 Cancelar
               </Button>
               <Button
                 type="submit"
                 variant="primary"
-                size="sm"
+                size="md"
+                isLoading={submitting}
                 disabled={submitting || loadingStatus || !turmaSelecionada || isTurmaSelecionadaIndisponivel}
               >
-                {submitting ? "Enviando..." : "Submeter Estatísticas"}
+                Submeter Estatísticas
               </Button>
             </div>
           </form>
