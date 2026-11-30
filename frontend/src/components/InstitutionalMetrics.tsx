@@ -1,4 +1,5 @@
 import React from "react";
+import DataProvenanceBadge from "@/components/DataProvenanceBadge";
 
 export interface MetricItem {
   id: string;
@@ -55,6 +56,14 @@ export default function InstitutionalMetrics({ className = "" }: InstitutionalMe
           >
             Métricas Consolidadas da UnB
           </h2>
+          <div className="mt-3">
+            <DataProvenanceBadge
+              origem="DPO"
+              anoBaseOuSemestre="Anuário DPO / UnB"
+              totalAmostras={0}
+              suprimidoPorLgpd={false}
+            />
+          </div>
         </div>
         <p className="max-w-md text-sm text-gray-700 leading-relaxed font-medium">
           Acompanhamento estatístico contínuo das matrizes curriculares, indicadores de aprovação e colaboração estudantil em toda a universidade.
