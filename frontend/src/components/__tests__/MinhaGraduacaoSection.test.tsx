@@ -231,3 +231,119 @@ test("MinhaGraduacaoSection renderiza estado acolhedor e link oficial para curso
   assert.doesNotMatch(markup, /Grade curricular · Engenharia de Software/);
   assert.match(markup, /Acessar grade oficial no SIGAA/);
 });
+
+test("MinhaGraduacaoSection exibe visao executiva de disciplinas liberadas e horas pendentes por categoria", () => {
+  const markup = renderToStaticMarkup(<MinhaGraduacaoSection importedData={null} />);
+
+  // Resumo claro de horas pendentes (obrigatorias vs optativas vs complementares)
+  assert.match(markup, /Carga obrigatória/);
+  assert.match(markup, /Carga optativa/);
+  assert.match(markup, /Carga complementar/);
+  assert.match(markup, /840 h pendentes/);
+  assert.match(markup, /660 h pendentes/);
+  assert.match(markup, /120 h pendentes/);
+
+  // Bloco executivo de disciplinas liberadas para o proximo semestre
+  assert.match(markup, /Disciplinas Liberadas para o Próximo Semestre/);
+  assert.match(markup, /Apta para matrícula/);
+  // No estado demonstrativo, FGA0146 (ED1) esta concluida, liberando FGA0003, FGA0030 e FGA0124
+  assert.match(markup, /COMPILADORES 1/);
+  assert.match(markup, /ESTRUTURAS DE DADOS 2/);
+  assert.match(markup, /FUNDAMENTOS DE SISTEMAS OPERACIONAIS/);
+  assert.match(markup, /PROJETO DE ALGORITMOS/);
+});
+
+test("MinhaGraduacaoSection sincroniza disciplinas liberadas e horas complementares com historico importado", () => {
+  const mockSynced: HistoricoImportacaoResponse = {
+    autenticidade_estrutural_valida: true,
+    contribuicao: {
+      total_elegiveis: 1,
+      novas_contribuicoes: 1,
+      duplicadas_ignoradas: 0,
+      disciplinas_nao_encontradas: [],
+      turmas_atualizadas: 0,
+      turmas_liberadas_lgpd: 0,
+      minimo_amostras_lgpd: 5,
+    },
+    dados_academicos: {
+      curso: "Engenharia de Software",
+      curriculo: "2023",
+      status: "Ativo",
+      periodo_inicial: "2024/1",
+      periodo_atual: 4,
+      prazo_conclusao: "2029/2",
+      ira: 4.5,
+      mp: 4.4,
+      data_emissao: "2026-11-26",
+      codigo_verificacao: "SYNC-321",
+    },
+    carga_horaria: {
+      exigido: { obrigatorias: 2400, optativas: 900, complementares: 240, total: 3540 },
+      integralizado: { obrigatorias: 900, optativas: 180, complementares: 60, total: 1140 },
+      pendente: { obrigatorias: 1500, optativas: 720, complementares: 180, total: 2400 },
+    },
+    cursadas: [
+      {
+        semestre: "2024/1",
+        codigo: "CIC0004",
+        nome: "ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES",
+        slug: "algoritmos-e-programacao-de-computadores",
+        professores: [],
+        ch: 90,
+        turma: "01",
+        horario: null,
+        local: null,
+        frequencia: 100,
+        mencao: "SS",
+        situacao: "APR",
+        natureza_simbolo: "OBR",
+      },
+      {
+        semestre: "2024/1",
+        codigo: "MAT0025",
+        nome: "CÁLCULO 1",
+        slug: "calculo-1",
+        professores: [],
+        ch: 90,
+        turma: "01",
+        horario: null,
+        local: null,
+        frequencia: 100,
+        mencao: "MS",
+        situacao: "APR",
+        natureza_simbolo: "OBR",
+      },
+    ],
+    cursando: [
+      {
+        semestre: "2026/1",
+        codigo: "FGA0158",
+        nome: "ORIENTAÇÃO A OBJETOS",
+        slug: "orientacao-a-objetos",
+        professores: [],
+        ch: 60,
+        turma: "01",
+        horario: null,
+        local: null,
+        frequencia: null,
+        mencao: null,
+        situacao: "MATR",
+        natureza_simbolo: "OBR",
+      },
+    ],
+    pendentes: [],
+  };
+
+  const markup = renderToStaticMarkup(<MinhaGraduacaoSection importedData={mockSynced} />);
+
+  // Horas pendentes sincronizadas
+  assert.match(markup, /1500 h pendentes/);
+  assert.match(markup, /720 h pendentes/);
+  assert.match(markup, /180 h pendentes/);
+
+  // Com MAT0025 e CIC0004 concluidos, MAT0026 e FGA0146 aparecem liberadas
+  assert.match(markup, /Pré-requisitos cumpridos:.*MAT0025/);
+  assert.match(markup, /Pré-requisitos cumpridos:.*CIC0004/);
+  // Como FGA0158 esta em andamento, indica disciplina que libera apos o semestre atual (FGA0312)
+  assert.match(markup, /\+\d+ após semestre atual/);
+});

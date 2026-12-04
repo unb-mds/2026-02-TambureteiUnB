@@ -4,10 +4,18 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import type { HistoricoImportacaoResponse } from "@/services/historicoService";
 import type { MatrizCurricularItem } from "@/types/curso";
+import type { DisciplinaElegivelItem } from "@/types/historico";
 import curriculosCursos from "@/data/curriculos-cursos.json";
 import {
-  resolveCourseSlug,
+  buildExecutiveGraduationSummary,
+  DEMO_CONCLUIDAS_CODIGOS,
+  DEMO_CURSANDO_CODIGOS,
+  getDisciplinePrerequisites,
+  getEquivalentCodes,
   getOfficialCurriculumUrl,
+  isApprovedHistoryItem,
+  normalizeDisciplineCode,
+  resolveCourseSlug,
 } from "@/utils/courseCurriculum";
 
 interface MinhaGraduacaoSectionProps {
@@ -15,6 +23,7 @@ interface MinhaGraduacaoSectionProps {
 }
 
 type GradeFilterType = "todas" | "concluidas" | "andamento" | "pendentes";
+type EligibilityTabType = "liberadas" | "apos_atual" | "bloqueadas";
 
 interface GradeItem {
   codigo: string;
@@ -31,141 +40,95 @@ interface GradeItem {
   semestreConclusao?: string | null;
 }
 
-// Situações que confirmam conclusão/aprovação no SIGAA da UnB
-const SITUACOES_APROVADAS = new Set([
-  "APR",
-  "APROVADO",
-  "CUMP",
-  "CUMPRIDO",
-  "DISP",
-  "DISPENSADO",
-  "APROVADA",
-]);
-
-// Mapeamento bidirecional de equivalências curriculares da UnB / FCTE
-const EQUIVALENCIAS_DISCIPLINAS: Record<string, string[]> = {
-  FGA0161: ["FGA0302"],
-  FGA0302: ["FGA0161"],
-};
-
 export default function MinhaGraduacaoSection({
   importedData,
 }: MinhaGraduacaoSectionProps) {
   const [filter, setFilter] = useState<GradeFilterType>("todas");
-  const [selectedDiscipline, setSelectedDiscipline] = useState<GradeItem | null>(null);
+  const [eligibilityTab, setEligibilityTab] =
+    useState<EligibilityTabType>("liberadas");
+  const [selectedDiscipline, setSelectedDiscipline] = useState<GradeItem | null>(
+    null
+  );
 
   // 1. Identifica o curso do estudante
-  const nomeCurso = importedData?.dados_academicos.curso || "Engenharia de Software";
+  const nomeCurso =
+    importedData?.dados_academicos.curso || "Engenharia de Software";
   const slugCurso = resolveCourseSlug(nomeCurso);
   const linkOficialSigaa = getOfficialCurriculumUrl({ slug: slugCurso });
 
-  // 2. Dados consolidados de carga horária
-  const ch = useMemo(() => {
-    if (importedData) {
-      return {
-        exigidaTotal: importedData.carga_horaria.exigido.total,
-        exigidaObrig: importedData.carga_horaria.exigido.obrigatorias,
-        exigidaOpt: importedData.carga_horaria.exigido.optativas,
-        integralizadaTotal: importedData.carga_horaria.integralizado.total,
-        integralizadaObrig: importedData.carga_horaria.integralizado.obrigatorias,
-        integralizadaOpt: importedData.carga_horaria.integralizado.optativas,
-        pendenteTotal: importedData.carga_horaria.pendente.total,
-      };
-    }
-    // Dados demonstrativos
-    return {
-      exigidaTotal: 3600,
-      exigidaObrig: 2400,
-      exigidaOpt: 1200,
-      integralizadaTotal: 1980,
-      integralizadaObrig: 1560,
-      integralizadaOpt: 420,
-      pendenteTotal: 1620,
-    };
-  }, [importedData]);
-
-  // Percentuais de conclusão
-  const pctTotal =
-    ch.exigidaTotal > 0
-      ? Math.round((ch.integralizadaTotal / ch.exigidaTotal) * 100)
-      : 0;
-  const pctObrig =
-    ch.exigidaObrig > 0
-      ? Math.round((ch.integralizadaObrig / ch.exigidaObrig) * 100)
-      : 0;
-  const pctOpt =
-    ch.exigidaOpt > 0
-      ? Math.round((ch.integralizadaOpt / ch.exigidaOpt) * 100)
-      : 0;
-
-  // 3. Monta a grade curricular oficial do curso detectado e cruza com histórico real
+  // 2. Matriz curricular oficial cadastrada para o curso detectado
   const curriculos = curriculosCursos as Record<string, MatrizCurricularItem[]>;
   const temMatrizCadastrada = Boolean(curriculos[slugCurso]);
 
-  const fullGrade = useMemo<GradeItem[]>(() => {
-    // Busca a grade obrigatória oficial do curso cadastrada ou fallback
-    const matrizCurso = curriculos[slugCurso] ||
+  const matrizCurso = useMemo<MatrizCurricularItem[]>(() => {
+    return (
+      curriculos[slugCurso] ||
       (!importedData ? curriculos["engenharia-de-software"] : []) ||
-      [];
+      []
+    );
+  }, [curriculos, slugCurso, importedData]);
 
-    const concluidasMap = new Map<string, { mencao?: string | null; semestre?: string | null }>();
+  // 3. Visão executiva de horas pendentes e disciplinas liberadas para o próximo semestre
+  const executiveSummary = useMemo(
+    () =>
+      buildExecutiveGraduationSummary({
+        importedData,
+        matrizCurso,
+        cursoSlug: slugCurso,
+        nomeCurso,
+        temMatrizCadastrada,
+      }),
+    [importedData, matrizCurso, slugCurso, nomeCurso, temMatrizCadastrada]
+  );
+
+  const { horas } = executiveSummary;
+
+  // 4. Monta a grade curricular oficial do curso detectado e cruza com histórico real
+  const fullGrade = useMemo<GradeItem[]>(() => {
+    const concluidasMap = new Map<
+      string,
+      { mencao?: string | null; semestre?: string | null }
+    >();
     const cursandoSet = new Set<string>();
 
     if (importedData) {
-      // Disciplinas do histórico (cursadas)
       for (const c of importedData.cursadas || []) {
-        const sit = (c.situacao || "").toUpperCase().trim();
-        const mencao = (c.mencao || "").toUpperCase().trim();
-        const mencaoAprovada = ["SS", "MS", "MM"].includes(mencao);
-        const sitAprovada = SITUACOES_APROVADAS.has(sit) || sit.includes("APROV");
-
-        if (sitAprovada || mencaoAprovada) {
-          concluidasMap.set(c.codigo.trim().toUpperCase(), {
+        if (isApprovedHistoryItem(c)) {
+          concluidasMap.set(normalizeDisciplineCode(c.codigo), {
             mencao: c.mencao,
             semestre: c.semestre,
           });
         }
       }
 
-      // Disciplinas em andamento no período atual (cursando)
       for (const c of importedData.cursando || []) {
-        cursandoSet.add(c.codigo.trim().toUpperCase());
+        cursandoSet.add(normalizeDisciplineCode(c.codigo));
       }
 
-      // Marcação adicional de pendências que estejam com flag matriculado no histórico
       for (const p of importedData.pendentes || []) {
         if (p.matriculado) {
-          cursandoSet.add(p.codigo.trim().toUpperCase());
+          cursandoSet.add(normalizeDisciplineCode(p.codigo));
         }
       }
     } else {
-      // Mock de demonstração do estudante de Engenharia de Software
-      const mockConcluidas = [
-        "CIC0004", "MAT0025", "FGA0163", "FGA0168", "FGA0302", // 1º sem
-        "MAT0026", "MAT0031", "IFD0171", "IFD0173", "FGA0157", // 2º sem
-        "FGA0071", "FGA0073", "FGA0085", "FGA0133", "FGA0164", // 3º sem
-        "FGA0108", "FGA0142", "FGA0146", "FGA0307",             // 4º sem
-      ];
-      for (const cod of mockConcluidas) {
+      for (const cod of DEMO_CONCLUIDAS_CODIGOS) {
         concluidasMap.set(cod, { mencao: "MS", semestre: "2024/2" });
       }
-      cursandoSet.add("FGA0158");
-      cursandoSet.add("FGA0160");
-      cursandoSet.add("FGA0303");
-      cursandoSet.add("FGA0312");
-      cursandoSet.add("FGA0137");
-      cursandoSet.add("FGA0173");
+      for (const cod of DEMO_CURSANDO_CODIGOS) {
+        cursandoSet.add(cod);
+      }
     }
 
     return matrizCurso.map((d: MatrizCurricularItem) => {
-      const codeUpper = (d.codigo || "").trim().toUpperCase();
+      const codeUpper = normalizeDisciplineCode(d.codigo);
       let status: "Concluída" | "Em andamento" | "Pendente" = "Pendente";
       let mencao: string | null = null;
       let semestreConclusao: string | null = null;
 
-      // Verifica conclusão direta ou por equivalência curricular (ex.: FGA0161 <-> FGA0302)
-      const equivCodes = [codeUpper, ...(EQUIVALENCIAS_DISCIPLINAS[codeUpper] || [])];
-      const matchedConcluidaCode = equivCodes.find((code) => concluidasMap.has(code));
+      const equivCodes = getEquivalentCodes(codeUpper);
+      const matchedConcluidaCode = equivCodes.find((code) =>
+        concluidasMap.has(code)
+      );
 
       if (matchedConcluidaCode) {
         status = "Concluída";
@@ -191,11 +154,10 @@ export default function MinhaGraduacaoSection({
         semestreConclusao,
       };
     });
-  }, [importedData, slugCurso, curriculos]);
+  }, [importedData, matrizCurso]);
 
   // Agrupamento por Semestre da grade oficial do curso
   const semestresAgrupados = useMemo(() => {
-    // Determina o maior semestre presente na grade deste curso
     const maxSemestre = Math.max(
       ...fullGrade.map((d) => d.periodo_sugerido),
       1
@@ -234,7 +196,38 @@ export default function MinhaGraduacaoSection({
     return list;
   }, [fullGrade]);
 
-  // Filtro
+  const activeEligibilityItems = useMemo<DisciplinaElegivelItem[]>(() => {
+    if (eligibilityTab === "liberadas") {
+      return executiveSummary.liberadasImediatamente;
+    }
+    if (eligibilityTab === "apos_atual") {
+      return executiveSummary.liberadasAposAtual;
+    }
+    return executiveSummary.bloqueadas;
+  }, [eligibilityTab, executiveSummary]);
+
+  function openDisciplineDetailsFromEligible(item: DisciplinaElegivelItem) {
+    const fromGrade = fullGrade.find(
+      (g) => normalizeDisciplineCode(g.codigo) === normalizeDisciplineCode(item.codigo)
+    );
+    if (fromGrade) {
+      setSelectedDiscipline(fromGrade);
+      return;
+    }
+    setSelectedDiscipline({
+      codigo: item.codigo,
+      nome: item.nome,
+      slug: item.slug,
+      ch: item.ch || undefined,
+      creditos: item.creditos,
+      departamento: item.departamento,
+      periodo_sugerido: item.periodo_sugerido || 1,
+      is_obrigatoria: true,
+      natureza: "Obrigatoria",
+      status: "Pendente",
+    });
+  }
+
   function matchesFilter(item: GradeItem): boolean {
     if (filter === "todas") return true;
     if (filter === "concluidas") return item.status === "Concluída";
@@ -242,6 +235,10 @@ export default function MinhaGraduacaoSection({
     if (filter === "pendentes") return item.status === "Pendente";
     return true;
   }
+
+  const selectedPrerequisites = selectedDiscipline
+    ? getDisciplinePrerequisites(selectedDiscipline.codigo)
+    : [];
 
   return (
     <div className="space-y-6">
@@ -260,15 +257,15 @@ export default function MinhaGraduacaoSection({
             </h3>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-3xl font-extrabold tracking-tight text-[var(--primary)]">
-                {pctTotal}%
+                {horas.percentualTotal}%
               </span>
               <span className="text-xs text-[var(--text-muted)]">
-                ({ch.integralizadaTotal} de {ch.exigidaTotal} h integralizadas)
+                ({horas.totalIntegralizado} de {horas.totalExigido} h integralizadas)
               </span>
             </div>
           </div>
           <span className="text-xs font-medium text-[var(--text-muted)]">
-            Faltam {ch.pendenteTotal} h para integralizar o curso
+            Faltam {horas.totalPendente} h para integralizar o curso
           </span>
         </div>
 
@@ -277,80 +274,325 @@ export default function MinhaGraduacaoSection({
           aria-label="Progresso geral de conclusão"
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={pctTotal}
+          aria-valuenow={horas.percentualTotal}
           className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-soft)]"
         >
           <div
             className="h-full rounded-full bg-[var(--primary)] transition-all duration-300"
-            style={{ width: `${pctTotal}%` }}
+            style={{ width: `${horas.percentualTotal}%` }}
           />
         </div>
       </section>
 
-      {/* 2. Integralização Curricular (Carga Obrigatória e Optativa) */}
+      {/* 2. Integralização Curricular e Resumo de Horas Pendentes */}
       <section
         aria-labelledby="integralizacao-curricular-heading"
         className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 sm:p-6"
       >
-        <h3
-          id="integralizacao-curricular-heading"
-          className="text-sm font-semibold text-[var(--foreground)]"
-        >
-          Integralização curricular
-        </h3>
-
-        <div className="mt-4 space-y-4">
-          {/* Carga Obrigatória */}
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[var(--foreground)]">Carga obrigatória</span>
-              <span className="text-[var(--text-muted)]">
-                <span className="font-semibold text-[var(--primary)]">{pctObrig}%</span> ·{" "}
-                {ch.integralizadaObrig} de {ch.exigidaObrig} h
-              </span>
-            </div>
-            <div
-              role="progressbar"
-              aria-label="Carga obrigatória"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={pctObrig}
-              className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-soft)]"
+            <h3
+              id="integralizacao-curricular-heading"
+              className="text-sm font-semibold text-[var(--foreground)]"
             >
-              <div
-                className="h-full rounded-full bg-[var(--primary)] transition-all duration-300"
-                style={{ width: `${pctObrig}%` }}
-              />
-            </div>
+              Integralização curricular
+            </h3>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              Resumo executivo de horas integralizadas e pendentes entre obrigatórias, optativas e complementares.
+            </p>
           </div>
+          <span className="rounded-full bg-[var(--surface-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--text-muted)]">
+            Total pendente: {horas.totalPendente} h
+          </span>
+        </div>
 
-          {/* Carga Optativa */}
-          <div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[var(--foreground)]">Carga optativa</span>
-              <span className="text-[var(--text-muted)]">
-                <span className="font-semibold text-[var(--primary)]">{pctOpt}%</span> ·{" "}
-                {ch.integralizadaOpt} de {ch.exigidaOpt} h
-              </span>
-            </div>
-            <div
-              role="progressbar"
-              aria-label="Carga optativa"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={pctOpt}
-              className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-soft)]"
-            >
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {horas.categorias.map((categoria) => {
+            const barColorClass =
+              categoria.id === "obrigatorias"
+                ? "bg-[var(--primary)]"
+                : categoria.id === "optativas"
+                ? "bg-[var(--secondary)]"
+                : "bg-emerald-600 dark:bg-emerald-400";
+
+            const hasRequirement = categoria.exigido > 0 || categoria.pendente > 0;
+            const pendingText = !hasRequirement
+              ? "Sem exigência"
+              : categoria.pendente === 0
+              ? "Concluída"
+              : `${categoria.pendente} h pendentes`;
+
+            return (
               <div
-                className="h-full rounded-full bg-[var(--secondary)] transition-all duration-300"
-                style={{ width: `${pctOpt}%` }}
-              />
-            </div>
-          </div>
+                key={categoria.id}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3.5"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-[var(--foreground)]">
+                    {categoria.label}
+                  </span>
+                  <span className="font-semibold text-[var(--primary-text)]">
+                    {hasRequirement ? `${categoria.percentualConcluido}%` : "—"}
+                  </span>
+                </div>
+
+                <p className="mt-2 text-lg font-extrabold tracking-tight text-[var(--foreground)]">
+                  {pendingText}
+                </p>
+
+                <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                  {categoria.integralizado} de {categoria.exigido} h integralizadas
+                </p>
+
+                <div
+                  role="progressbar"
+                  aria-label={categoria.label}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={categoria.percentualConcluido}
+                  className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-soft)]"
+                >
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${barColorClass}`}
+                    style={{ width: `${categoria.percentualConcluido}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* 3. Mapa Curricular Visual do Curso do Estudante */}
+      {/* 3. Visão Executiva: Disciplinas Liberadas para o Próximo Semestre */}
+      <section
+        aria-labelledby="disciplinas-liberadas-heading"
+        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 sm:p-6"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-[var(--border-subtle)] pb-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--primary-text)]">
+              Planejamento executivo
+            </p>
+            <h3
+              id="disciplinas-liberadas-heading"
+              className="mt-1 text-base font-bold text-[var(--foreground)]"
+            >
+              Disciplinas Liberadas para o Próximo Semestre
+            </h3>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              {temMatrizCadastrada
+                ? `Sugestões priorizadas a partir das suas aprovações e da árvore de pré-requisitos de ${nomeCurso}.`
+                : `Pendências obrigatórias identificadas no histórico importado para ${nomeCurso}.`}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-bg)] px-2.5 py-1 font-semibold text-[var(--status-success-text)]">
+              {executiveSummary.contadores.liberadasImediatamente} liberadas agora
+            </span>
+            {executiveSummary.contadores.liberadasAposAtual > 0 && (
+              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--primary-soft)] px-2.5 py-1 font-semibold text-[var(--primary-text)]">
+                +{executiveSummary.contadores.liberadasAposAtual} após semestre atual
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Filtros de elegibilidade */}
+        <div
+          role="tablist"
+          aria-label="Filtrar disciplinas pendentes por elegibilidade"
+          className="mt-4 flex flex-wrap gap-2"
+        >
+          {(
+            [
+              {
+                id: "liberadas",
+                label: "Liberadas agora",
+                count: executiveSummary.contadores.liberadasImediatamente,
+              },
+              {
+                id: "apos_atual",
+                label: "Com aprovação atual",
+                count: executiveSummary.contadores.liberadasAposAtual,
+              },
+              {
+                id: "bloqueadas",
+                label: "Com pré-requisito pendente",
+                count: executiveSummary.contadores.bloqueadas,
+              },
+            ] as const
+          ).map((tab) => {
+            const active = eligibilityTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setEligibilityTab(tab.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? "bg-[var(--primary)] text-white"
+                    : "bg-[var(--surface-soft)] text-[var(--text-muted)] hover:bg-[var(--primary-soft)] hover:text-[var(--primary-text)]"
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    active
+                      ? "bg-white/20 text-white"
+                      : "bg-[var(--surface)] text-[var(--foreground)]"
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Lista de disciplinas recomendadas / elegíveis */}
+        {activeEligibilityItems.length > 0 ? (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {activeEligibilityItems.map((disc) => {
+              const badgeClasses =
+                disc.elegibilidade === "liberada"
+                  ? "border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success-text)]"
+                  : disc.elegibilidade === "liberada_apos_atual"
+                  ? "border-[var(--border-subtle)] bg-[var(--primary-soft)] text-[var(--primary-text)]"
+                  : "border-[var(--status-neutral-border)] bg-[var(--status-neutral-bg)] text-[var(--status-neutral-text)]";
+
+              const statusLabel =
+                disc.elegibilidade === "liberada"
+                  ? "Apta para matrícula"
+                  : disc.elegibilidade === "liberada_apos_atual"
+                  ? "Libera com semestre atual"
+                  : "Bloqueada";
+
+              return (
+                <article
+                  key={disc.codigo}
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3.5 transition-colors hover:border-[var(--primary)]/50"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="text-[11px] font-bold tracking-wide text-[var(--primary-text)]">
+                        {disc.codigo}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badgeClasses}`}
+                      >
+                        {statusLabel}
+                      </span>
+                    </div>
+
+                    <h4 className="mt-1.5 text-xs font-bold leading-snug text-[var(--foreground)]">
+                      {disc.nome}
+                    </h4>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                      {disc.periodo_sugerido !== null && (
+                        <span>{disc.periodo_sugerido}º semestre</span>
+                      )}
+                      {disc.periodo_sugerido !== null && disc.ch > 0 && (
+                        <span aria-hidden="true">·</span>
+                      )}
+                      {disc.ch > 0 && <span>{disc.ch} h</span>}
+                      {disc.desbloqueia_quantidade > 0 && (
+                        <span className="rounded-md bg-[var(--primary-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--primary-text)]">
+                          Destrava {disc.desbloqueia_quantidade}{" "}
+                          {disc.desbloqueia_quantidade === 1
+                            ? "disciplina"
+                            : "disciplinas"}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Status resumido dos pré-requisitos */}
+                    <div className="mt-2.5 border-t border-[var(--border-subtle)] pt-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                      {disc.sem_pre_requisitos ? (
+                        <span>Sem pré-requisitos obrigatórios mapeados.</span>
+                      ) : disc.elegibilidade === "liberada" ? (
+                        <span>
+                          Pré-requisitos cumpridos:{" "}
+                          <strong className="font-semibold text-[var(--foreground)]">
+                            {disc.pre_requisitos_cumpridos
+                              .map((p) => p.codigo)
+                              .join(", ")}
+                          </strong>
+                        </span>
+                      ) : disc.elegibilidade === "liberada_apos_atual" ? (
+                        <span>
+                          Aguarda aprovação em:{" "}
+                          <strong className="font-semibold text-[var(--primary-text)]">
+                            {disc.pre_requisitos_em_andamento
+                              .map((p) => p.codigo)
+                              .join(", ")}
+                          </strong>
+                        </span>
+                      ) : (
+                        <span>
+                          Pré-requisitos pendentes:{" "}
+                          <strong className="font-semibold text-[var(--foreground)]">
+                            {disc.pre_requisitos_pendentes
+                              .map((p) => p.codigo)
+                              .join(", ")}
+                          </strong>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between gap-2 pt-1">
+                    {disc.slug ? (
+                      <Link
+                        href={`/disciplinas/${disc.slug}`}
+                        className="text-xs font-semibold text-[var(--primary-text)] hover:underline"
+                      >
+                        Ver disciplina
+                      </Link>
+                    ) : (
+                      <span className="text-[11px] text-[var(--text-muted)]">
+                        Obrigatória pendente
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => openDisciplineDetailsFromEligible(disc)}
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface-soft)]"
+                    >
+                      Detalhes
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-5 text-center">
+            <p className="text-xs font-semibold text-[var(--foreground)]">
+              {executiveSummary.contadores.pendentes === 0
+                ? temMatrizCadastrada
+                  ? "Nenhuma disciplina obrigatória pendente encontrada na matriz."
+                  : "Nenhuma pendência obrigatória listada para este curso."
+                : eligibilityTab === "liberadas"
+                ? "Nenhuma disciplina pendente com todos os pré-requisitos já aprovados no momento."
+                : eligibilityTab === "apos_atual"
+                ? "Nenhuma disciplina adicional depende exclusivamente das matérias em andamento."
+                : "Nenhuma disciplina pendente bloqueada por pré-requisitos."}
+            </p>
+            {executiveSummary.contadores.pendentes === 0 && !temMatrizCadastrada && (
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
+                Consulte a grade oficial no SIGAA para planejar as próximas matrículas de{" "}
+                {nomeCurso}.
+              </p>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* 4. Mapa Curricular Visual do Curso do Estudante */}
       <section
         aria-labelledby="grade-curricular-heading"
         className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 sm:p-6"
@@ -400,15 +642,21 @@ export default function MinhaGraduacaoSection({
               <div className="flex flex-wrap items-center gap-4 text-xs">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80 border border-emerald-400/30" />
-                  <span className="text-[var(--text-muted)] text-[11px]">Concluída</span>
+                  <span className="text-[var(--text-muted)] text-[11px]">
+                    Concluída
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#5B4BDB] border border-[#7C6CF0]/40" />
-                  <span className="text-[var(--text-muted)] text-[11px]">Em andamento</span>
+                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--primary)] border border-[var(--secondary)]/40" />
+                  <span className="text-[var(--text-muted)] text-[11px]">
+                    Em andamento
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-neutral-400 dark:bg-neutral-600 border border-neutral-500/30" />
-                  <span className="text-[var(--text-muted)] text-[11px]">Pendente</span>
+                  <span className="text-[var(--text-muted)] text-[11px]">
+                    Pendente
+                  </span>
                 </div>
               </div>
             )}
@@ -476,7 +724,8 @@ export default function MinhaGraduacaoSection({
                         let cardStyle =
                           "border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-900/60 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400";
                         let codeColor = "text-neutral-500 dark:text-neutral-500";
-                        let titleColor = "text-neutral-800 dark:text-neutral-200";
+                        let titleColor =
+                          "text-neutral-800 dark:text-neutral-200";
 
                         if (isConcluida) {
                           cardStyle =
@@ -485,9 +734,9 @@ export default function MinhaGraduacaoSection({
                           titleColor = "text-emerald-950 dark:text-emerald-100";
                         } else if (isAndamento) {
                           cardStyle =
-                            "border-[#5B4BDB]/45 bg-[#5B4BDB]/10 dark:bg-[#5B4BDB]/15 text-[#A89BFF] hover:border-[#5B4BDB]";
-                          codeColor = "text-[#7C6CF0] dark:text-[#9B8CF6]";
-                          titleColor = "text-[#2A1E8F] dark:text-[#EAE6FF]";
+                            "border-[var(--primary)]/45 bg-[var(--primary-soft)] text-[var(--primary-text)] hover:border-[var(--primary)]";
+                          codeColor = "text-[var(--primary-text)]";
+                          titleColor = "text-[var(--foreground)]";
                         }
 
                         return (
@@ -567,7 +816,7 @@ export default function MinhaGraduacaoSection({
         )}
       </section>
 
-      {/* 4. Popover / Modal de Detalhes da Disciplina */}
+      {/* 5. Popover / Modal de Detalhes da Disciplina */}
       {selectedDiscipline && (
         <div
           role="dialog"
@@ -598,7 +847,20 @@ export default function MinhaGraduacaoSection({
                 aria-label="Fechar detalhes da disciplina"
                 className="rounded-lg p-1 text-[var(--text-muted)] hover:bg-[var(--surface-soft)] hover:text-[var(--foreground)]"
               >
-                ✕
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
               </button>
             </div>
 
@@ -615,12 +877,16 @@ export default function MinhaGraduacaoSection({
                   }`}
                 >
                   {selectedDiscipline.status}
-                  {selectedDiscipline.mencao ? ` (${selectedDiscipline.mencao})` : ""}
+                  {selectedDiscipline.mencao
+                    ? ` (${selectedDiscipline.mencao})`
+                    : ""}
                 </span>
               </div>
 
               <div className="flex items-center justify-between py-1 border-b border-[var(--border-subtle)]">
-                <span className="text-[var(--text-muted)]">Semestre sugerido</span>
+                <span className="text-[var(--text-muted)]">
+                  Semestre sugerido
+                </span>
                 <span className="font-medium text-[var(--foreground)]">
                   {selectedDiscipline.periodo_sugerido}º semestre
                 </span>
@@ -630,7 +896,9 @@ export default function MinhaGraduacaoSection({
                 <span className="text-[var(--text-muted)]">Carga horária</span>
                 <span className="font-medium text-[var(--foreground)]">
                   {selectedDiscipline.ch ? `${selectedDiscipline.ch} h` : "—"} ·{" "}
-                  {selectedDiscipline.creditos ? `${selectedDiscipline.creditos} cr` : "—"}
+                  {selectedDiscipline.creditos
+                    ? `${selectedDiscipline.creditos} cr`
+                    : "—"}
                 </span>
               </div>
 
@@ -638,6 +906,17 @@ export default function MinhaGraduacaoSection({
                 <span className="text-[var(--text-muted)]">Natureza</span>
                 <span className="font-medium text-[var(--foreground)]">
                   Obrigatória
+                </span>
+              </div>
+
+              <div className="flex items-start justify-between gap-4 py-1 border-b border-[var(--border-subtle)]">
+                <span className="text-[var(--text-muted)]">Pré-requisitos</span>
+                <span className="text-right font-medium text-[var(--foreground)]">
+                  {selectedPrerequisites.length > 0
+                    ? selectedPrerequisites
+                        .map((clause) => clause.join(" ou "))
+                        .join(", ")
+                    : "Sem pré-requisitos"}
                 </span>
               </div>
             </div>
