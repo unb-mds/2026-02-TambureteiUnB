@@ -29,6 +29,39 @@ class MetricaAcademica(Base):
         return f"<MetricaAcademica(disciplina_id={self.disciplina_id}, ano={self.ano}, sem={self.semestre})>"
 
 
+class MetricaAcademicaLAI(Base):
+    """
+    Metricas historicas agregadas por disciplina e semestre obtidas via LAI (UnB).
+
+    Persistidas em tabela isolada de `metricas_academicas` para preservar
+    integralmente as contribuicoes da comunidade e permitir reversao imediata.
+    """
+    __tablename__ = "metricas_academicas_lai"
+
+    id = Column(BigInteger, primary_key=True, index=True)
+    disciplina_id = Column(Integer, ForeignKey("disciplinas.id", ondelete="CASCADE"), nullable=False, index=True)
+    ano = Column(Integer, nullable=False, index=True)
+    semestre = Column(Integer, nullable=False)
+    matriculados = Column(Integer, default=0, nullable=False)
+    aprovados = Column(Integer, default=0, nullable=False)
+    reprovados_nota = Column(Integer, default=0, nullable=False)
+    reprovados_falta = Column(Integer, default=0, nullable=False)
+    trancamentos = Column(Integer, default=0, nullable=False)
+    taxa_aprovacao = Column(Numeric(5, 2), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+
+    disciplina = relationship("Disciplina", back_populates="metricas_lai")
+
+    __table_args__ = (
+        UniqueConstraint("disciplina_id", "ano", "semestre", name="uq_metrica_lai_disc_ano_sem"),
+        CheckConstraint("semestre IN (1, 2)", name="chk_metrica_lai_semestre_valido"),
+    )
+
+    def __repr__(self):
+        return f"<MetricaAcademicaLAI(disciplina_id={self.disciplina_id}, ano={self.ano}, sem={self.semestre})>"
+
+
 class MetricaConsolidada(Base):
     """
     Consolidação histórica agregada de desempenho da disciplina (RN07 - LGPD).
