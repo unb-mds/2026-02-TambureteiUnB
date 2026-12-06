@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict, Field
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 
 class MetricaConsolidadaSchema(BaseModel):
@@ -24,6 +24,7 @@ class MetricaAcademicaSchema(BaseModel):
     trancamentos: int = 0
     taxa_aprovacao: Optional[float] = None
     amostragem_suprimida_lgpd: bool = False
+    origem: Literal["SIGAA_COMUNIDADE", "LAI"] = "SIGAA_COMUNIDADE"
 
     model_config = ConfigDict(from_attributes=True)
 
