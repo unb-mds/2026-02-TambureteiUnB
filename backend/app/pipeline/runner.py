@@ -5,6 +5,7 @@ from app.pipeline.config import pipeline_settings
 from app.pipeline.extractors.sigaa_extractor import SIGAAExtractor
 from app.pipeline.extractors.dpo_inep_extractor import DPOINEPExtractor
 from app.pipeline.extractors.dpo_anuario_extractor import DPOAnuarioExtractor
+from app.pipeline.extractors.lai_extractor import LAIExtractor
 from app.pipeline.transformers.sigaa_transformer import SIGAATransformer
 from app.pipeline.transformers.metricas_transformer import MetricasTransformer
 from app.pipeline.transformers.sanitizer import LGPDSanitizer
@@ -31,6 +32,7 @@ class ETLRunner:
         sigaa_extractor: Optional[SIGAAExtractor] = None,
         dpo_extractor: Optional[DPOINEPExtractor] = None,
         dpo_anuario_extractor: Optional[DPOAnuarioExtractor] = None,
+        lai_extractor: Optional[LAIExtractor] = None,
         sigaa_transformer: Optional[SIGAATransformer] = None,
         metricas_transformer: Optional[MetricasTransformer] = None,
         sanitizer: Optional[LGPDSanitizer] = None,
@@ -40,6 +42,7 @@ class ETLRunner:
         self.sigaa_extractor = sigaa_extractor or SIGAAExtractor()
         self.dpo_extractor = dpo_extractor or DPOINEPExtractor()
         self.dpo_anuario_extractor = dpo_anuario_extractor or DPOAnuarioExtractor()
+        self.lai_extractor = lai_extractor or LAIExtractor()
         self.sigaa_transformer = sigaa_transformer or SIGAATransformer()
         self.metricas_transformer = metricas_transformer or MetricasTransformer()
         self.sanitizer = sanitizer or LGPDSanitizer()
@@ -270,5 +273,56 @@ class ETLRunner:
             "metricas_cursos_processadas": len(all_records),
             "anos_processados": target_years,
             "loaded": load_stats,
+        }
+
+    def run_lai_pipeline(
+        self,
+        input_file: Optional[str] = None,
+        dry_run: bool = False,
+        db: Optional[Any] = None,
+    ) -> Dict[str, Any]:
+        """
+        Executa a ingestao isolada de metricas da LAI (2024-2025)
+        exclusivamente na tabela `metricas_academicas_lai`.
+        """
+        if not input_file:
+            raise ValueError("O caminho do arquivo CSV deve ser informado via --input-lai.")
+
+        logger.info(f"=== Iniciando Pipeline ETL Metricas LAI ({input_file}) ===")
+        extracao = self.lai_extractor.extract(input_file)
+
+        if not dry_run and db is None:
+            self.db_loader.ensure_schema_up_to_date()
+
+        carga = self.db_loader.load_metricas_lai(
+            extracao.registros,
+            dry_run=dry_run,
+            db=db,
+        )
+
+        logger.info(
+            "Relatorio LAI: linhas_lidas=%s, pares_validos=%s, suprimidos=%s, verao=%s, "
+            "malformadas=%s, com_match=%s, sem_match=%s, gravados=%s",
+            extracao.linhas_lidas,
+            len(extracao.registros),
+            extracao.pares_suprimidos_descartados,
+            extracao.pares_verao_descartados,
+            extracao.linhas_malformadas,
+            carga["pares_com_correspondencia"],
+            len(carga["codigos_sem_correspondencia"]),
+            carga["metricas_lai"],
+        )
+
+        return {
+            "status": "success",
+            "linhas_lidas": extracao.linhas_lidas,
+            "linhas_malformadas": extracao.linhas_malformadas,
+            "pares_verao_descartados": extracao.pares_verao_descartados,
+            "pares_suprimidos_descartados": extracao.pares_suprimidos_descartados,
+            "pares_abaixo_lgpd_descartados": extracao.pares_abaixo_lgpd_descartados,
+            "pares_validos": len(extracao.registros),
+            "pares_com_correspondencia": carga["pares_com_correspondencia"],
+            "codigos_sem_correspondencia": carga["codigos_sem_correspondencia"],
+            "loaded": {"metricas_lai": carga["metricas_lai"]},
         }
 

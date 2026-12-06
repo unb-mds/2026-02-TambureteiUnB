@@ -6,7 +6,12 @@ from app.models.curso import Curso, CursoDisciplina
 from app.models.disciplina import Disciplina
 from app.models.professor import Professor
 from app.models.turma import Turma
-from app.models.metrica import MetricaAcademica, MetricaConsolidada, MetricaCurso
+from app.models.metrica import (
+    MetricaAcademica,
+    MetricaAcademicaLAI,
+    MetricaConsolidada,
+    MetricaCurso,
+)
 from app.pipeline.loaders.base import BaseLoader
 from app.pipeline.schemas.sigaa import (
     SIGAADisciplinaClean,
@@ -650,4 +655,93 @@ class DatabaseLoader(BaseLoader):
 
         db.flush()
         return count
+
+    def load_metricas_lai(
+        self,
+        registros: List[Any],
+        dry_run: bool = False,
+        db: Optional[Session] = None,
+    ) -> Dict[str, Any]:
+        """
+        Realiza upsert idempotente exclusivamente em `metricas_academicas_lai`.
+        Nao cria, altera nem remove registros nas tabelas colaborativas existentes.
+        """
+        session = db if db is not None else self._get_session()
+        owns_session = db is None and self._external_session is None
+
+        try:
+            disciplinas_by_code: Dict[str, Disciplina] = {
+                d.codigo.strip().upper(): d
+                for d in session.query(Disciplina).filter(Disciplina.codigo.isnot(None)).all()
+                if d.codigo and d.codigo.strip()
+            }
+
+            codigos_sem_correspondencia = sorted(
+                {
+                    r.codigo_disciplina.strip().upper()
+                    for r in registros
+                    if r.codigo_disciplina.strip().upper() not in disciplinas_by_code
+                }
+            )
+            validos_no_catalogo = [
+                r for r in registros if r.codigo_disciplina.strip().upper() in disciplinas_by_code
+            ]
+
+            if dry_run:
+                return {
+                    "metricas_lai": 0,
+                    "pares_com_correspondencia": len(validos_no_catalogo),
+                    "codigos_sem_correspondencia": codigos_sem_correspondencia,
+                }
+
+            existing_map: Dict[Tuple[int, int, int], MetricaAcademicaLAI] = {
+                (m.disciplina_id, m.ano, m.semestre): m
+                for m in session.query(MetricaAcademicaLAI).all()
+            }
+
+            count = 0
+            for item in validos_no_catalogo:
+                disc = disciplinas_by_code[item.codigo_disciplina.strip().upper()]
+                chave = (disc.id, item.ano, item.semestre)
+                existente = existing_map.get(chave)
+                if existente:
+                    existente.matriculados = item.matriculados
+                    existente.aprovados = item.aprovados
+                    existente.reprovados_nota = item.reprovados_nota
+                    existente.reprovados_falta = item.reprovados_falta
+                    existente.trancamentos = item.trancamentos
+                    existente.taxa_aprovacao = item.taxa_aprovacao
+                else:
+                    nova = MetricaAcademicaLAI(
+                        disciplina_id=disc.id,
+                        ano=item.ano,
+                        semestre=item.semestre,
+                        matriculados=item.matriculados,
+                        aprovados=item.aprovados,
+                        reprovados_nota=item.reprovados_nota,
+                        reprovados_falta=item.reprovados_falta,
+                        trancamentos=item.trancamentos,
+                        taxa_aprovacao=item.taxa_aprovacao,
+                    )
+                    session.add(nova)
+                    existing_map[chave] = nova
+                count += 1
+
+            session.flush()
+            if owns_session:
+                session.commit()
+            elif db is not None:
+                session.commit()
+
+            return {
+                "metricas_lai": count,
+                "pares_com_correspondencia": len(validos_no_catalogo),
+                "codigos_sem_correspondencia": codigos_sem_correspondencia,
+            }
+        except Exception:
+            session.rollback()
+            raise
+        finally:
+            if owns_session:
+                session.close()
 
