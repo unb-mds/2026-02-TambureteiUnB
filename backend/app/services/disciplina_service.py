@@ -9,6 +9,8 @@ from app.api.schemas.disciplina import (
     DisciplinaResponse,
     DisciplinaResumo,
 )
+from app.core.config import settings
+from app.domain.metricas_lai import mesclar_metricas_disciplina
 from app.models.disciplina import Disciplina
 from app.repositories.disciplina_repo import disciplina_repo
 from app.pipeline.transformers.sigaa_transformer import slugify
@@ -16,13 +18,38 @@ from app.pipeline.transformers.sigaa_transformer import slugify
 
 class DisciplinaService:
     @staticmethod
-    def _incluir_locais_oferta(db: Session, items: List[Disciplina], semestre: Optional[str] = None) -> None:
+    def _montar_resumos(
+        db: Session,
+        items: List[Disciplina],
+        semestre: Optional[str] = None,
+    ) -> List[DisciplinaResumo]:
         ids = [item.id for item in items]
         locais = disciplina_repo.listar_locais_oferta(db, ids, semestre)
         ids_pizza = disciplina_repo.listar_ids_com_pizza(db, ids)
+        resumos: List[DisciplinaResumo] = []
         for item in items:
-            item.locais_oferta = locais.get(item.id, [])
-            item.possui_dados_pizza = item.id in ids_pizza
+            metricas_resp, consolidada_resp = mesclar_metricas_disciplina(
+                item.metricas or [],
+                item.metricas_lai or [],
+                item.metrica_consolidada,
+                min_amostras_lgpd=settings.HISTORICO_MIN_AMOSTRAS,
+            )
+            resumos.append(
+                DisciplinaResumo(
+                    id=item.id,
+                    codigo=item.codigo or "",
+                    nome=item.nome,
+                    slug=item.slug,
+                    departamento=item.departamento,
+                    creditos=item.creditos,
+                    total_turmas=item.total_turmas or 0,
+                    possui_dados_pizza=item.id in ids_pizza,
+                    locais_oferta=locais.get(item.id, []),
+                    metrica_consolidada=consolidada_resp,
+                    metricas=metricas_resp,
+                )
+            )
+        return resumos
 
     def listar_catalogo(
         self,
@@ -41,9 +68,8 @@ class DisciplinaService:
             skip=(page - 1) * size,
             limit=size,
         )
-        self._incluir_locais_oferta(db, items)
         return {
-            "items": items,
+            "items": self._montar_resumos(db, items),
             "total": total,
             "page": page,
             "size": size,
@@ -59,7 +85,7 @@ class DisciplinaService:
         apenas_com_turmas: bool = False,
         semestre: Optional[str] = None,
         limit: Optional[int] = None,
-    ) -> List[Disciplina]:
+    ) -> List[DisciplinaResumo]:
         items, _ = disciplina_repo.search_paginated(
             db,
             nome=nome,
@@ -70,8 +96,7 @@ class DisciplinaService:
             skip=0,
             limit=limit,
         )
-        self._incluir_locais_oferta(db, items, semestre)
-        return items
+        return self._montar_resumos(db, items, semestre)
 
     @staticmethod
     def _resolver_itens_disciplina(db: Session, expressao: Optional[str]) -> List[DisciplinaResumo]:
@@ -138,6 +163,12 @@ class DisciplinaService:
                 )
 
         ids_pizza = disciplina_repo.listar_ids_com_pizza(db, [disciplina.id])
+        metricas_resp, consolidada_resp = mesclar_metricas_disciplina(
+            disciplina.metricas or [],
+            disciplina.metricas_lai or [],
+            disciplina.metrica_consolidada,
+            min_amostras_lgpd=settings.HISTORICO_MIN_AMOSTRAS,
+        )
 
         return DisciplinaResponse(
             id=disciplina.id,
@@ -155,8 +186,8 @@ class DisciplinaService:
             equivalencias_itens=equiv_itens,
             cursos=cursos_info,
             possui_dados_pizza=disciplina.id in ids_pizza,
-            metrica_consolidada=disciplina.metrica_consolidada,
-            metricas=disciplina.metricas or [],
+            metrica_consolidada=consolidada_resp,
+            metricas=metricas_resp,
         )
 
 
