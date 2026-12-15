@@ -73,7 +73,7 @@ export function DataProvenanceBadge({
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
-            <span>Protegido por LGPD (RN07)</span>
+            <span>Protegido por LGPD</span>
           </span>
         )}
       </div>
@@ -88,7 +88,7 @@ export function DataProvenanceBadge({
         >
           <div className="flex items-start justify-between border-b border-[var(--border-subtle)] pb-3">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary)]">Transparência Acadêmica</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-text)]">Transparência Acadêmica</span>
               <h4 className="text-sm font-bold text-[var(--foreground)] mt-0.5">Metodologia e Procedência</h4>
             </div>
             <button
@@ -111,7 +111,7 @@ export function DataProvenanceBadge({
               <strong className="text-[var(--foreground)]">Amostragem:</strong> {totalAmostras > 0 ? `${totalAmostras} matrículas contabilizadas` : "Amostragem global consolidada"}.
             </p>
             <div className="rounded-xl bg-[var(--surface-muted)] p-2.5 border border-[var(--border-subtle)] mt-2">
-              <strong className="block text-[11px] font-bold text-[var(--foreground)]">Regra de Proteção (RN07 / LGPD):</strong>
+              <strong className="block text-[11px] font-bold text-[var(--foreground)]">Proteção de privacidade (LGPD):</strong>
               <span className="text-[11px]">
                 Turmas ou recortes semestrais com menos de {minimoLgpd} discentes têm os percentuais individuais suprimidos para preservar a privacidade do estudante.
               </span>

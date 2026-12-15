@@ -34,7 +34,8 @@ test("DataProvenanceBadge exibe o selo de protecao LGPD quando suprimidoPorLgpd 
       minimoLgpd={5}
     />
   );
-  assert.match(markup, /Protegido por LGPD \(RN07\)/);
+  assert.match(markup, /Protegido por LGPD/);
+  assert.doesNotMatch(markup, /RN07/);
 });
 
 test("DataProvenanceBadge nao contem emojis no texto exibido", () => {
