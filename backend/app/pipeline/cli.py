@@ -11,7 +11,7 @@ def main():
 
     parser.add_argument(
         "--source",
-        choices=["sigaa", "metricas", "metricas-cursos", "all"],
+        choices=["sigaa", "metricas", "metricas-cursos", "lai", "all"],
         default="sigaa",
         help="Fonte de dados para processamento (padrão: sigaa)",
     )
@@ -53,6 +53,10 @@ def main():
     parser.add_argument(
         "--input-metricas-cursos",
         help="Caminho opcional para arquivo local bruto de métricas de cursos do DPO (CSV/JSON)",
+    )
+    parser.add_argument(
+        "--input-lai",
+        help="Caminho para arquivo CSV de métricas agregadas da LAI (2024-2025)",
     )
     parser.add_argument(
         "--departamento",
@@ -166,6 +170,26 @@ def main():
                 input_file=cursos_input,
                 dry_run=args.dry_run,
                 export=export,
+            )
+
+        if args.source == "lai":
+            lai_input = args.input_lai or args.input_file
+            relatorio = runner.run_lai_pipeline(
+                input_file=lai_input,
+                dry_run=args.dry_run,
+            )
+            sem_match = relatorio["codigos_sem_correspondencia"]
+            amostra_sem_match = ", ".join(sem_match[:15]) if sem_match else "nenhum"
+            print(
+                "\n--- Relatorio de Carga LAI ---\n"
+                f"Linhas lidas: {relatorio['linhas_lidas']}\n"
+                f"Pares validos (semestres 1 e 2): {relatorio['pares_validos']}\n"
+                f"Descartados - suprimidos pela UnB: {relatorio['pares_suprimidos_descartados']}\n"
+                f"Descartados - verao (periodo 4): {relatorio['pares_verao_descartados']}\n"
+                f"Descartados - linhas malformadas: {relatorio['linhas_malformadas']}\n"
+                f"Pares com disciplina no catalogo: {relatorio['pares_com_correspondencia']}\n"
+                f"Codigos sem correspondencia no catalogo ({len(sem_match)}): {amostra_sem_match}\n"
+                f"Gravados em metricas_academicas_lai: {relatorio['loaded']['metricas_lai']}"
             )
 
         print("\nPipeline executado com sucesso.")
