@@ -286,16 +286,12 @@ function EditMaterialDialog({
           </p>
         )}
 
-        <div className="mt-5 flex justify-end gap-3 border-t border-gray-100 pt-4">
-          <Button type="button" variant="outline" disabled={salvando} onClick={onClose}>
+        <div className="mt-5 flex justify-end gap-3 border-t border-border-subtle pt-4">
+          <Button type="button" variant="secondary" disabled={salvando} onClick={onClose}>
             Cancelar
           </Button>
-          <Button type="submit" disabled={salvando}>
-            {salvando
-              ? isResubmit
-                ? "Reenviando..."
-                : "Salvando..."
-              : isResubmit
+          <Button type="submit" variant="primary" isLoading={salvando} disabled={salvando}>
+            {isResubmit
               ? "Salvar e reenviar para moderação"
               : "Salvar alterações"}
           </Button>

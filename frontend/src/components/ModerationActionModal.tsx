@@ -139,21 +139,26 @@ export default function ModerationActionModal({
         </div>
 
         <div className="mt-6 flex flex-wrap justify-end gap-3">
-          <Button variant="outline" disabled={busy} onClick={onClose}>
+          <Button variant="secondary" disabled={busy} onClick={onClose}>
             Cancelar
           </Button>
           {isExclusao ? (
-            <button
-              type="button"
+            <Button
+              variant="danger"
               disabled={busy}
+              isLoading={busy}
               onClick={() => void confirmar()}
-              className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-red-700 disabled:opacity-50 cursor-pointer"
             >
-              {busy ? "Processando..." : "Confirmar exclusão"}
-            </button>
+              Confirmar exclusão
+            </Button>
           ) : (
-            <Button disabled={busy} onClick={() => void confirmar()}>
-              {busy ? "Processando..." : "Confirmar descarte"}
+            <Button
+              variant="primary"
+              disabled={busy}
+              isLoading={busy}
+              onClick={() => void confirmar()}
+            >
+              Confirmar descarte
             </Button>
           )}
         </div>

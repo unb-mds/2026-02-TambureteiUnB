@@ -205,12 +205,12 @@ function ReplaceMaterialFileDialog({
           </p>
         )}
 
-        <div className="mt-5 flex items-center justify-end gap-3 border-t border-gray-100 pt-4">
-          <Button type="button" variant="outline" disabled={enviando} onClick={onClose}>
+        <div className="mt-5 flex items-center justify-end gap-3 border-t border-border-subtle pt-4">
+          <Button type="button" variant="secondary" disabled={enviando} onClick={onClose}>
             Cancelar
           </Button>
-          <Button type="submit" disabled={enviando || !selectedFile}>
-            {enviando ? "Substituindo..." : "Substituir arquivo"}
+          <Button type="submit" variant="primary" isLoading={enviando} disabled={enviando || !selectedFile}>
+            Substituir arquivo
           </Button>
         </div>
       </form>
