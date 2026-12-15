@@ -392,15 +392,15 @@ export default function MaterialModal({
       aria-modal="true"
       aria-labelledby="material-modal-title"
     >
-      <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl border border-[#EDE9FD] overflow-hidden my-auto">
+      <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl border border-border-subtle overflow-hidden my-auto">
         {/* Cabeçalho do modal */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-[#FAF9FD]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-surface-muted">
           <div>
-            <h3 id="material-modal-title" className="font-bold text-lg text-[#202124]">
+            <h3 id="material-modal-title" className="font-bold text-lg text-foreground">
               Compartilhar Material de Apoio
             </h3>
             <p className="text-xs text-gray-500 mt-0.5">
-              Disciplina: <strong className="text-[#5B4BDB]">{disciplineName}</strong>
+              Disciplina: <strong className="text-primary">{disciplineName}</strong>
             </p>
           </div>
           <button
@@ -428,7 +428,7 @@ export default function MaterialModal({
             onClick={() => setActiveTab("files")}
             className={`py-3 px-4 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === "files"
-                ? "border-[#5B4BDB] text-[#5B4BDB]"
+                ? "border-primary text-primary"
                 : "border-transparent text-gray-500 hover:text-gray-700"
             }`}
           >
@@ -439,7 +439,7 @@ export default function MaterialModal({
             onClick={() => setActiveTab("link")}
             className={`py-3 px-4 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === "link"
-                ? "border-[#5B4BDB] text-[#5B4BDB]"
+                ? "border-primary text-primary"
                 : "border-transparent text-gray-500 hover:text-gray-700"
             }`}
           >
@@ -474,7 +474,7 @@ export default function MaterialModal({
                   />
                 </svg>
               </div>
-              <h4 className="text-base font-bold text-[#202124] mb-2">
+              <h4 className="text-base font-bold text-foreground mb-2">
                 {activeTab === "link" ? "[SUCESSO] Link Enviado!" : "[SUCESSO] Upload Concluido!"}
               </h4>
               <p className="text-xs sm:text-sm text-gray-600 max-w-md mb-6 leading-relaxed">
@@ -484,14 +484,14 @@ export default function MaterialModal({
                 <button
                   type="button"
                   onClick={handleResetForm}
-                  className="rounded-xl border border-[#EDE9FD] px-4 py-2.5 text-xs font-semibold text-[#5B4BDB] hover:bg-[#EDE9FD]/40 cursor-pointer"
+                  className="rounded-xl border border-border-subtle px-4 py-2.5 text-xs font-semibold text-primary hover:bg-primary-soft/40 cursor-pointer"
                 >
                   Enviar outros materiais
                 </button>
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="rounded-xl bg-[#5B4BDB] px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 cursor-pointer"
+                  className="rounded-xl bg-primary px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 cursor-pointer"
                 >
                   Concluir e fechar
                 </button>
@@ -513,8 +513,8 @@ export default function MaterialModal({
                 }}
                 className={`flex flex-col items-center justify-center p-6 border-2 border-dashed rounded-2xl cursor-pointer transition-all ${
                   isDragging
-                    ? "border-[#5B4BDB] bg-[#EDE9FD]/30 scale-[0.99]"
-                    : "border-gray-200 hover:border-[#5B4BDB]/60 bg-[#FBFBFE]"
+                    ? "border-primary bg-primary-soft/30 scale-[0.99]"
+                    : "border-gray-200 hover:border-primary/60 bg-[#FBFBFE]"
                 } ${uploadStatus === "uploading" ? "opacity-50 cursor-not-allowed" : ""}`}
               >
                 <input
@@ -529,7 +529,7 @@ export default function MaterialModal({
                   aria-label="Selecionar arquivos para upload"
                 />
 
-                <div className="h-10 w-10 rounded-xl bg-[#EDE9FD] text-[#5B4BDB] flex items-center justify-center mb-3">
+                <div className="h-10 w-10 rounded-xl bg-primary-soft text-primary flex items-center justify-center mb-3">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
                       d="M12 16V4M12 4L8 8M12 4L16 8M4 20H20"
@@ -541,7 +541,7 @@ export default function MaterialModal({
                   </svg>
                 </div>
 
-                <p className="text-xs sm:text-sm font-semibold text-[#202124] text-center">
+                <p className="text-xs sm:text-sm font-semibold text-foreground text-center">
                   Clique para selecionar ou arraste seus arquivos aqui
                 </p>
                 <p className="mt-1 text-[11px] text-gray-500 text-center">
@@ -573,13 +573,13 @@ export default function MaterialModal({
                       className={`p-3.5 rounded-2xl border transition-all ${
                         item.error
                           ? "bg-red-50/50 border-red-200"
-                          : "bg-white border-[#E8E6F8] shadow-2xs"
+                          : "bg-white border-border-subtle shadow-2xs"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-xs uppercase px-2 py-0.5 rounded bg-[#EDE9FD] text-[#5B4BDB]">
+                            <span className="font-bold text-xs uppercase px-2 py-0.5 rounded bg-primary-soft text-primary">
                               {item.file.name.split(".").pop() || "ARQ"}
                             </span>
                             <span className="text-xs font-semibold text-gray-800 truncate block">
@@ -607,7 +607,7 @@ export default function MaterialModal({
                                 disabled={uploadStatus === "uploading"}
                                 onChange={(e) => handleUpdateTitle(item.id, e.target.value)}
                                 placeholder="Informe o título (1 a 200 caracteres)"
-                                className="w-full text-xs rounded-lg border border-gray-200 px-2.5 py-1.5 focus:border-[#5B4BDB] focus:outline-none"
+                                className="w-full text-xs rounded-lg border border-gray-200 px-2.5 py-1.5 focus:border-primary focus:outline-none"
                               />
                             </div>
 
@@ -625,7 +625,7 @@ export default function MaterialModal({
                                 onChange={(e) =>
                                   handleUpdateType(item.id, e.target.value as MaterialType)
                                 }
-                                className="w-full text-xs rounded-lg border border-gray-200 px-2 py-1.5 bg-white focus:border-[#5B4BDB] focus:outline-none"
+                                className="w-full text-xs rounded-lg border border-gray-200 px-2 py-1.5 bg-white focus:border-primary focus:outline-none"
                               >
                                 <option value="ARQUIVO">Arquivo Geral</option>
                                 <option value="RESUMO">Resumo</option>
@@ -677,13 +677,13 @@ export default function MaterialModal({
 
               {/* Barra de progresso real via XMLHttpRequest */}
               {uploadStatus === "uploading" && (
-                <div className="mt-5 rounded-2xl bg-[#FAF9FD] border border-[#EDE9FD] p-4">
+                <div className="mt-5 rounded-2xl bg-surface-muted border border-border-subtle p-4">
                   <div className="flex items-center justify-between text-xs font-semibold text-gray-700 mb-2">
                     <span className="flex items-center gap-2">
-                      <span className="inline-block h-2 w-2 rounded-full bg-[#5B4BDB] animate-pulse" />
+                      <span className="inline-block h-2 w-2 rounded-full bg-primary animate-pulse" />
                       Enviando material {progressInfo.currentFileIndex} de {progressInfo.totalFiles}...
                     </span>
-                    <span className="text-[#5B4BDB] font-bold">{progressInfo.percent}%</span>
+                    <span className="text-primary font-bold">{progressInfo.percent}%</span>
                   </div>
 
                   {/* Elemento de acessibilidade role="progressbar" */}
@@ -696,7 +696,7 @@ export default function MaterialModal({
                     className="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden"
                   >
                     <div
-                      className="bg-[#5B4BDB] h-full transition-all duration-150 ease-out rounded-full"
+                      className="bg-primary h-full transition-all duration-150 ease-out rounded-full"
                       style={{ width: `${progressInfo.percent}%` }}
                     />
                   </div>
@@ -709,7 +709,7 @@ export default function MaterialModal({
               )}
 
               {/* Nota de Conduta Ética */}
-              <div className="mt-5 rounded-xl bg-[#F7F7FA] border border-gray-100 p-3 text-[11px] text-gray-600 leading-relaxed">
+              <div className="mt-5 rounded-xl bg-surface-soft border border-gray-100 p-3 text-[11px] text-gray-600 leading-relaxed">
                 <span className="font-bold text-[#514A64] block mb-0.5">
                   [CONDUTA ETICA E REGRAS DA COMUNIDADE]
                 </span>
@@ -735,7 +735,7 @@ export default function MaterialModal({
                     selectedFiles.length === 0 ||
                     selectedFiles.some((f) => !!f.error)
                   }
-                  className="rounded-xl bg-[#5B4BDB] px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs"
+                  className="rounded-xl bg-primary px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs"
                 >
                   {uploadStatus === "uploading"
                     ? `Enviando (${progressInfo.percent}%)...`
@@ -752,7 +752,7 @@ export default function MaterialModal({
                 <div>
                   <label
                     htmlFor="link-title"
-                    className="block text-xs font-semibold text-[#202124] mb-1"
+                    className="block text-xs font-semibold text-foreground mb-1"
                   >
                     Titulo do Link *
                   </label>
@@ -763,14 +763,14 @@ export default function MaterialModal({
                     onChange={(e) => setLinkTitle(e.target.value)}
                     maxLength={200}
                     placeholder="Exemplo: Playlist de Videoaulas de Derivadas"
-                    className="w-full text-xs rounded-xl border border-gray-200 px-3 py-2 focus:border-[#5B4BDB] focus:outline-none"
+                    className="w-full text-xs rounded-xl border border-gray-200 px-3 py-2 focus:border-primary focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="link-url"
-                    className="block text-xs font-semibold text-[#202124] mb-1"
+                    className="block text-xs font-semibold text-foreground mb-1"
                   >
                     URL do Link Externo *
                   </label>
@@ -780,7 +780,7 @@ export default function MaterialModal({
                     value={linkUrl}
                     onChange={(e) => setLinkUrl(e.target.value)}
                     placeholder="https://exemplo.unb.br/recurso"
-                    className="w-full text-xs rounded-xl border border-gray-200 px-3 py-2 focus:border-[#5B4BDB] focus:outline-none"
+                    className="w-full text-xs rounded-xl border border-gray-200 px-3 py-2 focus:border-primary focus:outline-none"
                   />
                   <p className="mt-1 text-[11px] text-gray-400">
                     O link deve comecar com http:// ou https://
@@ -790,7 +790,7 @@ export default function MaterialModal({
                 <div>
                   <label
                     htmlFor="link-category"
-                    className="block text-xs font-semibold text-[#202124] mb-1"
+                    className="block text-xs font-semibold text-foreground mb-1"
                   >
                     Categoria do Link
                   </label>
@@ -798,7 +798,7 @@ export default function MaterialModal({
                     id="link-category"
                     value={linkType}
                     onChange={(e) => setLinkType(e.target.value as MaterialType)}
-                    className="w-full text-xs rounded-xl border border-gray-200 px-3 py-2 bg-white focus:border-[#5B4BDB] focus:outline-none"
+                    className="w-full text-xs rounded-xl border border-gray-200 px-3 py-2 bg-white focus:border-primary focus:outline-none"
                   >
                     <option value="RESUMO">{TIPO_LABELS.RESUMO}</option>
                     <option value="DICA">{TIPO_LABELS.DICA}</option>
@@ -815,7 +815,7 @@ export default function MaterialModal({
                   </div>
                 )}
 
-                <div className="rounded-xl bg-[#F7F7FA] border border-gray-100 p-3 text-[11px] text-gray-500 leading-relaxed">
+                <div className="rounded-xl bg-surface-soft border border-gray-100 p-3 text-[11px] text-gray-500 leading-relaxed">
                   [AVISO] Links compartilhados direcionam para repositorios e materiais abertos na
                   web, passam pela moderacao e devem respeitar os direitos autorais.
                 </div>
@@ -833,7 +833,7 @@ export default function MaterialModal({
                 <button
                   type="submit"
                   disabled={uploadStatus === "uploading"}
-                  className="rounded-xl bg-[#5B4BDB] px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 cursor-pointer shadow-xs disabled:opacity-60"
+                  className="rounded-xl bg-primary px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 cursor-pointer shadow-xs disabled:opacity-60"
                 >
                   {uploadStatus === "uploading" ? "Enviando link..." : "Adicionar Link"}
                 </button>

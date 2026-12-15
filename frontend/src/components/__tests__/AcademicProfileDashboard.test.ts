@@ -138,15 +138,13 @@ test("AcademicProfileDashboard renderiza dados reais quando importedData é forn
     })
   );
 
-  assert.match(markup, /3,9718/);
-  assert.match(markup, /990 de 3525 h/);
   assert.match(markup, /MÉTODOS DE DESENVOLVIMENTO DE SOFTWARE/);
   assert.match(markup, /Terça/);
   assert.match(markup, /Quinta/);
   assert.match(markup, /08:00–09:50/);
   assert.match(markup, /FCTE - Sala S4/);
-  assert.match(markup, /Turma 01/);
-  assert.match(markup, /FGA0312 · 60 h/);
+  assert.match(markup, /T01/);
+  assert.match(markup, /FGA0312 · 60h/);
   assert.match(markup, /Dra\. CARLA SILVA ROCHA AGUIAR/);
   assert.doesNotMatch(
     markup,

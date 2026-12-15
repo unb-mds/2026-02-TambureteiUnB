@@ -28,10 +28,10 @@ export default function CatalogYearFilter({
       : `Filtrando indicadores e exportação para o ano de ${selectedYear}`;
 
   return (
-    <div className="mb-5 rounded-2xl border border-[#E8E6F8] bg-white px-4 py-3.5 shadow-xs">
+    <div className="mb-5 rounded-2xl border border-border-subtle bg-white px-4 py-3.5 shadow-xs">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EDE9FD] text-[#5B4BDB]">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
             <svg
               width="16"
               height="16"
@@ -68,8 +68,8 @@ export default function CatalogYearFilter({
             onClick={() => onChange("all")}
             className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               selectedYear === "all"
-                ? "bg-[#5B4BDB] text-white shadow-xs"
-                : "bg-[#F7F7FA] text-gray-600 border border-[#E8E6F8] hover:border-[#5B4BDB]/40 hover:text-[#5B4BDB]"
+                ? "bg-primary text-white shadow-xs"
+                : "bg-surface-soft text-gray-600 border border-border-subtle hover:border-primary/40 hover:text-primary"
             }`}
           >
             {allLabel}
@@ -85,8 +85,8 @@ export default function CatalogYearFilter({
                 onClick={() => onChange(year)}
                 className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   active
-                    ? "bg-[#5B4BDB] text-white shadow-xs"
-                    : "bg-[#F7F7FA] text-gray-600 border border-[#E8E6F8] hover:border-[#5B4BDB]/40 hover:text-[#5B4BDB]"
+                    ? "bg-primary text-white shadow-xs"
+                    : "bg-surface-soft text-gray-600 border border-border-subtle hover:border-primary/40 hover:text-primary"
                 }`}
               >
                 {year}

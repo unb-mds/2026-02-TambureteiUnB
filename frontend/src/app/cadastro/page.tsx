@@ -140,7 +140,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7FA] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-surface-soft flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Identidade Visual / Logo */}
         <div className="flex flex-col items-center">
@@ -149,7 +149,7 @@ export default function RegisterPage() {
             className="group flex flex-col items-center gap-2 focus:outline-none"
             aria-label="Voltar para a página inicial"
           >
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#5B4BDB]/10 text-[#5B4BDB] shadow-sm group-hover:scale-105 transition-transform">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-sm group-hover:scale-105 transition-transform">
               <svg
                 width="36"
                 height="36"
@@ -192,8 +192,8 @@ export default function RegisterPage() {
               </svg>
             </div>
             <div className="text-center">
-              <h1 className="text-2xl font-bold tracking-tight text-[#202124]">
-                Tamburetei <span className="text-[#5B4BDB]">UnB</span>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                Tamburetei <span className="text-primary">UnB</span>
               </h1>
               <p className="text-xs text-gray-500 font-medium">
                 Comunidade universitária aberta e colaborativa
@@ -203,9 +203,9 @@ export default function RegisterPage() {
         </div>
 
         {/* Card do Formulário */}
-        <div className="mt-8 bg-white py-8 px-6 sm:px-10 shadow-sm border border-[#E8E6F8] rounded-3xl">
+        <div className="mt-8 bg-white py-8 px-6 sm:px-10 shadow-sm border border-border-subtle rounded-3xl">
           <div className="mb-5">
-            <h2 className="text-xl font-bold text-[#202124]">Crie sua conta</h2>
+            <h2 className="text-xl font-bold text-foreground">Crie sua conta</h2>
             <p className="text-xs text-gray-500 mt-1">
               Cadastre-se com seu e-mail para ter voz ativa na plataforma e colaborar com a comunidade.
             </p>
@@ -388,8 +388,8 @@ export default function RegisterPage() {
             />
 
             {/* Selo LGPD / Privacy By Design */}
-            <div className="rounded-xl bg-[#F7F7FA] p-3 text-[11px] text-gray-500 border border-[#E8E6F8] leading-relaxed">
-              <span className="font-semibold text-[#202124]">Privacidade Garantida:</span> Não
+            <div className="rounded-xl bg-surface-soft p-3 text-[11px] text-gray-500 border border-border-subtle leading-relaxed">
+              <span className="font-semibold text-foreground">Privacidade Garantida:</span> Não
               solicitamos nem armazenamos matrícula, CPF ou histórico individual.
               Seus comentários na comunidade utilizam apelido anônimo.
             </div>
@@ -413,7 +413,7 @@ export default function RegisterPage() {
             Já possui cadastro no Tamburetei?{" "}
             <Link
               href="/login"
-              className="font-semibold text-[#5B4BDB] hover:text-[#4F3EC9] underline underline-offset-2"
+              className="font-semibold text-primary hover:text-primary-dark underline underline-offset-2"
             >
               Fazer login
             </Link>

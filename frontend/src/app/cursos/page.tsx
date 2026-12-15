@@ -74,7 +74,7 @@ export default function CursosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+    <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
       {/* Barra de Navegação */}
       <Navbar />
 
@@ -83,12 +83,12 @@ export default function CursosPage() {
 
         {/* Cabeçalho do Catálogo */}
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#5B4BDB] uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-wider mb-2">
             <span>Universidade de Brasília</span>
             <span>•</span>
             <span>Matrizes Curriculares</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#202124] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
             Catálogo de Cursos
           </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-600 max-w-2xl leading-relaxed">
@@ -98,7 +98,7 @@ export default function CursosPage() {
         </div>
 
         {/* Barra de Filtros e Busca */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8E6F8] shadow-xs mb-8 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-border-subtle shadow-xs mb-8 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
           {/* Campo de Busca em Tempo Real */}
           <div className="relative flex-1 max-w-md">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
@@ -117,7 +117,7 @@ export default function CursosPage() {
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Buscar curso por nome ou departamento..."
               aria-label="Buscar curso por nome ou departamento"
-              className="w-full pl-10 pr-4 py-2.5 bg-[#F7F7FA] border border-[#E8E6F8] rounded-xl text-sm text-[#202124] placeholder-gray-400 focus:bg-white focus:border-[#5B4BDB] focus:ring-4 focus:ring-[#5B4BDB]/15 transition-all outline-none"
+              className="w-full pl-10 pr-4 py-2.5 bg-surface-soft border border-border-subtle rounded-xl text-sm text-foreground placeholder-gray-400 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all outline-none"
             />
             {searchQuery && (
               <button
@@ -145,8 +145,8 @@ export default function CursosPage() {
                   onClick={() => handleCampusChange(campus)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                     active
-                      ? "bg-[#5B4BDB] text-white shadow-xs"
-                      : "bg-[#F7F7FA] text-gray-600 border border-[#E8E6F8] hover:border-[#5B4BDB]/40 hover:text-[#5B4BDB]"
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-surface-soft text-gray-600 border border-border-subtle hover:border-primary/40 hover:text-primary"
                   }`}
                 >
                   {campus}
@@ -159,10 +159,10 @@ export default function CursosPage() {
         {/* Contador de Resultados */}
         <div className="flex items-center justify-between mb-4">
           <p className="text-xs text-gray-500 font-medium">
-            Exibindo <span className="font-bold text-[#202124]">{filteredCourses.length}</span> cursos{" "}
+            Exibindo <span className="font-bold text-foreground">{filteredCourses.length}</span> cursos{" "}
             {selectedCampus !== "Todos" && (
               <>
-                no campus <strong className="text-[#5B4BDB]">{selectedCampus}</strong>
+                no campus <strong className="text-primary">{selectedCampus}</strong>
               </>
             )}
           </p>
@@ -175,7 +175,7 @@ export default function CursosPage() {
                 handleCampusChange("Todos");
                 handleYearChange("all");
               }}
-              className="text-xs text-[#5B4BDB] hover:text-[#4F3EC9] font-semibold hover:underline"
+              className="text-xs text-primary hover:text-primary-dark font-semibold hover:underline"
             >
               Redefinir filtros
             </button>
@@ -214,7 +214,7 @@ export default function CursosPage() {
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div
                 key={i}
-                className="bg-white rounded-2xl border border-[#E8E6F8] p-6 shadow-xs animate-pulse flex flex-col justify-between h-56"
+                className="bg-white rounded-2xl border border-border-subtle p-6 shadow-xs animate-pulse flex flex-col justify-between h-56"
               >
                 <div>
                   <div className="h-4 bg-gray-200 rounded-md w-1/3 mb-4" />
@@ -251,8 +251,8 @@ export default function CursosPage() {
           </>
         ) : (
           /* Estado Vazio */
-          <div className="bg-white rounded-3xl border border-[#E8E6F8] p-12 text-center max-w-md mx-auto">
-            <div className="h-12 w-12 rounded-2xl bg-[#5B4BDB]/10 text-[#5B4BDB] flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white rounded-3xl border border-border-subtle p-12 text-center max-w-md mx-auto">
+            <div className="h-12 w-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"
@@ -262,7 +262,7 @@ export default function CursosPage() {
                 />
               </svg>
             </div>
-            <h3 className="text-base font-bold text-[#202124]">
+            <h3 className="text-base font-bold text-foreground">
               Nenhum curso encontrado
             </h3>
             <p className="text-xs text-gray-500 mt-1 mb-6">

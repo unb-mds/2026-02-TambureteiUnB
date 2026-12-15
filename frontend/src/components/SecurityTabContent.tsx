@@ -139,7 +139,7 @@ export default function SecurityTabContent() {
   return (
     <div className="space-y-8">
       <div className="max-w-xl">
-        <h3 className="text-lg font-bold text-[#202124]">
+        <h3 className="text-lg font-bold text-foreground">
           Nome de Exibição
         </h3>
         <p className="mt-1 text-sm text-gray-600">
@@ -190,7 +190,7 @@ export default function SecurityTabContent() {
       <hr className="border-gray-200" />
 
       <div className="max-w-xl">
-        <h3 className="text-lg font-bold text-[#202124]">
+        <h3 className="text-lg font-bold text-foreground">
           Alteração e Segurança de Senha
         </h3>
         <p className="mt-1 text-sm text-gray-600">

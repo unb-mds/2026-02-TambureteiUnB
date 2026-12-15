@@ -161,7 +161,7 @@ function EditMaterialDialog({
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id="edit-material-modal-title" className="text-lg font-bold text-[#202124]">
+            <h2 id="edit-material-modal-title" className="text-lg font-bold text-foreground">
               {isResubmit ? "Editar e reenviar para moderação" : "Editar material de apoio"}
             </h2>
             <p className="mt-1 text-xs text-gray-600">
@@ -198,7 +198,7 @@ function EditMaterialDialog({
               setTitulo(e.target.value);
               setErro("");
             }}
-            className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+            className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </label>
 
@@ -208,7 +208,7 @@ function EditMaterialDialog({
             disabled={salvando}
             value={tipo}
             onChange={(e) => setTipo(e.target.value as MaterialType)}
-            className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-[#202124]"
+            className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-foreground"
           >
             {typeOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -231,7 +231,7 @@ function EditMaterialDialog({
                   setUrlOrigem(e.target.value);
                   setErro("");
                 }}
-                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </label>
             {urlAlterada && material.status_curadoria === "APROVADO" && (
@@ -270,10 +270,10 @@ function EditMaterialDialog({
                 setSelectedFile(e.target.files?.[0] ?? null);
                 setErro("");
               }}
-              className="mt-2 block w-full text-xs text-gray-700 file:mr-3 file:rounded-lg file:border-0 file:bg-[#5B4BDB]/10 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#5B4BDB] hover:file:bg-[#5B4BDB]/20 cursor-pointer"
+              className="mt-2 block w-full text-xs text-gray-700 file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary hover:file:bg-primary/20 cursor-pointer"
             />
             {selectedFile && (
-              <p className="mt-1.5 text-xs font-medium text-[#5B4BDB]">
+              <p className="mt-1.5 text-xs font-medium text-primary">
                 Selecionado: {selectedFile.name} ({formatFileSize(selectedFile.size)})
               </p>
             )}

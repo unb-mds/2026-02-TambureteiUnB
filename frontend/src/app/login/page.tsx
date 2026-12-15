@@ -94,7 +94,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7FA] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-surface-soft flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       {/* Container Central */}
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Identidade Visual / Logo */}
@@ -104,7 +104,7 @@ export default function LoginPage() {
             className="group flex flex-col items-center gap-2 focus:outline-none"
             aria-label="Voltar para a página inicial"
           >
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#5B4BDB]/10 text-[#5B4BDB] shadow-sm group-hover:scale-105 transition-transform">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-sm group-hover:scale-105 transition-transform">
               <svg
                 width="36"
                 height="36"
@@ -147,8 +147,8 @@ export default function LoginPage() {
               </svg>
             </div>
             <div className="text-center">
-              <h1 className="text-2xl font-bold tracking-tight text-[#202124]">
-                Tamburetei <span className="text-[#5B4BDB]">UnB</span>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                Tamburetei <span className="text-primary">UnB</span>
               </h1>
               <p className="text-xs text-gray-500 font-medium">
                 Hub acadêmico colaborativo da Universidade de Brasília
@@ -158,9 +158,9 @@ export default function LoginPage() {
         </div>
 
         {/* Card de Login */}
-        <div className="mt-8 bg-white py-8 px-6 sm:px-10 shadow-sm border border-[#E8E6F8] rounded-3xl">
+        <div className="mt-8 bg-white py-8 px-6 sm:px-10 shadow-sm border border-border-subtle rounded-3xl">
           <div className="mb-6">
-            <h2 className="text-xl font-bold text-[#202124]">Acesse sua conta</h2>
+            <h2 className="text-xl font-bold text-foreground">Acesse sua conta</h2>
             <p className="text-xs text-gray-500 mt-1">
               Entre para colaborar com dicas, resumos e vivências acadêmicas.
             </p>
@@ -273,7 +273,7 @@ export default function LoginPage() {
               <div className="mt-1 flex justify-end">
                 <Link
                   href="/esqueci-senha"
-                  className="text-[11px] font-semibold text-[#5B4BDB] hover:text-[#4F3EC9] underline underline-offset-2"
+                  className="text-[11px] font-semibold text-primary hover:text-primary-dark underline underline-offset-2"
                 >
                   Esqueceu a senha?
                 </Link>
@@ -311,7 +311,7 @@ export default function LoginPage() {
               fullWidth
               size="md"
               onClick={handleGuestContinue}
-              className="border-gray-200 text-[#202124] hover:bg-gray-50 hover:border-[#5B4BDB]/40 font-semibold"
+              className="border-gray-200 text-foreground hover:bg-gray-50 hover:border-primary/40 font-semibold"
             >
               Continuar como visitante
             </Button>
@@ -322,7 +322,7 @@ export default function LoginPage() {
             Ainda não tem conta no Tamburetei?{" "}
             <Link
               href="/cadastro"
-              className="font-semibold text-[#5B4BDB] hover:text-[#4F3EC9] underline underline-offset-2"
+              className="font-semibold text-primary hover:text-primary-dark underline underline-offset-2"
             >
               Cadastre-se agora
             </Link>
