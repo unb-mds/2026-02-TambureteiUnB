@@ -77,7 +77,7 @@ export const GuestBanner: React.FC<GuestBannerProps> = ({
             </div>
 
             <p className="guest-banner__description text-sm font-medium text-[#78350F] leading-snug">
-              Você está explorando o <strong className="guest-banner__brand text-[#202124]">Tamburetei UnB</strong> como visitante.
+              Você está explorando o <strong className="guest-banner__brand text-foreground">Tamburetei UnB</strong> como visitante.
               Você pode pesquisar cursos, matrizes e métricas livremente. Para registrar situação acadêmica, enviar resumos ou votar em materiais, acesse sua conta.
             </p>
           </div>
@@ -98,7 +98,7 @@ export const GuestBanner: React.FC<GuestBannerProps> = ({
           </Link>
           <Link
             href="/cadastro"
-            className="inline-flex items-center justify-center rounded-xl bg-[#5B4BDB] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#4F3EC9] transition-colors"
+            className="inline-flex items-center justify-center rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-primary-dark transition-colors"
           >
             Cadastrar
           </Link>

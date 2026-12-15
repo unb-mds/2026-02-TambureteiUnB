@@ -267,10 +267,10 @@ export default function ClassPerformancePieForm({
   );
 
   return (
-    <div className="mb-8 rounded-2xl border border-[#ECEAF5] bg-[#FAFAFC] p-5 sm:p-6">
+    <div className="mb-8 rounded-2xl border border-border-subtle bg-surface-muted p-5 sm:p-6">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-base font-bold text-[#202124] sm:text-lg">
+          <h3 className="text-base font-bold text-foreground sm:text-lg">
             Ocupação por turma
           </h3>
           <p className="mt-1 text-xs text-gray-500">
@@ -282,7 +282,7 @@ export default function ClassPerformancePieForm({
             aria-label="Selecionar turma para ver ocupação"
             value={effectiveClassId}
             onChange={(event) => setSelectedClassId(event.target.value)}
-            className="w-full max-w-xs rounded-xl border border-[#DDD9F1] bg-white px-4 py-2.5 text-sm font-semibold text-[#202124] outline-none focus:border-[#5B4BDB]"
+            className="w-full max-w-xs rounded-xl border border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-foreground outline-none focus:border-primary"
           >
             {sortedClasses.map((item) => (
               <option key={item.id} value={String(item.id)}>

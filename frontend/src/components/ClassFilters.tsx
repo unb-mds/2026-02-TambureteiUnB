@@ -56,7 +56,7 @@ export default function ClassFilters({
 
   return (
     <div
-      className="mb-6 flex flex-col gap-3.5 rounded-2xl border border-[#ECEAF5] bg-[#FAFAFC] p-4"
+      className="mb-6 flex flex-col gap-3.5 rounded-2xl border border-border-subtle bg-surface-muted p-4"
       role="region"
       aria-label="Filtros e ordenação de turmas"
     >
@@ -85,7 +85,7 @@ export default function ClassFilters({
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Buscar por professor, turma ou semestre..."
                 aria-label="Buscar turma por professor, código ou semestre"
-                className="w-full rounded-xl border border-[#DDD9F1] bg-white py-2 pl-9 pr-3 text-xs font-medium text-[#202124] placeholder-gray-400 outline-none transition-colors focus:border-[#5B4BDB]"
+                className="w-full rounded-xl border border-border-subtle bg-white py-2 pl-9 pr-3 text-xs font-medium text-foreground placeholder-gray-400 outline-none transition-colors focus:border-primary"
               />
             </div>
           )}
@@ -100,7 +100,7 @@ export default function ClassFilters({
                   value={periodoSelecionado}
                   onChange={(event) => aoAlterarPeriodo(event.target.value)}
                   aria-label="Filtrar turmas por período"
-                  className="w-full appearance-none rounded-xl border border-[#DDD9F1] bg-white px-3.5 py-2 pr-8 text-xs font-semibold text-[#202124] outline-none transition-colors focus:border-[#5B4BDB] cursor-pointer"
+                  className="w-full appearance-none rounded-xl border border-border-subtle bg-white px-3.5 py-2 pr-8 text-xs font-semibold text-foreground outline-none transition-colors focus:border-primary cursor-pointer"
                 >
                   <option value="Todos">Todos os períodos</option>
                   {periodosDisponiveis.map((periodo) => (
@@ -154,8 +154,8 @@ export default function ClassFilters({
                   aria-pressed={selected}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                     selected
-                      ? "bg-[#5B4BDB] text-white shadow-xs"
-                      : "bg-white text-gray-600 border border-[#E1DFEA] hover:border-[#5B4BDB]/40 hover:text-[#5B4BDB]"
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-white text-gray-600 border border-border-subtle hover:border-primary/40 hover:text-primary"
                   }`}
                 >
                   {shift}
@@ -169,21 +169,21 @@ export default function ClassFilters({
       {/* Ordenação Rápida e Resumo */}
       <div
         className={`flex flex-wrap items-center justify-between lg:justify-end gap-3 ${
-          hideOfferControls ? "" : "pt-2 lg:pt-0 border-t lg:border-t-0 border-[#ECEAF5]"
+          hideOfferControls ? "" : "pt-2 lg:pt-0 border-t lg:border-t-0 border-border-subtle"
         }`}
       >
         <div className="flex items-center gap-2 text-xs text-gray-500">
           <span>
             Exibindo{" "}
-            <strong className="font-bold text-[#202124]">{filteredCount}</strong>{" "}
-            de <strong className="font-bold text-[#202124]">{totalCount}</strong>{" "}
+            <strong className="font-bold text-foreground">{filteredCount}</strong>{" "}
+            de <strong className="font-bold text-foreground">{totalCount}</strong>{" "}
             {totalCount === 1 ? "turma" : "turmas"}
           </span>
           {hasActiveFilter && onResetFilters && (
             <button
               type="button"
               onClick={onResetFilters}
-              className="ml-1 font-semibold text-[#5B4BDB] hover:underline cursor-pointer"
+              className="ml-1 font-semibold text-primary hover:underline cursor-pointer"
             >
               Limpar
             </button>
@@ -202,7 +202,7 @@ export default function ClassFilters({
                   onSortChange(event.target.value as ClassSortOption)
                 }
                 aria-label="Ordenar lista de turmas"
-                className="w-full appearance-none rounded-xl bg-white border border-[#DDD9F1] px-3.5 py-2 pr-8 text-xs font-semibold text-[#202124] outline-none transition-colors focus:border-[#5B4BDB] cursor-pointer"
+                className="w-full appearance-none rounded-xl bg-white border border-border-subtle px-3.5 py-2 pr-8 text-xs font-semibold text-foreground outline-none transition-colors focus:border-primary cursor-pointer"
               >
                 {CLASS_SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>

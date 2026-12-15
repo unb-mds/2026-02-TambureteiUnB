@@ -53,11 +53,11 @@ function RedefinirSenhaContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7FA] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-surface-soft flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex flex-col items-center">
           <Link href="/" className="group flex flex-col items-center gap-2 focus:outline-none" aria-label="Página inicial">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#5B4BDB]/10 text-[#5B4BDB] shadow-sm">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-sm">
               <svg width="36" height="36" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="30" y="70" width="160" height="28" rx="14" fill="#5B4BDB" />
                 <path d="M60 98 C55 140 48 165 42 190" stroke="#5B4BDB" strokeWidth="12" strokeLinecap="round" />
@@ -66,9 +66,9 @@ function RedefinirSenhaContent() {
                 <path d="M125 98 C127 138 132 162 138 192" stroke="#7C6CF0" strokeWidth="12" strokeLinecap="round" />
               </svg>
             </div>
-            <span className="text-xl font-bold tracking-tight text-[#202124]">Tamburetei UnB</span>
+            <span className="text-xl font-bold tracking-tight text-foreground">Tamburetei UnB</span>
           </Link>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#202124]">Criar Nova Senha</h1>
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-foreground">Criar Nova Senha</h1>
           <p className="mt-1 text-center text-xs text-gray-500 max-w-sm">
             Defina uma senha forte com pelo menos 8 caracteres, maiúscula, minúscula, número e caractere especial.
           </p>
@@ -80,7 +80,7 @@ function RedefinirSenhaContent() {
               <p className="text-sm font-bold text-emerald-900">Senha alterada com sucesso!</p>
               <p className="mt-1 text-xs text-emerald-700">Redirecionando para a tela de login...</p>
               <div className="mt-4">
-                <Link href="/login" className="text-xs font-semibold text-[#5B4BDB] underline">
+                <Link href="/login" className="text-xs font-semibold text-primary underline">
                   Ir para o login agora
                 </Link>
               </div>
@@ -119,7 +119,7 @@ function RedefinirSenhaContent() {
                     type="checkbox"
                     checked={showPassword}
                     onChange={(e) => setShowPassword(e.target.checked)}
-                    className="rounded border-gray-300 text-[#5B4BDB]"
+                    className="rounded border-gray-300 text-primary"
                   />
                   Visualizar senha
                 </label>
@@ -133,7 +133,7 @@ function RedefinirSenhaContent() {
 
           <p className="mt-6 text-center text-xs text-gray-500">
             Lembrou sua senha?{" "}
-            <Link href="/login" className="font-semibold text-[#5B4BDB] hover:text-[#4F3EC9] underline">
+            <Link href="/login" className="font-semibold text-primary hover:text-primary-dark underline">
               Voltar ao login
             </Link>
           </p>
@@ -145,7 +145,7 @@ function RedefinirSenhaContent() {
 
 export default function RedefinirSenhaPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F7FA] flex items-center justify-center text-xs text-gray-500">Carregando...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-surface-soft flex items-center justify-center text-xs text-gray-500">Carregando...</div>}>
       <RedefinirSenhaContent />
     </Suspense>
   );

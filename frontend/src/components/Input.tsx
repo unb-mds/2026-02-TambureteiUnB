@@ -37,7 +37,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-semibold text-[#202124] tracking-wide"
+            className="text-xs font-semibold text-foreground tracking-wide"
           >
             {label}
           </label>
@@ -59,13 +59,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               hasError ? errorId : helperText ? helperId : undefined
             }
             className={`
-              w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder-gray-400 transition-all duration-200
+              w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder-gray-400 transition-all duration-200
               ${leftIcon ? "pl-10" : ""}
               ${rightIcon ? "pr-10" : ""}
               ${
                 hasError
                   ? "border-red-500 text-red-900 focus:border-red-500 focus:ring-4 focus:ring-red-500/15"
-                  : "border-[#E8E6F8] hover:border-[#7C6CF0]/50 focus:border-[#5B4BDB] focus:ring-4 focus:ring-[#5B4BDB]/15"
+                  : "border-border-subtle hover:border-[#7C6CF0]/50 focus:border-primary focus:ring-4 focus:ring-primary/15"
               }
               focus:outline-none
               disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:border-gray-200
