@@ -33,6 +33,7 @@ export default function PizzaModerationCard({
   const [erroLocal, setErroLocal] = useState("");
   const [imagemUrl, setImagemUrl] = useState<string | null>(null);
   const [erroImagem, setErroImagem] = useState("");
+  const [ampliada, setAmpliada] = useState(false);
 
   useEffect(() => {
     if (!item.possui_imagem) return;
@@ -147,18 +148,30 @@ export default function PizzaModerationCard({
 
       {item.possui_imagem && (
         <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3">
-          <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[var(--text-muted)]">
               Imagem do gráfico enviada pelo estudante
             </span>
-            {imagemUrl && onPreviewImage && (
-              <button
-                type="button"
-                onClick={() => onPreviewImage(item, imagemUrl)}
-                className="text-xs font-semibold text-[var(--primary-text)] hover:underline cursor-pointer"
-              >
-                Pré-visualizar em tela cheia
-              </button>
+            {imagemUrl && (
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setAmpliada((prev) => !prev)}
+                  aria-expanded={ampliada}
+                  className="text-xs font-semibold text-[var(--primary-text)] hover:underline cursor-pointer"
+                >
+                  {ampliada ? "Reduzir imagem" : "Ampliar imagem"}
+                </button>
+                {onPreviewImage && (
+                  <button
+                    type="button"
+                    onClick={() => onPreviewImage(item, imagemUrl)}
+                    className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--foreground)] hover:underline cursor-pointer"
+                  >
+                    Tela cheia
+                  </button>
+                )}
+              </div>
             )}
           </div>
           {erroImagem ? (
@@ -166,15 +179,24 @@ export default function PizzaModerationCard({
           ) : imagemUrl ? (
             <button
               type="button"
-              onClick={() => onPreviewImage && onPreviewImage(item, imagemUrl)}
-              aria-label={`Abrir gráfico de pizza de ${item.disciplina_codigo} (${codigoTurmaFormatado}) em tela cheia`}
-              className="group block w-full cursor-zoom-in rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              onClick={() => setAmpliada((prev) => !prev)}
+              aria-expanded={ampliada}
+              aria-label={
+                ampliada
+                  ? `Reduzir gráfico de pizza de ${item.disciplina_codigo} (${codigoTurmaFormatado})`
+                  : `Ampliar gráfico de pizza de ${item.disciplina_codigo} (${codigoTurmaFormatado})`
+              }
+              className={`group block w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--primary)] ${
+                ampliada ? "cursor-zoom-out" : "cursor-zoom-in"
+              }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imagemUrl}
                 alt={`Gráfico de pizza de ${item.disciplina_codigo} (${codigoTurmaFormatado})`}
-                className="mx-auto max-h-64 rounded-lg border border-[var(--border-subtle)] bg-white object-contain transition-opacity group-hover:opacity-90"
+                className={`mx-auto rounded-lg border border-[var(--border-subtle)] bg-white object-contain transition-opacity group-hover:opacity-95 ${
+                  ampliada ? "max-h-[540px] w-full" : "max-h-64"
+                }`}
               />
             </button>
           ) : (
