@@ -253,15 +253,15 @@ export default function CourseDisciplinesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+      <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
         <Navbar />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-pulse">
           <div className="h-4 bg-gray-200 rounded w-1/4 mb-4" />
           <div className="h-8 bg-gray-200 rounded w-1/2 mb-4" />
-          <div className="h-28 bg-white border border-[#EDE9FD] rounded-2xl p-6 mb-8" />
+          <div className="h-28 bg-white border border-border-subtle rounded-2xl p-6 mb-8" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-48 bg-white border border-[#EDE9FD] rounded-2xl p-6" />
+              <div key={i} className="h-48 bg-white border border-border-subtle rounded-2xl p-6" />
             ))}
           </div>
         </main>
@@ -272,23 +272,23 @@ export default function CourseDisciplinesPage() {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+      <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
         <Navbar />
         <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-16 text-center">
-          <div className="bg-white rounded-3xl border border-[#EDE9FD] p-12 shadow-xs">
+          <div className="bg-white rounded-3xl border border-border-subtle p-12 shadow-xs">
             <div className="flex justify-center mb-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EDE9FD]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft">
                 <StoolIllustration size={44} />
               </div>
             </div>
-            <h1 className="text-2xl font-bold text-[#202124]">Curso não encontrado</h1>
+            <h1 className="text-2xl font-bold text-foreground">Curso não encontrado</h1>
             <p className="mt-2 text-sm text-gray-500">
               O curso solicitado não foi localizado no catálogo da UnB.
             </p>
             <div className="mt-6">
               <Link
                 href="/cursos"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#5B4BDB] px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
               >
                 ← Voltar ao Catálogo de Cursos
               </Link>
@@ -301,34 +301,34 @@ export default function CourseDisciplinesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7FA] flex flex-col font-sans">
+    <div className="min-h-screen bg-surface-soft flex flex-col font-sans">
       <Navbar />
 
       <main className="flex-1">
         {/* Cabeçalho do Curso */}
-        <section className="bg-white border-b border-[#EDE9FD]">
+        <section className="bg-white border-b border-border-subtle">
           <div className="mx-auto px-4 sm:px-6 lg:px-8 pb-9 pt-6 max-w-7xl">
             {/* Breadcrumb */}
             <nav className="mb-6 flex items-center gap-2 text-sm text-gray-500" aria-label="Navegação estrutural">
-              <Link href="/" className="hover:text-[#5B4BDB] transition-colors">
+              <Link href="/" className="hover:text-primary transition-colors">
                 Início
               </Link>
-              <span className="text-[#C4C1D8]">›</span>
-              <Link href="/cursos" className="hover:text-[#5B4BDB] transition-colors">
+              <span className="text-text-muted">›</span>
+              <Link href="/cursos" className="hover:text-primary transition-colors">
                 Cursos
               </Link>
-              <span className="text-[#C4C1D8]">›</span>
-              <span className="font-semibold text-[#202124]">{course.nome}</span>
+              <span className="text-text-muted">›</span>
+              <span className="font-semibold text-foreground">{course.nome}</span>
             </nav>
 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex items-center gap-5">
-                <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-[#EDE9FD]">
+                <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-primary-soft">
                   <StoolIllustration size={44} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                    <span className="text-xs font-bold text-[#5B4BDB] bg-[#5B4BDB]/10 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    <span className="text-xs font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                       {course.campus}
                     </span>
                     {course.modalidade === "A Distância" && (
@@ -340,16 +340,16 @@ export default function CourseDisciplinesPage() {
                       {course.grau} • {course.modalidade === "A Distância" ? "A Distância" : course.turno}
                     </span>
                     {course.total_creditos && (
-                      <span className="text-xs font-semibold text-[#5B4BDB] bg-[#EDE9FD] px-2 py-0.5 rounded-md">
+                      <span className="text-xs font-semibold text-primary bg-primary-soft px-2 py-0.5 rounded-md">
                         {course.total_creditos} créditos
                       </span>
                     )}
                   </div>
-                  <h1 className="text-2xl sm:text-4xl font-extrabold text-[#202124] tracking-tight">
+                  <h1 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight">
                     Disciplinas de {course.nome}
                   </h1>
                   {course.matriz_curricular && (
-                    <div className="flex items-center gap-2 text-sm text-[#5B4BDB] font-semibold mt-1">
+                    <div className="flex items-center gap-2 text-sm text-primary font-semibold mt-1">
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                       </svg>
@@ -360,8 +360,8 @@ export default function CourseDisciplinesPage() {
                     </div>
                   )}
                   <p className="mt-2 text-sm text-gray-500">
-                    Campus {course.campus} <span className="mx-2 text-[#C4C1D8]">•</span>
-                    {totalSemestres} semestres sugeridos <span className="mx-2 text-[#C4C1D8]">•</span>
+                    Campus {course.campus} <span className="mx-2 text-text-muted">•</span>
+                    {totalSemestres} semestres sugeridos <span className="mx-2 text-text-muted">•</span>
                     {courseDisciplines.length} disciplinas cadastradas na grade
                   </p>
                 </div>
@@ -372,7 +372,7 @@ export default function CourseDisciplinesPage() {
                   href={getOfficialCurriculumUrl(course)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5B4BDB] text-white px-4 py-2.5 text-sm font-semibold shadow-xs hover:bg-[#4a3cb8] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-white px-4 py-2.5 text-sm font-semibold shadow-xs hover:bg-[#4a3cb8] transition-colors"
                   aria-label={`Abrir Grade Curricular Oficial da UnB do curso ${course.nome} em nova aba`}
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -388,7 +388,7 @@ export default function CourseDisciplinesPage() {
 
                 <Link
                   href="/cursos"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#5B4BDB] bg-white px-5 py-2.5 text-sm font-semibold text-[#5B4BDB] transition-colors hover:bg-[#5B4BDB]/5"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
                 >
                   <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true">
                     <path
@@ -411,16 +411,16 @@ export default function CourseDisciplinesPage() {
               const m = currentMetrics;
               if (!m) {
                 return (
-                  <div className="mt-8 pt-6 border-t border-[#EDE9FD]">
-                    <div className="bg-[#F8F7FD] rounded-2xl p-5 border border-[#EDE9FD] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="mt-8 pt-6 border-t border-border-subtle">
+                    <div className="bg-[#F8F7FD] rounded-2xl p-5 border border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#EDE9FD] text-[#5B4BDB]">
+                        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
                           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                           </svg>
                         </div>
                         <div>
-                          <h3 className="text-sm font-bold text-[#202124]">
+                          <h3 className="text-sm font-bold text-foreground">
                             Indicadores Institucionais DPO / UnB
                           </h3>
                           <p className="text-xs text-gray-500 mt-0.5">
@@ -428,7 +428,7 @@ export default function CourseDisciplinesPage() {
                           </p>
                         </div>
                       </div>
-                      <span className="text-[11px] font-semibold text-gray-500 bg-white px-3 py-1.5 rounded-lg border border-[#EDE9FD] whitespace-nowrap">
+                      <span className="text-[11px] font-semibold text-gray-500 bg-white px-3 py-1.5 rounded-lg border border-border-subtle whitespace-nowrap">
                         DPO / Anuário {activeMetricYear}
                       </span>
                     </div>
@@ -440,12 +440,12 @@ export default function CourseDisciplinesPage() {
               const concorrencia = m.vagas_totais > 0 ? (m.inscritos_total / m.vagas_totais).toFixed(1) : null;
 
               return (
-                <div className="mt-8 pt-6 border-t border-[#EDE9FD]">
+                <div className="mt-8 pt-6 border-t border-border-subtle">
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-3 flex-wrap">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-2 w-2 rounded-full bg-[#5B4BDB]" />
-                        <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#202124]">
+                        <span className="flex h-2 w-2 rounded-full bg-primary" />
+                        <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">
                           Indicadores Oficiais do Curso
                         </h2>
                       </div>
@@ -465,7 +465,7 @@ export default function CourseDisciplinesPage() {
                               aria-pressed={activeMetricYear === yr}
                               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all ${
                                 activeMetricYear === yr
-                                  ? "bg-[#5B4BDB] text-white shadow-xs"
+                                  ? "bg-primary text-white shadow-xs"
                                   : "text-[var(--text-muted)] hover:text-[var(--primary-text)] hover:bg-[var(--surface)]"
                               }`}
                             >
@@ -474,7 +474,7 @@ export default function CourseDisciplinesPage() {
                           ))}
                         </div>
                       ) : (
-                        <span className="rounded-full bg-[#EDE9FD] px-2.5 py-0.5 text-[11px] font-semibold text-[#5B4BDB]">
+                        <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-[11px] font-semibold text-primary">
                           Ano {m.ano || 2024}
                         </span>
                       )}
@@ -486,28 +486,28 @@ export default function CourseDisciplinesPage() {
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
                     {/* KPI 1: Matriculados Ativos */}
-                    <div className="bg-[#F8F7FD] rounded-2xl p-4 border border-[#EDE9FD] flex flex-col justify-between shadow-xs">
+                    <div className="bg-[#F8F7FD] rounded-2xl p-4 border border-border-subtle flex flex-col justify-between shadow-xs">
                       <div className="flex items-center justify-between text-gray-500 mb-1">
                         <span className="text-[11px] font-bold uppercase tracking-wider">Matriculados</span>
-                        <svg className="w-4 h-4 text-[#5B4BDB]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                         </svg>
                       </div>
-                      <div className="text-2xl font-black text-[#202124] tracking-tight">
+                      <div className="text-2xl font-black text-foreground tracking-tight">
                         {m.matriculados.toLocaleString("pt-BR")}
                       </div>
                       <span className="text-[11px] text-gray-500 mt-1">Estudantes ativos</span>
                     </div>
 
                     {/* KPI 2: Vagas & Ingressantes */}
-                    <div className="bg-[#F8F7FD] rounded-2xl p-4 border border-[#EDE9FD] flex flex-col justify-between shadow-xs">
+                    <div className="bg-[#F8F7FD] rounded-2xl p-4 border border-border-subtle flex flex-col justify-between shadow-xs">
                       <div className="flex items-center justify-between text-gray-500 mb-1">
                         <span className="text-[11px] font-bold uppercase tracking-wider">Ingressantes / Vagas</span>
-                        <svg className="w-4 h-4 text-[#5B4BDB]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                         </svg>
                       </div>
-                      <div className="text-2xl font-black text-[#202124] tracking-tight">
+                      <div className="text-2xl font-black text-foreground tracking-tight">
                         {m.ingressantes} <span className="text-sm font-semibold text-gray-500">/ {m.vagas_totais}</span>
                       </div>
                       <span className="text-[11px] text-gray-500 mt-1">
@@ -589,10 +589,10 @@ export default function CourseDisciplinesPage() {
         {/* Área de Filtros e Listagem */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 max-w-7xl">
           {/* Caixa de Busca e Filtros */}
-          <div className="mb-8 rounded-3xl bg-white p-5 sm:p-6 border border-[#EDE9FD] shadow-xs">
+          <div className="mb-8 rounded-3xl bg-white p-5 sm:p-6 border border-border-subtle shadow-xs">
             {/* Campo de Busca de Disciplinas */}
-            <div className="flex items-center gap-3 rounded-2xl bg-[#F7F7FA] border-2 border-[#E1DDFC] px-4 py-3">
-              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden="true" className="text-[#5B4BDB]">
+            <div className="flex items-center gap-3 rounded-2xl bg-surface-soft border-2 border-[#E1DDFC] px-4 py-3">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden="true" className="text-primary">
                 <circle cx="10" cy="10" r="6.5" stroke="currentColor" strokeWidth="1.8" />
                 <path d="M15 15l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
@@ -602,13 +602,13 @@ export default function CourseDisciplinesPage() {
                 onChange={(event) => handleQueryChange(event.target.value)}
                 placeholder="Buscar por nome da matéria ou código SIGAA (ex.: FGA0158, Requisitos, Cálculo)..."
                 aria-label="Buscar disciplina por nome ou código SIGAA"
-                className="flex-1 bg-transparent text-sm text-[#202124] outline-none placeholder-gray-400"
+                className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder-gray-400"
               />
               {disciplineQuery && (
                 <button
                   type="button"
                   onClick={() => handleQueryChange("")}
-                  className="rounded-lg bg-[#EDE9FD] px-3 py-1.5 text-xs font-semibold text-[#5B4BDB] hover:bg-[#5B4BDB]/20"
+                  className="rounded-lg bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20"
                 >
                   Limpar
                 </button>
@@ -632,8 +632,8 @@ export default function CourseDisciplinesPage() {
                         aria-pressed={selected}
                         className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                           selected
-                            ? "bg-[#5B4BDB] text-white shadow-xs"
-                            : "bg-[#F7F7FA] text-gray-600 border border-[#E8E6F8] hover:border-[#5B4BDB]/40 hover:text-[#5B4BDB]"
+                            ? "bg-primary text-white shadow-xs"
+                            : "bg-surface-soft text-gray-600 border border-border-subtle hover:border-primary/40 hover:text-primary"
                         }`}
                       >
                         {item}
@@ -651,7 +651,7 @@ export default function CourseDisciplinesPage() {
                   <select
                     value={department}
                     onChange={(event) => handleDepartmentChange(event.target.value)}
-                    className="w-full appearance-none rounded-xl bg-[#F7F7FA] border border-[#E8E6F8] px-4 py-2.5 pr-10 text-xs font-medium text-[#202124] outline-none focus:border-[#5B4BDB]"
+                    className="w-full appearance-none rounded-xl bg-surface-soft border border-border-subtle px-4 py-2.5 pr-10 text-xs font-medium text-foreground outline-none focus:border-primary"
                   >
                     {departmentsList.map((item) => (
                       <option key={item}>{item}</option>
@@ -681,7 +681,7 @@ export default function CourseDisciplinesPage() {
           {/* Cabeçalho da Lista de Resultados */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#202124]">Disciplinas encontradas</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground">Disciplinas encontradas</h2>
               <p className="mt-1 text-xs sm:text-sm text-gray-500">
                 {filteredDisciplines.length} de {courseDisciplines.length} disciplinas correspondem aos filtros
               </p>
@@ -699,7 +699,7 @@ export default function CourseDisciplinesPage() {
                 {paginatedDisciplines.map((discipline) => (
                   <article
                     key={discipline.code}
-                    className="relative group flex flex-col justify-between rounded-2xl bg-white p-5 sm:p-6 border border-[#EDE9FD] shadow-xs hover:shadow-md hover:border-[#5B4BDB]/40 hover:-translate-y-0.5 transition-all cursor-pointer focus-within:ring-2 focus-within:ring-[#5B4BDB] focus-within:ring-offset-2"
+                    className="relative group flex flex-col justify-between rounded-2xl bg-white p-5 sm:p-6 border border-border-subtle shadow-xs hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all cursor-pointer focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2"
                   >
                     {/* Link overlay cobrindo todo o retangulo da disciplina */}
                     <Link
@@ -713,7 +713,7 @@ export default function CourseDisciplinesPage() {
                     <div className="pointer-events-none">
                       {/* Código e Taxa de Aprovação */}
                       <div className="mb-4 flex items-start justify-between gap-2">
-                        <span className="rounded-lg bg-[#EDE9FD] px-2.5 py-1 text-xs font-bold tracking-wide text-[#5B4BDB]">
+                        <span className="rounded-lg bg-primary-soft px-2.5 py-1 text-xs font-bold tracking-wide text-primary">
                           {discipline.code}
                         </span>
                         <ApprovalBadge
@@ -725,7 +725,7 @@ export default function CourseDisciplinesPage() {
                       </div>
 
                       {/* Nome da Disciplina */}
-                      <h3 className="text-base sm:text-lg font-bold text-[#202124] group-hover:text-[#5B4BDB] transition-colors leading-snug">
+                      <h3 className="text-base sm:text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
                         {discipline.name}
                       </h3>
 
@@ -747,7 +747,7 @@ export default function CourseDisciplinesPage() {
                           </span>
                         )}
                         {discipline.type && (
-                          <span className="rounded-md bg-[#F7F7FA] border border-[#E5E7EB] px-2.5 py-1 text-[11px] font-medium text-gray-600">
+                          <span className="rounded-md bg-surface-soft border border-[#E5E7EB] px-2.5 py-1 text-[11px] font-medium text-gray-600">
                             {discipline.type}
                           </span>
                         )}
@@ -755,8 +755,8 @@ export default function CourseDisciplinesPage() {
                     </div>
 
                     {/* Ação: Ver Disciplina */}
-                    <div className="mt-5 border-t border-[#EDE9FD] pt-4 pointer-events-none">
-                      <div className="flex w-full items-center justify-between text-xs sm:text-sm font-bold text-[#5B4BDB] group-hover:translate-x-0.5 transition-all">
+                    <div className="mt-5 border-t border-border-subtle pt-4 pointer-events-none">
+                      <div className="flex w-full items-center justify-between text-xs sm:text-sm font-bold text-primary group-hover:translate-x-0.5 transition-all">
                         <span>Ver disciplina</span>
                         <span aria-hidden="true">→</span>
                       </div>
@@ -776,11 +776,11 @@ export default function CourseDisciplinesPage() {
             </>
           ) : (
             /* Estado Vazio */
-            <div className="flex flex-col items-center rounded-3xl bg-white border border-[#EDE9FD] px-8 py-16 text-center max-w-md mx-auto">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#EDE9FD]">
+            <div className="flex flex-col items-center rounded-3xl bg-white border border-border-subtle px-8 py-16 text-center max-w-md mx-auto">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft">
                 <StoolIllustration size={36} />
               </div>
-              <h3 className="text-base font-bold text-[#202124]">Nenhuma disciplina encontrada</h3>
+              <h3 className="text-base font-bold text-foreground">Nenhuma disciplina encontrada</h3>
               <p className="mt-2 text-xs text-gray-500 leading-relaxed">
                 Ajuste a busca ou selecione outro período para visualizar mais disciplinas deste curso.
               </p>
@@ -792,7 +792,7 @@ export default function CourseDisciplinesPage() {
                   setDepartment("Todos os departamentos");
                   setCurrentPage(1);
                 }}
-                className="mt-5 rounded-xl border border-[#5B4BDB] px-4 py-2 text-xs font-semibold text-[#5B4BDB] hover:bg-[#5B4BDB]/5"
+                className="mt-5 rounded-xl border border-primary px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/5"
               >
                 Limpar filtros
               </button>

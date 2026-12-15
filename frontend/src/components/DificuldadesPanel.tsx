@@ -81,11 +81,11 @@ function DifficultyForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="mt-6 rounded-2xl bg-[#F7F7FA] border border-[#ECEAF6] p-5 sm:p-6 space-y-4"
+      className="mt-6 rounded-2xl bg-surface-soft border border-border-subtle p-5 sm:p-6 space-y-4"
     >
       <div className="flex items-center justify-between">
         <h3
-          className="text-base font-bold text-[#1E1B3A]"
+          className="text-base font-bold text-foreground"
           style={{ fontFamily: "var(--font-poppins), sans-serif" }}
         >
           Compartilhar Dificuldade ou Dica
@@ -93,7 +93,7 @@ function DifficultyForm({
         <button
           type="button"
           onClick={onCancel}
-          className="text-xs font-semibold text-[#5F6368] hover:text-[#1E1B3A] cursor-pointer"
+          className="text-xs font-semibold text-text-muted hover:text-foreground cursor-pointer"
         >
           Cancelar
         </button>
@@ -112,7 +112,7 @@ function DifficultyForm({
         <div>
           <label
             htmlFor="syllabus-unit-select"
-            className="block text-xs font-semibold text-[#5F6368] mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Unidade da Ementa
           </label>
@@ -120,7 +120,7 @@ function DifficultyForm({
             id="syllabus-unit-select"
             value={activeSelectedUnit}
             onChange={(e) => onSelectUnit(e.target.value)}
-            className="w-full rounded-xl border border-[#E0DDF2] bg-white px-3.5 py-2.5 text-sm text-[#1E1B3A] focus:border-[#5B4BDB] focus:outline-none"
+            className="w-full rounded-xl border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
           >
             {syllabusUnits.map((unit) => (
               <option key={unit} value={unit}>
@@ -132,7 +132,7 @@ function DifficultyForm({
         </div>
 
         <div>
-          <span className="block text-xs font-semibold text-[#5F6368] mb-1.5">
+          <span className="block text-xs font-semibold text-text-muted mb-1.5">
             Nível de Dificuldade
           </span>
           <div className="grid grid-cols-3 gap-2">
@@ -156,8 +156,8 @@ function DifficultyForm({
                     }
                     className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
                       active
-                        ? "ring-2 ring-[#5B4BDB]/15"
-                        : "border-[#E0DDF2] bg-white text-[#5F6368] hover:bg-[#F4F3FA]"
+                        ? "ring-2 ring-primary/15"
+                        : "border-border-subtle bg-white text-text-muted hover:bg-surface-soft"
                     }`}
                   >
                     {cfg.label}
@@ -173,7 +173,7 @@ function DifficultyForm({
         <div>
           <label
             htmlFor="custom-topic-input"
-            className="block text-xs font-semibold text-[#5F6368] mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Informe o tópico específico
           </label>
@@ -184,7 +184,7 @@ function DifficultyForm({
             value={customTopic}
             onChange={(e) => onChangeCustomTopic(e.target.value)}
             placeholder="Ex: Árvores Balanceadas, Integrais Triplas..."
-            className="w-full rounded-xl border border-[#E0DDF2] bg-white px-3.5 py-2.5 text-sm text-[#1E1B3A] focus:border-[#5B4BDB] focus:outline-none"
+            className="w-full rounded-xl border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
           />
         </div>
       )}
@@ -192,7 +192,7 @@ function DifficultyForm({
       <div>
         <label
           htmlFor="difficulty-content-textarea"
-          className="block text-xs font-semibold text-[#5F6368] mb-1.5"
+          className="block text-xs font-semibold text-text-muted mb-1.5"
         >
           Relato e dica de estudo
         </label>
@@ -203,22 +203,22 @@ function DifficultyForm({
           value={content}
           onChange={(e) => onChangeContent(e.target.value)}
           placeholder="Explique o que exige mais atenção neste tópico e como se preparar melhor..."
-          className="w-full rounded-xl border border-[#E0DDF2] bg-white p-3.5 text-sm text-[#1E1B3A] focus:border-[#5B4BDB] focus:outline-none"
+          className="w-full rounded-xl border border-border-subtle bg-white p-3.5 text-sm text-foreground focus:border-primary focus:outline-none"
         />
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
         <div className="flex flex-col gap-1">
-          <label className="inline-flex items-center gap-2 text-sm text-[#5F6368] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-sm text-text-muted cursor-pointer">
             <input
               type="checkbox"
               checked={isAnonymous}
               onChange={(e) => onChangeAnonymous(e.target.checked)}
-              className="h-4 w-4 rounded border-[#D8D1FA] text-[#5B4BDB] focus:ring-[#5B4BDB]"
+              className="h-4 w-4 rounded border-border-subtle text-primary focus:ring-primary"
             />
             Publicar como estudante anônimo
           </label>
-          <span className="text-xs text-[#5F6368]">
+          <span className="text-xs text-text-muted">
             Autor exibido: <strong>{isAnonymous ? "Estudante Anônimo" : authorDisplayName}</strong>
           </span>
         </div>
@@ -226,7 +226,7 @@ function DifficultyForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-5 py-2.5 rounded-xl bg-[#5B4BDB] text-white text-sm font-semibold hover:bg-[#4938C4] transition-colors disabled:opacity-50 cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#4938C4] transition-colors disabled:opacity-50 cursor-pointer"
         >
           {isSubmitting ? "Publicando..." : "Publicar Alerta"}
         </button>
@@ -251,14 +251,14 @@ function SyllabusUnitsGrid({
   return (
     <div className="mt-6">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[#5F6368]">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted">
           Unidades da Ementa (clique para filtrar)
         </h3>
         {selectedUnitFilter !== "TODOS" && (
           <button
             type="button"
             onClick={() => onSelectFilter("TODOS")}
-            className="text-xs font-semibold text-[#5B4BDB] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-primary hover:underline cursor-pointer"
           >
             Mostrar todas ({totalAlerts})
           </button>
@@ -280,12 +280,12 @@ function SyllabusUnitsGrid({
               }
               className={`text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
                 isSelected
-                  ? "border-[#5B4BDB] bg-[#EDE9FD]/50"
-                  : "border-[#ECEAF6] bg-[#F9F9FC] hover:border-[#D8D1FA]"
+                  ? "border-primary bg-primary-soft/50"
+                  : "border-border-subtle bg-[#F9F9FC] hover:border-border-subtle"
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-xs font-semibold text-[#5F6368]">
+                <span className="text-xs font-semibold text-text-muted">
                   {metric.alertCount}{" "}
                   {metric.alertCount === 1 ? "relato" : "relatos"}
                 </span>
@@ -303,7 +303,7 @@ function SyllabusUnitsGrid({
                 )}
               </div>
 
-              <p className="text-sm font-semibold text-[#1E1B3A] line-clamp-1 mb-2">
+              <p className="text-sm font-semibold text-foreground line-clamp-1 mb-2">
                 {metric.unit}
               </p>
 
@@ -349,19 +349,19 @@ function DifficultyAlertsList({
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="h-32 rounded-xl bg-[#F4F3FA] animate-pulse" />
-        <div className="h-32 rounded-xl bg-[#F4F3FA] animate-pulse" />
+        <div className="h-32 rounded-xl bg-surface-soft animate-pulse" />
+        <div className="h-32 rounded-xl bg-surface-soft animate-pulse" />
       </div>
     );
   }
 
   if (alerts.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[#D8D1FA] bg-[#F9F9FC] p-6 text-center">
-        <p className="text-sm font-semibold text-[#1E1B3A]">
+      <div className="rounded-xl border border-dashed border-border-subtle bg-[#F9F9FC] p-6 text-center">
+        <p className="text-sm font-semibold text-foreground">
           Nenhum relato encontrado para esta unidade.
         </p>
-        <p className="text-xs text-[#5F6368] mt-1">
+        <p className="text-xs text-text-muted mt-1">
           Seja o primeiro a registrar uma dica de estudo sobre este tópico.
         </p>
       </div>
@@ -377,11 +377,11 @@ function DifficultyAlertsList({
         return (
           <article
             key={alert.id}
-            className="rounded-xl border border-[#ECEAF6] bg-white p-5 flex flex-col justify-between hover:border-[#D8D1FA] transition-all"
+            className="rounded-xl border border-border-subtle bg-white p-5 flex flex-col justify-between hover:border-border-subtle transition-all"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs font-semibold text-[#5B4BDB] line-clamp-1">
+                <span className="text-xs font-semibold text-primary line-clamp-1">
                   {alert.topic}
                 </span>
                 <span
@@ -401,9 +401,9 @@ function DifficultyAlertsList({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F4F3FA] text-xs text-[#5F6368]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F4F3FA] text-xs text-text-muted">
               <span>
-                Por <strong className="text-[#1E1B3A]">{alert.authorAlias}</strong> •{" "}
+                Por <strong className="text-foreground">{alert.authorAlias}</strong> •{" "}
                 {alert.createdAt}
                 {alert.edited && (
                   <span className="ml-1.5 text-[11px] italic text-gray-400">(editado)</span>
@@ -420,8 +420,8 @@ function DifficultyAlertsList({
                     !authenticated
                       ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-70"
                       : alert.isLikedByMe
-                      ? "bg-[#5B4BDB] text-white border-[#5B4BDB] cursor-pointer"
-                      : "bg-[#F4F3FA] text-[#5B4BDB] border-[#E0DDF2] hover:bg-[#EDE9FD] cursor-pointer"
+                      ? "bg-primary text-white border-primary cursor-pointer"
+                      : "bg-surface-soft text-primary border-border-subtle hover:bg-primary-soft cursor-pointer"
                   }`}
                 >
                   <span>Concordo ({alert.upvotes})</span>
@@ -431,7 +431,7 @@ function DifficultyAlertsList({
                   <button
                     type="button"
                     onClick={() => onOpenEdit(alert)}
-                    className="rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-xs font-semibold text-gray-600 hover:border-[#5B4BDB] hover:text-[#5B4BDB] cursor-pointer transition-colors"
+                    className="rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-xs font-semibold text-gray-600 hover:border-primary hover:text-primary cursor-pointer transition-colors"
                   >
                     Editar
                   </button>
@@ -748,19 +748,19 @@ export default function DificuldadesPanel({
   return (
     <section
       aria-labelledby="dificuldades-title"
-      className="bg-white rounded-2xl border border-[#ECEAF6] p-6 sm:p-8 shadow-sm"
+      className="bg-white rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-sm"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#ECEAF6]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border-subtle">
         <div>
           <h2
             id="dificuldades-title"
-            className="text-xl font-bold text-[#1E1B3A]"
+            className="text-xl font-bold text-foreground"
             style={{ fontFamily: "var(--font-poppins), sans-serif" }}
           >
             Dificuldades na Ementa
           </h2>
-          <p className="text-sm text-[#5F6368] mt-1">
+          <p className="text-sm text-text-muted mt-1">
             Confira as unidades de {disciplineName} com mais relatos e dicas de estudo.
           </p>
         </div>
@@ -774,7 +774,7 @@ export default function DificuldadesPanel({
           }
           className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-semibold transition-colors shrink-0 ${
             authenticated
-              ? "bg-[#5B4BDB] hover:bg-[#4938C4] cursor-pointer"
+              ? "bg-primary hover:bg-[#4938C4] cursor-pointer"
               : "bg-gray-300 cursor-not-allowed opacity-60"
           }`}
         >
@@ -789,14 +789,14 @@ export default function DificuldadesPanel({
       {!authenticated && (
         <div
           role="status"
-          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D8D1FA] bg-[#EDE9FD] px-4 py-3 text-xs sm:text-sm text-[#5B4BDB]"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-primary-soft px-4 py-3 text-xs sm:text-sm text-primary"
         >
           <span>
             Apenas estudantes autenticados podem registrar dificuldades na ementa.
           </span>
           <Link
             href="/login"
-            className="rounded-lg bg-[#5B4BDB] px-3 py-1.5 text-xs font-bold text-white hover:brightness-110 transition-all"
+            className="rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white hover:brightness-110 transition-all"
           >
             Fazer login
           </Link>
@@ -840,7 +840,7 @@ export default function DificuldadesPanel({
         onSelectFilter={setSelectedUnitFilter}
       />
 
-      <div className="mt-6 pt-6 border-t border-[#ECEAF6]">
+      <div className="mt-6 pt-6 border-t border-border-subtle">
         <DifficultyAlertsList
           isLoading={isLoading}
           alerts={filteredAlerts}
@@ -918,13 +918,13 @@ export default function DificuldadesPanel({
             }}
             className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-xl"
           >
-            <h3 id="modal-denuncia-dificuldade-titulo" className="text-lg font-bold text-[#202124]">
+            <h3 id="modal-denuncia-dificuldade-titulo" className="text-lg font-bold text-foreground">
               Denunciar relato de dificuldade
             </h3>
             <p className="mt-1 text-xs text-gray-600">
               Sinalize ofensas a docentes, exposição de dados pessoais ou conteúdo impróprio.
             </p>
-            <p className="mt-2 rounded-lg bg-[#F7F7FA] px-3 py-2 text-xs text-[#202124] line-clamp-3">
+            <p className="mt-2 rounded-lg bg-surface-soft px-3 py-2 text-xs text-foreground line-clamp-3">
               <strong>{reportingAlert.topic}:</strong> {reportingAlert.content}
             </p>
 
@@ -933,7 +933,7 @@ export default function DificuldadesPanel({
               <select
                 value={reportCategory}
                 onChange={(e) => setReportCategory(e.target.value as CategoriaDenuncia)}
-                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-[#202124]"
+                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-foreground"
               >
                 {Object.entries(ROTULOS_CATEGORIA_DENUNCIA).map(([chave, rotulo]) => (
                   <option key={chave} value={chave}>
@@ -954,7 +954,7 @@ export default function DificuldadesPanel({
                   setReportError("");
                 }}
                 placeholder="Descreva o problema encontrado neste relato..."
-                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white p-2.5 text-sm text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white p-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </label>
 
@@ -1032,7 +1032,7 @@ export default function DificuldadesPanel({
             }}
             className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-6 shadow-xl"
           >
-            <h3 id="modal-editar-dificuldade-titulo" className="text-lg font-bold text-[#202124]">
+            <h3 id="modal-editar-dificuldade-titulo" className="text-lg font-bold text-foreground">
               Editar relato de dificuldade
             </h3>
 
@@ -1041,7 +1041,7 @@ export default function DificuldadesPanel({
               <select
                 value={editUnit}
                 onChange={(e) => setEditUnit(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-[#202124]"
+                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-foreground"
               >
                 {syllabusUnits.map((unit) => (
                   <option key={unit} value={unit}>
@@ -1060,7 +1060,7 @@ export default function DificuldadesPanel({
                   maxLength={120}
                   value={editCustomTopic}
                   onChange={(e) => setEditCustomTopic(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-[#202124]"
+                  className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-foreground"
                 />
               </label>
             )}
@@ -1075,7 +1075,7 @@ export default function DificuldadesPanel({
                     onClick={() => setEditSeverity(level)}
                     className={`rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer transition-colors ${
                       editSeverity === level
-                        ? "border-[#5B4BDB] bg-[#EDE9FD] text-[#5B4BDB]"
+                        ? "border-primary bg-primary-soft text-primary"
                         : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
                     }`}
                   >
@@ -1095,7 +1095,7 @@ export default function DificuldadesPanel({
                   setEditContent(e.target.value);
                   setEditError("");
                 }}
-                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white p-2.5 text-sm text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#5B4BDB]"
+                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white p-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </label>
 
@@ -1117,7 +1117,7 @@ export default function DificuldadesPanel({
               <button
                 type="submit"
                 disabled={editSubmitting}
-                className="rounded-xl bg-[#5B4BDB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#4938C4] disabled:opacity-50 cursor-pointer"
+                className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white hover:bg-[#4938C4] disabled:opacity-50 cursor-pointer"
               >
                 {editSubmitting ? "Salvando..." : "Salvar alterações"}
               </button>
@@ -1134,7 +1134,7 @@ export default function DificuldadesPanel({
           aria-labelledby="modal-apagar-dificuldade-titulo"
         >
           <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-xl">
-            <h3 id="modal-apagar-dificuldade-titulo" className="text-lg font-bold text-[#202124]">
+            <h3 id="modal-apagar-dificuldade-titulo" className="text-lg font-bold text-foreground">
               Apagar relato de dificuldade
             </h3>
             <p className="mt-2 text-sm text-gray-600">

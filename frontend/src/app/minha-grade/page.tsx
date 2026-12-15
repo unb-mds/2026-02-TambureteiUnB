@@ -62,7 +62,7 @@ const panel =
 const field =
   "w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3 text-sm text-[var(--foreground)]";
 const button =
-  "rounded-xl bg-[#5B4BDB] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50";
+  "rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50";
 export default function MinhaGrade() {
   const stored = useSyncExternalStore(subscribe, snapshot, () => "");
   const data = useMemo(() => {

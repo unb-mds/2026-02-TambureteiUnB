@@ -92,16 +92,16 @@ export default function MinhasContribuicoesSection({
     <section
       id="minhas-contribuicoes"
       aria-labelledby="minhas-contribuicoes-titulo"
-      className="scroll-mt-24 rounded-3xl border border-[#E8E6F8] bg-white p-5 shadow-xs sm:p-6 lg:p-7"
+      className="scroll-mt-24 rounded-3xl border border-border-subtle bg-white p-5 shadow-xs sm:p-6 lg:p-7"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5B4BDB]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
             Materiais enviados por você
           </p>
           <h2
             id="minhas-contribuicoes-titulo"
-            className="mt-1 text-xl font-bold text-[#202124] sm:text-2xl"
+            className="mt-1 text-xl font-bold text-foreground sm:text-2xl"
           >
             Minhas contribuições
           </h2>
@@ -113,7 +113,7 @@ export default function MinhasContribuicoesSection({
         <button
           type="button"
           onClick={() => setReloadTick((v) => v + 1)}
-          className="w-fit rounded-xl border border-[#D8D4F5] px-3.5 py-2 text-xs font-semibold text-[#5B4BDB] transition-colors hover:bg-[#F7F7FA] cursor-pointer"
+          className="w-fit rounded-xl border border-border-subtle px-3.5 py-2 text-xs font-semibold text-primary transition-colors hover:bg-surface-soft cursor-pointer"
         >
           Atualizar lista
         </button>
@@ -134,7 +134,7 @@ export default function MinhasContribuicoesSection({
             onClick={() => setFiltro(item.key)}
             className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
               filtro === item.key
-                ? "bg-[#5B4BDB] text-white shadow-xs"
+                ? "bg-primary text-white shadow-xs"
                 : "border border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
             }`}
           >
@@ -176,8 +176,8 @@ export default function MinhasContribuicoesSection({
             Carregando suas contribuições...
           </p>
         ) : filtrados.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#DDD9F1] p-6 text-center">
-            <p className="text-sm font-semibold text-[#202124]">
+          <div className="rounded-2xl border border-dashed border-border-subtle p-6 text-center">
+            <p className="text-sm font-semibold text-foreground">
               {materiais.length === 0
                 ? "Você ainda não enviou materiais de apoio."
                 : "Nenhum material encontrado neste filtro."}
@@ -194,19 +194,19 @@ export default function MinhasContribuicoesSection({
               return (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[#EDE9FD] bg-white p-4 transition-all hover:border-[#D8D1FA]"
+                  className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-4 transition-all hover:border-border-subtle"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       {item.disciplina_slug ? (
                         <Link
                           href={`/disciplinas/${item.disciplina_slug}`}
-                          className="text-xs font-semibold text-[#5B4BDB] hover:underline"
+                          className="text-xs font-semibold text-primary hover:underline"
                         >
                           {item.disciplina_nome}
                         </Link>
                       ) : (
-                        <span className="text-xs font-semibold text-[#5B4BDB]">
+                        <span className="text-xs font-semibold text-primary">
                           {item.disciplina_nome}
                         </span>
                       )}
@@ -222,7 +222,7 @@ export default function MinhasContribuicoesSection({
                       </span>
                     </div>
 
-                    <h3 className="mt-2 text-sm font-bold text-[#202124] break-words">
+                    <h3 className="mt-2 text-sm font-bold text-foreground break-words">
                       {item.titulo}
                     </h3>
 
@@ -250,8 +250,8 @@ export default function MinhasContribuicoesSection({
                       onClick={() => setEditing(item)}
                       className={
                         item.status_curadoria === "RECUSADO"
-                          ? "rounded-xl border border-[#5B4BDB] bg-[#5B4BDB]/10 px-3 py-1.5 text-xs font-semibold text-[#5B4BDB] hover:bg-[#5B4BDB]/15 cursor-pointer"
-                          : "rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:border-[#5B4BDB] hover:text-[#5B4BDB] cursor-pointer"
+                          ? "rounded-xl border border-primary bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/15 cursor-pointer"
+                          : "rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:border-primary hover:text-primary cursor-pointer"
                       }
                     >
                       {item.status_curadoria === "RECUSADO" ? "Editar e reenviar" : "Editar"}
@@ -310,11 +310,11 @@ export default function MinhasContribuicoesSection({
           aria-labelledby="modal-apagar-contribuicao-titulo"
         >
           <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-xl">
-            <h3 id="modal-apagar-contribuicao-titulo" className="text-lg font-bold text-[#202124]">
+            <h3 id="modal-apagar-contribuicao-titulo" className="text-lg font-bold text-foreground">
               {deleting.status_curadoria === "PENDENTE" ? "Cancelar envio" : "Apagar material"}
             </h3>
             <p className="mt-2 text-sm text-gray-600">
-              Tem certeza de que deseja remover <strong className="text-[#202124]">{deleting.titulo}</strong>? Esta ação não pode ser desfeita.
+              Tem certeza de que deseja remover <strong className="text-foreground">{deleting.titulo}</strong>? Esta ação não pode ser desfeita.
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button
