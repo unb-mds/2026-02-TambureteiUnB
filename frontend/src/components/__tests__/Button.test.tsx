@@ -13,7 +13,7 @@ test("Button renderiza com a variante primary por padrao", () => {
 
 test("Button suporta variante danger com acessibilidade", () => {
   const html = renderToStaticMarkup(<Button variant="danger">Excluir</Button>);
-  assert.match(html, /bg-\[#C53030\]/);
+  assert.match(html, /bg-red-700/);
   assert.match(html, /Excluir/);
 });
 

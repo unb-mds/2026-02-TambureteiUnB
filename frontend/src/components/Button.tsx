@@ -33,15 +33,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles: Record<ButtonVariant, string> = {
       primary:
-        "bg-primary text-white shadow-xs hover:bg-primary-dark active:bg-primary-dark/90 focus-visible:ring-primary focus-visible:ring-offset-background dark:bg-[#5B48DF] dark:hover:bg-[#4E3BCF] dark:text-white",
+        "bg-primary text-white shadow-xs hover:bg-primary-dark active:bg-primary-dark/90 focus-visible:ring-primary focus-visible:ring-offset-background",
       secondary:
         "bg-surface-muted text-foreground border border-border-subtle shadow-xs hover:bg-surface hover:border-primary/40 active:bg-surface-soft focus-visible:ring-primary focus-visible:ring-offset-background",
       outline:
-        "border-2 border-primary text-primary bg-transparent hover:bg-primary/10 active:bg-primary/15 focus-visible:ring-primary focus-visible:ring-offset-background",
+        "border-2 border-primary text-primary-text bg-transparent hover:bg-primary/10 active:bg-primary/15 focus-visible:ring-primary focus-visible:ring-offset-background",
       ghost:
-        "text-primary bg-transparent hover:bg-primary/10 active:bg-primary/15 focus-visible:ring-primary focus-visible:ring-offset-background",
+        "text-primary-text bg-transparent hover:bg-primary/10 active:bg-primary/15 focus-visible:ring-primary focus-visible:ring-offset-background",
       danger:
-        "bg-[#C53030] text-white shadow-xs hover:bg-[#A82424] active:bg-[#8F1E1E] focus-visible:ring-[#C53030] focus-visible:ring-offset-background dark:bg-[#BA2D2D] dark:hover:bg-[#A22323]",
+        "bg-red-700 text-white shadow-xs hover:bg-red-800 active:bg-red-900 focus-visible:ring-red-600 focus-visible:ring-offset-background",
     };
 
     const sizeStyles: Record<ButtonSize, string> = {
