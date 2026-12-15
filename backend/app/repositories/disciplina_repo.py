@@ -4,7 +4,11 @@ from sqlalchemy import case, exists, func, or_
 import unicodedata
 from app.models.disciplina import Disciplina
 from app.models.estatistica_consolidada import EstatisticaConsolidada
-from app.models.metrica import MetricaAcademica, MetricaConsolidada
+from app.models.metrica import (
+    MetricaAcademica,
+    MetricaAcademicaLAI,
+    MetricaConsolidada,
+)
 from app.models.turma import Turma
 from app.models.curso import CursoDisciplina
 from app.repositories.base import BaseRepository
@@ -19,6 +23,7 @@ class DisciplinaRepository(BaseRepository[Disciplina]):
             .options(
                 joinedload(Disciplina.cursos_disciplinas).joinedload(CursoDisciplina.curso),
                 joinedload(Disciplina.metricas),
+                selectinload(Disciplina.metricas_lai),
                 joinedload(Disciplina.metrica_consolidada),
             )
             .filter(Disciplina.slug == slug)
@@ -95,6 +100,7 @@ class DisciplinaRepository(BaseRepository[Disciplina]):
         query = db.query(Disciplina).options(
             joinedload(Disciplina.metrica_consolidada),
             selectinload(Disciplina.metricas),
+            selectinload(Disciplina.metricas_lai),
         )
         if apenas_com_turmas:
             query = query.filter(Disciplina.total_turmas > 0)
@@ -129,6 +135,7 @@ class DisciplinaRepository(BaseRepository[Disciplina]):
                 MetricaConsolidada.matriculados > 0,
             ),
             exists().where(MetricaAcademica.disciplina_id == Disciplina.id),
+            exists().where(MetricaAcademicaLAI.disciplina_id == Disciplina.id),
             exists().where(EstatisticaConsolidada.disciplina_id == Disciplina.id),
         )
         prioridade_dados = case(

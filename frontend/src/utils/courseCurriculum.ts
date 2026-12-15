@@ -1,6 +1,18 @@
 /**
- * Mapeamento e utilitários para resolução de link oficial da Grade Curricular da UnB.
+ * Mapeamento e utilitários para resolução de link oficial da Grade Curricular da UnB,
+ * árvore de pré-requisitos e visão executiva de pendências da graduação.
  */
+
+import type { MatrizCurricularItem } from "../types/curso.ts";
+import type {
+  DisciplinaElegivelItem,
+  DisciplinaPreRequisitoAvaliado,
+  HistoricoCargaHoraria,
+  HistoricoComponenteItem,
+  HistoricoImportacaoResponse,
+  ResumoExecutivoGraduacao,
+  ResumoHorasPendentes,
+} from "../types/historico.ts";
 
 // Mapeamento com links oficiais verificados dos 161 cursos da UnB no catálogo público do SIGAA
 // Fonte: https://sigaa.unb.br/sigaa/public/curso/lista.jsf?nivel=G
@@ -290,4 +302,525 @@ export function getOfficialCurriculumUrl(course?: {
   }
 
   return SIGAA_COURSES_CONSULTATION_URL;
+}
+
+// Situações que confirmam conclusão/aprovação no SIGAA da UnB
+export const SITUACOES_APROVADAS = new Set([
+  "APR",
+  "APROVADO",
+  "CUMP",
+  "CUMPRIDO",
+  "DISP",
+  "DISPENSADO",
+  "APROVADA",
+]);
+
+const MENCOES_APROVADAS = new Set(["SS", "MS", "MM"]);
+
+// Mapeamento bidirecional de equivalências curriculares da UnB / FCTE
+export const EQUIVALENCIAS_DISCIPLINAS: Record<string, string[]> = {
+  FGA0161: ["FGA0302"],
+  FGA0302: ["FGA0161"],
+  FGA0150: ["FGA0303"],
+  FGA0303: ["FGA0150"],
+  FGA0250: ["FGA0304"],
+  FGA0304: ["FGA0250"],
+  FGA0184: ["FGA0307"],
+  FGA0307: ["FGA0184"],
+  FGA0138: ["FGA0312"],
+  FGA0312: ["FGA0138"],
+  FGA0172: ["FGA0313"],
+  FGA0313: ["FGA0172"],
+  FGA0238: ["FGA0314"],
+  FGA0314: ["FGA0238"],
+  FGA0240: ["FGA0315"],
+  FGA0315: ["FGA0240"],
+  FGA0206: ["FGA0316"],
+  FGA0316: ["FGA0206"],
+  FGA0207: ["FGA0317"],
+  FGA0317: ["FGA0207"],
+};
+
+/**
+ * Árvore de pré-requisitos das matrizes curriculares oficiais mapeadas.
+ * Cada entrada define uma conjunção (E) de cláusulas; dentro de cada cláusula,
+ * múltiplos códigos representam alternativas equivalentes (OU).
+ */
+export const DISCIPLINE_PREREQUISITES: Record<string, string[][]> = {
+  // Ciclo básico / FCTE Engenharias
+  MAT0026: [["MAT0025"]],
+  MAT0027: [["MAT0026"]],
+  FGA0157: [["MAT0025"]],
+  FGA0160: [["MAT0026"], ["CIC0004"]],
+  FGA0154: [["IFD0171"], ["MAT0026"]],
+  FGA0179: [["FGA0154"]],
+  ENM0080: [["MAT0027"], ["IFD0171"]],
+  ENM0068: [["MAT0026"], ["IFD0171"]],
+  ENM0071: [["ENM0080"], ["ENM0068"]],
+  FGA0204: [["ENM0080"]],
+  FGA0102: [["MAT0027"], ["MAT0031"]],
+  FGA0303: [["FGA0163"]],
+  FGA0150: [["FGA0163"]],
+  FGA0304: [["FGA0303", "FGA0150"]],
+  FGA0250: [["FGA0303", "FGA0150"]],
+  FGA0307: [["FGA0133"]],
+  FGA0184: [["FGA0133"]],
+  FGA0287: [["FGA0303", "FGA0150"]],
+  FGA0290: [["FGA0287"]],
+
+  // Engenharia de Software (FCTE)
+  FGA0158: [["CIC0004"]],
+  FGA0108: [["FGA0085"]],
+  FGA0142: [["FGA0071"], ["FGA0073"]],
+  FGA0146: [["CIC0004"]],
+  FGA0312: [["FGA0158"]],
+  FGA0003: [["FGA0146"]],
+  FGA0030: [["FGA0146"]],
+  FGA0137: [["FGA0108"]],
+  FGA0170: [["FGA0142"]],
+  FGA0173: [["FGA0312"]],
+  FGA0313: [["FGA0312"]],
+  FGA0060: [["FGA0137"]],
+  FGA0124: [["FGA0146"]],
+  FGA0208: [["FGA0313"]],
+  FGA0211: [["FGA0170"]],
+  FGA0314: [["FGA0312"]],
+  FGA0315: [["FGA0173"], ["FGA0307", "FGA0184"]],
+  FGA0109: [["FGA0170"]],
+  FGA0210: [["FGA0158"], ["FGA0003"]],
+  FGA0242: [["FGA0314"], ["FGA0208"]],
+  FGA0244: [["FGA0211"], ["FGA0030"]],
+  FGA0316: [["FGA0208"]],
+  FGA0317: [["FGA0314"]],
+  FGA0288: [["FGA0312"]],
+
+  // Ciências Econômicas
+  ECO0126: [["ECO0019"], ["MAT0025"]],
+  ECO0099: [["ECO0019"]],
+  ECO0185: [["ECO0126"]],
+  ECO0189: [["ECO0099"]],
+  ECO0187: [["MAT0025"], ["MAT0031"]],
+  ECO0128: [["EST0023"], ["ECO0187"]],
+  ECO0054: [["ECO0128"]],
+  ECO0194: [["ECO0189"]],
+  ECO0141: [["ECO0185"]],
+  ECO0072: [["ECO0023"], ["ECO0189"]],
+};
+
+export const DEMO_CONCLUIDAS_CODIGOS = [
+  "CIC0004",
+  "MAT0025",
+  "FGA0163",
+  "FGA0168",
+  "FGA0302",
+  "MAT0026",
+  "MAT0031",
+  "IFD0171",
+  "IFD0173",
+  "FGA0157",
+  "FGA0071",
+  "FGA0073",
+  "FGA0085",
+  "FGA0133",
+  "FGA0164",
+  "FGA0108",
+  "FGA0142",
+  "FGA0146",
+  "FGA0307",
+] as const;
+
+export const DEMO_CURSANDO_CODIGOS = [
+  "FGA0158",
+  "FGA0160",
+  "FGA0303",
+  "FGA0312",
+  "FGA0137",
+  "FGA0173",
+] as const;
+
+export const DEMO_CARGA_HORARIA: HistoricoCargaHoraria = {
+  exigido: {
+    obrigatorias: 2400,
+    optativas: 960,
+    complementares: 240,
+    total: 3600,
+  },
+  integralizado: {
+    obrigatorias: 1560,
+    optativas: 300,
+    complementares: 120,
+    total: 1980,
+  },
+  pendente: {
+    obrigatorias: 840,
+    optativas: 660,
+    complementares: 120,
+    total: 1620,
+  },
+};
+
+export function normalizeDisciplineCode(codigo: string): string {
+  return (codigo || "").trim().toUpperCase();
+}
+
+export function getEquivalentCodes(codigo: string): string[] {
+  const codeUpper = normalizeDisciplineCode(codigo);
+  if (!codeUpper) return [];
+  const equivalents = EQUIVALENCIAS_DISCIPLINAS[codeUpper] || [];
+  return Array.from(new Set([codeUpper, ...equivalents]));
+}
+
+export function getDisciplinePrerequisites(codigo: string): string[][] {
+  const codeUpper = normalizeDisciplineCode(codigo);
+  if (!codeUpper) return [];
+  if (DISCIPLINE_PREREQUISITES[codeUpper]) {
+    return DISCIPLINE_PREREQUISITES[codeUpper];
+  }
+  const equivWithPrereq = (EQUIVALENCIAS_DISCIPLINAS[codeUpper] || []).find(
+    (eq) => Boolean(DISCIPLINE_PREREQUISITES[eq])
+  );
+  return equivWithPrereq ? DISCIPLINE_PREREQUISITES[equivWithPrereq] : [];
+}
+
+export function isApprovedHistoryItem(
+  item: Pick<HistoricoComponenteItem, "situacao" | "mencao">
+): boolean {
+  const sit = (item.situacao || "").toUpperCase().trim();
+  const mencao = (item.mencao || "").toUpperCase().trim();
+  const mencaoAprovada = MENCOES_APROVADAS.has(mencao);
+  const sitAprovada = SITUACOES_APROVADAS.has(sit) || sit.includes("APROV");
+  return sitAprovada || mencaoAprovada;
+}
+
+function clampPercent(numerator: number, denominator: number): number {
+  if (denominator <= 0) return 0;
+  const pct = Math.round((numerator / denominator) * 100);
+  return Math.max(0, Math.min(100, pct));
+}
+
+export function buildPendingHoursSummary(
+  cargaHoraria?: HistoricoCargaHoraria | null
+): ResumoHorasPendentes {
+  const source = cargaHoraria || DEMO_CARGA_HORARIA;
+
+  const totalExigido = Math.max(0, source.exigido.total || 0);
+  const totalIntegralizado = Math.max(0, source.integralizado.total || 0);
+  const totalPendente = Math.max(0, source.pendente.total || 0);
+
+  const obrigExigido = Math.max(0, source.exigido.obrigatorias || 0);
+  const obrigIntegralizado = Math.max(0, source.integralizado.obrigatorias || 0);
+  const obrigPendente = Math.max(0, source.pendente.obrigatorias || 0);
+
+  const optExigido = Math.max(0, source.exigido.optativas || 0);
+  const optIntegralizado = Math.max(0, source.integralizado.optativas || 0);
+  const optPendente = Math.max(0, source.pendente.optativas || 0);
+
+  const compExigido = Math.max(0, source.exigido.complementares || 0);
+  const compIntegralizado = Math.max(0, source.integralizado.complementares || 0);
+  const compPendente = Math.max(0, source.pendente.complementares || 0);
+
+  return {
+    totalExigido,
+    totalIntegralizado,
+    totalPendente,
+    percentualTotal: clampPercent(totalIntegralizado, totalExigido),
+    categorias: [
+      {
+        id: "obrigatorias",
+        label: "Carga obrigatória",
+        exigido: obrigExigido,
+        integralizado: obrigIntegralizado,
+        pendente: obrigPendente,
+        percentualConcluido: clampPercent(obrigIntegralizado, obrigExigido),
+      },
+      {
+        id: "optativas",
+        label: "Carga optativa",
+        exigido: optExigido,
+        integralizado: optIntegralizado,
+        pendente: optPendente,
+        percentualConcluido: clampPercent(optIntegralizado, optExigido),
+      },
+      {
+        id: "complementares",
+        label: "Carga complementar",
+        exigido: compExigido,
+        integralizado: compIntegralizado,
+        pendente: compPendente,
+        percentualConcluido: clampPercent(compIntegralizado, compExigido),
+      },
+    ],
+  };
+}
+
+function expandClauseCodes(clause: string[]): string[] {
+  const expanded = new Set<string>();
+  for (const raw of clause) {
+    for (const eq of getEquivalentCodes(raw)) {
+      expanded.add(eq);
+    }
+  }
+  return Array.from(expanded);
+}
+
+function compareEligibleItems(
+  a: DisciplinaElegivelItem,
+  b: DisciplinaElegivelItem
+): number {
+  const semA = a.periodo_sugerido ?? 99;
+  const semB = b.periodo_sugerido ?? 99;
+  if (semA !== semB) return semA - semB;
+  if (b.desbloqueia_quantidade !== a.desbloqueia_quantidade) {
+    return b.desbloqueia_quantidade - a.desbloqueia_quantidade;
+  }
+  return a.codigo.localeCompare(b.codigo);
+}
+
+export function buildExecutiveGraduationSummary(params: {
+  importedData?: HistoricoImportacaoResponse | null;
+  matrizCurso: MatrizCurricularItem[];
+  cursoSlug: string;
+  nomeCurso: string;
+  temMatrizCadastrada: boolean;
+}): ResumoExecutivoGraduacao {
+  const { importedData, matrizCurso, cursoSlug, nomeCurso, temMatrizCadastrada } =
+    params;
+
+  const concluidasSet = new Set<string>();
+  const cursandoSet = new Set<string>();
+  const nameByCode = new Map<string, string>();
+
+  for (const item of matrizCurso) {
+    const code = normalizeDisciplineCode(item.codigo);
+    if (code && item.nome) {
+      nameByCode.set(code, item.nome);
+    }
+  }
+
+  if (importedData) {
+    for (const item of importedData.cursadas || []) {
+      const code = normalizeDisciplineCode(item.codigo);
+      if (!code) continue;
+      if (!nameByCode.has(code) && item.nome) {
+        nameByCode.set(code, item.nome);
+      }
+      if (isApprovedHistoryItem(item)) {
+        concluidasSet.add(code);
+      }
+    }
+
+    for (const item of importedData.cursando || []) {
+      const code = normalizeDisciplineCode(item.codigo);
+      if (!code) continue;
+      if (!nameByCode.has(code) && item.nome) {
+        nameByCode.set(code, item.nome);
+      }
+      if (!getEquivalentCodes(code).some((eq) => concluidasSet.has(eq))) {
+        cursandoSet.add(code);
+      }
+    }
+
+    for (const item of importedData.pendentes || []) {
+      const code = normalizeDisciplineCode(item.codigo);
+      if (!code) continue;
+      if (!nameByCode.has(code) && item.nome) {
+        nameByCode.set(code, item.nome);
+      }
+      if (
+        item.matriculado &&
+        !getEquivalentCodes(code).some((eq) => concluidasSet.has(eq))
+      ) {
+        cursandoSet.add(code);
+      }
+    }
+  } else {
+    for (const code of DEMO_CONCLUIDAS_CODIGOS) {
+      concluidasSet.add(code);
+    }
+    for (const code of DEMO_CURSANDO_CODIGOS) {
+      cursandoSet.add(code);
+    }
+  }
+
+  let concluidasCount = 0;
+  let emAndamentoCount = 0;
+
+  interface PendingCandidate {
+    codigo: string;
+    nome: string;
+    slug?: string | null;
+    ch: number;
+    creditos?: number;
+    departamento?: string;
+    periodo_sugerido: number | null;
+    origem: "matriz" | "historico_pendentes";
+  }
+
+  const pendingCandidates: PendingCandidate[] = [];
+  const seenCandidateCodes = new Set<string>();
+
+  if (temMatrizCadastrada && matrizCurso.length > 0) {
+    for (const item of matrizCurso) {
+      const code = normalizeDisciplineCode(item.codigo);
+      if (!code) continue;
+      const equivs = getEquivalentCodes(code);
+      if (equivs.some((eq) => concluidasSet.has(eq))) {
+        concluidasCount += 1;
+      } else if (equivs.some((eq) => cursandoSet.has(eq))) {
+        emAndamentoCount += 1;
+      } else if (!seenCandidateCodes.has(code)) {
+        seenCandidateCodes.add(code);
+        pendingCandidates.push({
+          codigo: code,
+          nome: item.nome,
+          slug: item.slug ?? null,
+          ch: item.ch || 0,
+          creditos: item.creditos || (item.ch ? Math.round(item.ch / 15) : undefined),
+          departamento: item.departamento,
+          periodo_sugerido: item.periodo_sugerido ?? null,
+          origem: "matriz",
+        });
+      }
+    }
+  } else if (importedData) {
+    concluidasCount = concluidasSet.size;
+    emAndamentoCount = cursandoSet.size;
+
+    for (const item of importedData.pendentes || []) {
+      const code = normalizeDisciplineCode(item.codigo);
+      if (!code || item.matriculado) continue;
+      const equivs = getEquivalentCodes(code);
+      if (
+        equivs.some((eq) => concluidasSet.has(eq)) ||
+        equivs.some((eq) => cursandoSet.has(eq))
+      ) {
+        continue;
+      }
+      if (!seenCandidateCodes.has(code)) {
+        seenCandidateCodes.add(code);
+        pendingCandidates.push({
+          codigo: code,
+          nome: item.nome,
+          slug: null,
+          ch: item.ch || 0,
+          creditos: item.ch ? Math.round(item.ch / 15) : undefined,
+          periodo_sugerido: null,
+          origem: "historico_pendentes",
+        });
+      }
+    }
+  }
+
+  // Calcula quantas outras disciplinas pendentes dependem diretamente de cada candidata
+  const unlockCountByCode = new Map<string, number>();
+  for (const candidate of pendingCandidates) {
+    const clauses = getDisciplinePrerequisites(candidate.codigo);
+    const countedTargets = new Set<string>();
+    for (const clause of clauses) {
+      for (const reqCode of expandClauseCodes(clause)) {
+        if (!countedTargets.has(reqCode)) {
+          countedTargets.add(reqCode);
+          unlockCountByCode.set(reqCode, (unlockCountByCode.get(reqCode) || 0) + 1);
+        }
+      }
+    }
+  }
+
+  const liberadasImediatamente: DisciplinaElegivelItem[] = [];
+  const liberadasAposAtual: DisciplinaElegivelItem[] = [];
+  const bloqueadas: DisciplinaElegivelItem[] = [];
+
+  for (const candidate of pendingCandidates) {
+    const clauses = getDisciplinePrerequisites(candidate.codigo);
+    const cumpridos: DisciplinaPreRequisitoAvaliado[] = [];
+    const emAndamento: DisciplinaPreRequisitoAvaliado[] = [];
+    const pendentes: DisciplinaPreRequisitoAvaliado[] = [];
+
+    for (const clause of clauses) {
+      const expanded = expandClauseCodes(clause);
+      const primaryCode = normalizeDisciplineCode(clause[0] || expanded[0] || "");
+      const matchedConcluida = expanded.find((eq) => concluidasSet.has(eq));
+      const matchedCursando = expanded.find((eq) => cursandoSet.has(eq));
+
+      if (matchedConcluida) {
+        cumpridos.push({
+          codigo: matchedConcluida,
+          nome: nameByCode.get(matchedConcluida) || nameByCode.get(primaryCode),
+          status: "Concluída",
+        });
+      } else if (matchedCursando) {
+        emAndamento.push({
+          codigo: matchedCursando,
+          nome: nameByCode.get(matchedCursando) || nameByCode.get(primaryCode),
+          status: "Em andamento",
+        });
+      } else if (primaryCode) {
+        pendentes.push({
+          codigo: primaryCode,
+          nome: nameByCode.get(primaryCode),
+          status: "Pendente",
+        });
+      }
+    }
+
+    const elegibilidade =
+      pendentes.length > 0
+        ? "bloqueada"
+        : emAndamento.length > 0
+        ? "liberada_apos_atual"
+        : "liberada";
+
+    const candidateEquivs = getEquivalentCodes(candidate.codigo);
+    const desbloqueiaQuantidade = candidateEquivs.reduce(
+      (max, eq) => Math.max(max, unlockCountByCode.get(eq) || 0),
+      0
+    );
+
+    const evaluated: DisciplinaElegivelItem = {
+      codigo: candidate.codigo,
+      nome: candidate.nome,
+      slug: candidate.slug,
+      ch: candidate.ch,
+      creditos: candidate.creditos,
+      departamento: candidate.departamento,
+      periodo_sugerido: candidate.periodo_sugerido,
+      elegibilidade,
+      pre_requisitos_cumpridos: cumpridos,
+      pre_requisitos_em_andamento: emAndamento,
+      pre_requisitos_pendentes: pendentes,
+      sem_pre_requisitos: clauses.length === 0,
+      origem: candidate.origem,
+      desbloqueia_quantidade: desbloqueiaQuantidade,
+    };
+
+    if (elegibilidade === "liberada") {
+      liberadasImediatamente.push(evaluated);
+    } else if (elegibilidade === "liberada_apos_atual") {
+      liberadasAposAtual.push(evaluated);
+    } else {
+      bloqueadas.push(evaluated);
+    }
+  }
+
+  liberadasImediatamente.sort(compareEligibleItems);
+  liberadasAposAtual.sort(compareEligibleItems);
+  bloqueadas.sort(compareEligibleItems);
+
+  return {
+    cursoSlug,
+    nomeCurso,
+    temMatrizCadastrada,
+    horas: buildPendingHoursSummary(importedData?.carga_horaria),
+    contadores: {
+      concluidas: concluidasCount,
+      emAndamento: emAndamentoCount,
+      pendentes: pendingCandidates.length,
+      liberadasImediatamente: liberadasImediatamente.length,
+      liberadasAposAtual: liberadasAposAtual.length,
+      bloqueadas: bloqueadas.length,
+    },
+    liberadasImediatamente,
+    liberadasAposAtual,
+    bloqueadas,
+  };
 }
